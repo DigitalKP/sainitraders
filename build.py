@@ -1483,6 +1483,23 @@ JERRY_BODY = f'''<div class="banner-hotspot">
 <h3>Material and Wall Thickness</h3>
 <p>Heavy or corrosive industrial liquids require higher gram-weight walls than lightweight commercial formulations. Choosing the proper HDPE wall thickness avoids costly transit leaks while keeping your per-container packaging cost controlled.</p>
 
+<h2>Plastic Jerry Can Starting Price in Kanpur (Indicative)</h2>
+<p>Below are indicative starting prices per piece for popular HDPE plastic jerry can capacities supplied by SAINI TRADERS in Kanpur. Actual rates depend on wall thickness, container gram weight, cap style, and bulk order volume:</p>
+<div class="tbl-wrap">
+  <table class="cmp">
+    <thead>
+      <tr><th>Capacity (Kgs / Ltrs)</th><th>Starting Price (Per Piece)</th><th>Material &amp; Grade</th><th>Remarks</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>2 Kg (2 – 2.2 L)</strong></td><td>₹23 onwards</td><td>HDPE Plastic</td><td>Standard &amp; food-grade options</td></tr>
+      <tr><td><strong>3 Kg (3 – 3.3 L)</strong></td><td>₹23.50 onwards</td><td>HDPE Plastic</td><td>Lightweight to heavy-duty</td></tr>
+      <tr><td><strong>4 Kg (4 L)</strong></td><td>₹18 onwards</td><td>HDPE Plastic</td><td>Price varies by wall thickness</td></tr>
+      <tr><td><strong>5 Kg (5 – 5.5 L)</strong></td><td>₹18 onwards</td><td>HDPE Plastic</td><td>Standard &amp; chemical-grade options</td></tr>
+    </tbody>
+  </table>
+</div>
+<div class="trust-bar"><strong>Note:</strong> These are indicative starting prices, not fixed rates. Plastic jerry can prices vary regularly based on HDPE raw material rates, gram weight, wall thickness, and order quantity. <a href="tel:+919140948445">Call 09140948445</a> or <a href="{JERRY_WA_MSG}" rel="noopener">WhatsApp us</a> for today's live wholesale rate.</div>
+
 <h2>Applications of Plastic Jerry Cans</h2>
 
 <h3>Industrial Liquid Packaging</h3>
