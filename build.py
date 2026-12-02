@@ -11,7 +11,7 @@ GBP = "https://share.google/VzrvVFiXEuR6slk6Q"
 DIR = "https://www.google.com/maps/dir/?api=1&destination=D-95%2C+Ispat+Nagar%2C+Kanpur%2C+Uttar+Pradesh+208022"
 EMBED = "https://www.google.com/maps?q=D-95+Ispat+Nagar+Kanpur+Uttar+Pradesh+208022&output=embed"
 PARENT = "/stretch-film-supplier-near-me/"
-LASTMOD = "2026-11-26"
+LASTMOD = "2026-12-03"
 
 CSS = """:root{--n:#0b2447;--n2:#16365f;--g:#d4a72c;--bg:#fff;--s:#f3f6fa;--t:#1b2433;--m:#55627a;--l:#dbe3ee;--link:#0b57d0;--link-h:#0842a0}
 @media(prefers-color-scheme:dark){:root{--bg:#0a1424;--s:#102038;--t:#e8eef8;--m:#a9b7cc;--l:#223555;--n:#e8eef8;--n2:#cfdcf0;--link:#ffd166;--link-h:#ffe08a}.hero,.cta{--n:#0b2447;--n2:#16365f}}
@@ -66,8 +66,34 @@ table.cmp td:nth-child(2){font-weight:600;color:var(--n)}
 .blog-tag{display:inline-block;font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;background:rgba(212,167,44,.18);color:var(--n);padding:3px 10px;border-radius:999px;margin-bottom:8px}
 .article-banner{margin:24px 0;border:1px solid var(--l);border-radius:10px;overflow:hidden;background:var(--s)}
 .article-banner img{width:100%;height:auto;display:block}
+.banner-hotspot{position:relative;margin:24px 0 14px;border-radius:10px;overflow:hidden;border:1px solid var(--l);box-shadow:0 10px 26px rgba(11,36,71,.16)}
+.banner-hotspot img{width:100%;height:auto;display:block}
+.banner-hotspot a.hs{position:absolute;display:block;border-radius:10px;text-decoration:none}
+.banner-hotspot a.hs:hover{background:rgba(255,255,255,.12);outline:2px solid rgba(255,209,102,.85)}
+.banner-hotspot a.hs:focus-visible{outline:3px solid var(--g);background:rgba(255,255,255,.14)}
+.hs-call{left:40%;top:62%;width:31.5%;height:18%}
+.hs-wa{left:72%;top:56%;width:27.5%;height:27%}
+.hs-web{left:1%;top:83%;width:49%;height:14%}
+.action-strip{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 26px}
+.action-strip .btn-wa{background:#128c4a;border-color:#128c4a;color:#fff}
+.action-strip .btn-wa:hover{background:#0e723c;border-color:#0e723c}
+.action-strip .btn-navy{background:#0b2447;border-color:#0b2447;color:#fff}
+.faq-card{border:1px solid var(--l);border-left:4px solid var(--g);border-radius:6px;padding:16px 18px;margin:12px 0;background:var(--s)}
+.faq-card h3{margin:0 0 8px;font-size:18px;color:var(--n)}
+.faq-card p{margin:0;max-width:none}
+.quote-grid{display:grid;gap:24px;grid-template-columns:1.4fr .9fr;align-items:start;margin:20px 0 12px}
+.quote-form{background:var(--s);border:1px solid var(--l);border-radius:10px;padding:22px}
+.quote-form label{display:block;font-weight:700;font-size:14.5px;margin:12px 0 5px;color:var(--n)}
+.quote-form label:first-child{margin-top:0}
+.quote-form input,.quote-form select,.quote-form textarea{width:100%;padding:10px 12px;border:1px solid var(--l);border-radius:6px;font:inherit;background:var(--bg);color:var(--t)}
+.quote-form button{margin-top:16px;cursor:pointer;font:inherit;width:100%}
+.qr-card{background:linear-gradient(135deg,#0b2447,#16365f);color:#fff;border-radius:10px;padding:22px;text-align:center;border-top:5px solid var(--g)}
+.qr-card h3{color:#fff;margin:0 0 8px}
+.qr-card p{color:#d6e0f0;font-size:15px;margin:0 0 14px}
+.qr-card img{background:#fff;padding:10px;border-radius:10px;margin:0 auto 14px;display:block;max-width:200px;width:100%;height:auto}
+.qr-card .btn{display:block;margin:8px 0;text-align:center}
 ul.clean,ol.clean{padding-left:22px;max-width:72ch}ul.clean li,ol.clean li{margin-bottom:8px}
-@media(max-width:760px){.pic{float:none;margin:0 0 14px;max-width:100%;width:100%}.hero .w{grid-template-columns:1fr}nav a{margin:0 12px 0 0}.bar{padding:8px 0}.cta-inline{padding:18px}}
+@media(max-width:760px){.pic{float:none;margin:0 0 14px;max-width:100%;width:100%}.hero .w,.quote-grid{grid-template-columns:1fr}nav a{margin:0 12px 0 0}.bar{padding:8px 0}.cta-inline{padding:18px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}"""
 
 ROLL = f'<img src="{BASE}/assets/stretch-film-pallet-hero.webp" width="720" height="523" alt="Transparent stretch film rolls stacked on a pallet" fetchpriority="high" decoding="async">'
@@ -239,13 +265,13 @@ FAQ_PARENT = [
 ]
 
 
-def schema(trail, faqs=None, article=None, about_page=None):
+def schema(trail, faqs=None, article=None, about_page=None, product_service=None):
     graph = [{
-        "@type": "LocalBusiness",
+        "@type": ["LocalBusiness", "Organization"],
         "@id": f"{DOMAIN}/#business",
         "name": NAME,
         "founder": {"@type": "Person", "name": "Sujeet Saini"},
-        "description": "Industrial packaging and stretch film supplier in Ispat Nagar, Kanpur supplying hand-grade, machine-grade, transparent and black LLDPE stretch film rolls across Kanpur and Unnao.",
+        "description": "Industrial packaging supplier in Ispat Nagar, Kanpur supplying stretch film rolls and HDPE plastic jerry cans across Kanpur and Unnao.",
         "url": f"{DOMAIN}/",
         "logo": f"{DOMAIN}/assets/logo.webp",
         "image": f"{DOMAIN}/assets/stretch-film-pallet-hero.webp",
@@ -278,6 +304,29 @@ def schema(trail, faqs=None, article=None, about_page=None):
             "closes": "20:00",
         },
     }]
+    if product_service:
+        graph.append({
+            "@type": "Product",
+            "name": product_service["name"],
+            "description": product_service["description"],
+            "image": product_service["images"],
+            "category": product_service["category"],
+            "material": product_service["material"],
+            "brand": {"@type": "Brand", "name": NAME},
+            "manufacturer": {"@id": f"{DOMAIN}/#business"},
+        })
+        graph.append({
+            "@type": "Service",
+            "name": product_service["service_name"],
+            "serviceType": product_service["service_type"],
+            "description": product_service["service_description"],
+            "provider": {"@id": f"{DOMAIN}/#business"},
+            "areaServed": [
+                {"@type": "City", "name": "Kanpur"},
+                {"@type": "City", "name": "Unnao"},
+            ],
+            "url": product_service["url"],
+        })
     if about_page:
         graph.append({
             "@type": "AboutPage",
@@ -337,10 +386,10 @@ GTM_BODY = """<!-- Google Tag Manager (noscript) -->
 <!-- End Google Tag Manager (noscript) -->"""
 
 
-def page(path, title, desc, h1, lead, body, trail, faqs=None, hero_img=None, og_image=None, og_type="website", article=None, robots=None, about_page=None):
+def page(path, title, desc, h1, lead, body, trail, faqs=None, hero_img=None, og_image=None, og_type="website", article=None, robots=None, about_page=None, product_service=None):
     bc = " &rsaquo; ".join(f'<a href="{BASE}{u}">{n}</a>' if i < len(trail) - 1 else n for i, (n, u) in enumerate(trail))
     crumb = f'<nav class="crumb w" aria-label="Breadcrumb">{bc}</nav>' if len(trail) > 1 else ""
-    ld = schema(trail, faqs, article, about_page) if robots != "noindex" else ""
+    ld = schema(trail, faqs, article, about_page, product_service) if robots != "noindex" else ""
     locs = " ".join(f'<a href="{BASE}{url(l["slug"])}">{l["name"]}</a>' for l in LOCS)
     img_tag = hero_img if hero_img is not None else ROLL
     og_img = og_image or f"{DOMAIN}/assets/stretch-film-pallet-hero.webp"
@@ -357,13 +406,13 @@ def page(path, title, desc, h1, lead, body, trail, faqs=None, hero_img=None, og_
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{t_esc}"><meta name="twitter:description" content="{d_esc}"><meta name="twitter:image" content="{og_img}">
 <link rel="icon" href="{BASE}/favicon.ico" sizes="48x48"><link rel="shortcut icon" href="{BASE}/favicon.ico"><link rel="icon" type="image/png" href="{BASE}/assets/icon-192.png" sizes="192x192"><link rel="apple-touch-icon" href="{BASE}/assets/apple-touch-icon.png"><style>{CSS}</style>{ld}</head><body>
 {GTM_BODY}
-<header><div class="w bar"><a class="logo" href="{BASE}/"><img src="{BASE}/assets/logo.webp" width="40" height="40" alt="SAINI TRADERS logo"><span>SAINI <b>TRADERS</b></span></a><nav aria-label="Main"><a href="{BASE}{PARENT}">Stretch Film</a><a href="{BASE}{url("kanpur")}">Kanpur</a><a href="{BASE}/blog/">Blog</a><a href="{BASE}/about/">About</a><a href="#contact">Contact</a></nav></div></header>
+<header><div class="w bar"><a class="logo" href="{BASE}/"><img src="{BASE}/assets/logo.webp" width="40" height="40" alt="SAINI TRADERS logo"><span>SAINI <b>TRADERS</b></span></a><nav aria-label="Main"><a href="{BASE}{PARENT}">Stretch Film</a><a href="{BASE}/plastic-jerry-can-manufacturer-kanpur/">Jerry Cans</a><a href="{BASE}{url("kanpur")}">Kanpur</a><a href="{BASE}/blog/">Blog</a><a href="{BASE}/about/">About</a><a href="#contact">Contact</a></nav></div></header>
 {crumb}
 <section class="hero"><div class="w"><div><h1>{h1}</h1><p>{lead}</p><a class="btn" href="{WA_MSG}" rel="noopener">WhatsApp enquiry</a><a class="btn o" href="tel:+919140948445">Call 09140948445</a></div><div>{img_tag}</div></div></section>
 <main class="w">{body}</main>
 <section class="cta" id="contact"><div class="w"><h2>Contact {NAME}</h2><p>{ADDR}<br>Open Monday to Sunday, 9:00 AM to 8:00 PM</p><p>Phone: <a href="tel:+919140948445">09140948445</a> / <a href="tel:+917786843061">07786843061</a></p><a class="btn" href="{WA_MSG}" rel="noopener">Chat on WhatsApp</a> <a class="btn o" href="{DIR}" rel="noopener">Get directions</a> <a class="btn o" href="{GBP}" rel="noopener">View on Google Maps</a></div></section>
 <div class="w" style="padding-top:24px"><iframe class="map" title="SAINI TRADERS location map, Ispat Nagar, Kanpur" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="{EMBED}"></iframe></div>
-<footer><div class="w"><p><strong>{NAME}</strong> (packagingtraders.in), Industrial Stretch Film &amp; Packaging Supplier, Ispat Nagar, Kanpur.</p><p>{locs} <a href="{BASE}/blog/">Blog</a> <a href="{BASE}/about/">About Us</a></p></div></footer>
+<footer><div class="w"><p><strong>{NAME}</strong> (packagingtraders.in), Industrial Stretch Film &amp; Plastic Jerry Can Supplier, Ispat Nagar, Kanpur.</p><p>{locs} <a href="{BASE}/plastic-jerry-can-manufacturer-kanpur/">Plastic Jerry Cans</a> <a href="{BASE}/blog/">Blog</a> <a href="{BASE}/about/">About Us</a></p></div></footer>
 <a class="btn fab" href="{WA_MSG}" rel="noopener" aria-label="Chat on WhatsApp">WhatsApp</a></body></html>'''
 
 
@@ -495,7 +544,7 @@ AREA_BODIES = {
 </ul>
 
 <h2>Citywide Coverage Across Kanpur Industrial &amp; Commercial Zones</h2>
-<p>Our active delivery network covers all major Kanpur belts directly from Ispat Nagar, including <a href="{BASE}{url("panki")}">Panki Industrial Area</a>, <a href="{BASE}{url("dada-nagar")}">Dada Nagar</a>, <a href="{BASE}{url("fazalganj")}">Fazalganj</a>, <a href="{BASE}{url("ratan-lal-nagar")}">Ratan Lal Nagar</a>, <a href="{BASE}{url("kidwai-nagar")}">Kidwai Nagar</a>, and <a href="{BASE}{url("shastri-nagar")}">Shastri Nagar</a>, alongside scheduled bulk orders for <a href="{BASE}{url("unnao")}">Unnao</a>. Review our full <a href="{BASE}{PARENT}">stretch film specifications</a> or read our <a href="{BASE}/blog/best-stretch-film-for-pallet-wrapping/">pallet wrapping buyer's guide</a> before requesting today's rate.</p>
+<p>Our active delivery network covers all major Kanpur belts directly from Ispat Nagar, including <a href="{BASE}{url("panki")}">Panki Industrial Area</a>, <a href="{BASE}{url("dada-nagar")}">Dada Nagar</a>, <a href="{BASE}{url("fazalganj")}">Fazalganj</a>, <a href="{BASE}{url("ratan-lal-nagar")}">Ratan Lal Nagar</a>, <a href="{BASE}{url("kidwai-nagar")}">Kidwai Nagar</a>, and <a href="{BASE}{url("shastri-nagar")}">Shastri Nagar</a>, alongside scheduled bulk orders for <a href="{BASE}{url("unnao")}">Unnao</a>. Review our full <a href="{BASE}{PARENT}">stretch film specifications</a>, explore our <a href="{BASE}/plastic-jerry-can-manufacturer-kanpur/">HDPE plastic jerry cans in Kanpur</a>, or read our <a href="{BASE}/blog/best-stretch-film-for-pallet-wrapping/">pallet wrapping buyer's guide</a> before requesting today's rate.</p>
 
 <div class="cta-inline">
   <h3>Need Today's Wholesale Stretch Film Rate in Kanpur?</h3>
@@ -1167,6 +1216,10 @@ hbody = f'''<h2>Industrial Stretch Film Rolls Supplied Direct from Ispat Nagar, 
   </table>
 </div>
 
+<h2>HDPE Plastic Jerry Cans for Industrial &amp; Commercial Packaging</h2>
+<p>Alongside stretch film rolls, SAINI TRADERS also supplies durable, rectangular <strong>HDPE plastic jerry cans in Kanpur</strong> with integrated handles and secure screw-neck caps for chemicals, oils, industrial liquids, and commercial bulk storage.</p>
+<p><a class="btn" href="{BASE}/plastic-jerry-can-manufacturer-kanpur/" style="color:#0b2447">Explore Plastic Jerry Cans &amp; Bulk Quotes</a></p>
+
 <h2>Why Kanpur Factories &amp; Traders Order Direct from SAINI TRADERS</h2>
 <div class="grid">
   <div class="card"><h3>Transparent Net &amp; Core Weight</h3><p>Paper core weight and net LLDPE film weight are declared clearly upfront. Weigh rolls on your own scale at delivery with zero ambiguity.</p></div>
@@ -1261,6 +1314,7 @@ ABOUT_BODY = f'''<h2>Who We Are: Direct Industrial Stretch Film Supply in Kanpur
   <li><strong>Machine-grade stretch film:</strong> High-elongation rolls engineered for semi-automatic and automatic pallet wrapping machines with steady tension.</li>
   <li><strong>Transparent stretch film:</strong> High-clarity wrap that keeps barcodes, shipping marks, and carton labels readable throughout transit.</li>
   <li><strong>Black stretch film:</strong> Opaque wrap for privacy, pilferage deterrence, and UV protection on sensitive or high-value loads.</li>
+  <li><strong>HDPE plastic jerry cans:</strong> Durable rectangular industrial liquid containers with integrated handles and screw-neck caps. Explore our dedicated <a href="{BASE}/plastic-jerry-can-manufacturer-kanpur/">Plastic Jerry Can Manufacturer in Kanpur</a> page for sizes and bulk supply options.</li>
 </ul>
 <p>Compare full product grades on our <a href="{BASE}{PARENT}">Stretch Film Range page</a>, or read our detailed <a href="{BASE}{BLOG_SLUG}">Best Stretch Film for Pallet Wrapping Buyer's Guide</a> to understand micron selection and cost per kg.</p>
 
@@ -1298,23 +1352,285 @@ write(
 )
 
 # ============================================================
-# 6. BRANDED 404 PAGE: /404.html
+# 6. PRODUCT / SERVICE PAGE: /plastic-jerry-can-manufacturer-kanpur/
+# ============================================================
+JERRY_PATH = "/plastic-jerry-can-manufacturer-kanpur/"
+JERRY_TITLE = "High Quality Plastic Jerry Can Manufacturer in Kanpur | SAINI TRADERS"
+JERRY_DESC = "Looking for plastic jerry cans in Kanpur? Explore HDPE jerry can sizes, material specs, wholesale pricing & bulk supply from SAINI TRADERS, Ispat Nagar."
+JERRY_IMG_URL = f"{DOMAIN}/assets/plastic-jerry-can-manufacturer-kanpur.webp"
+JERRY_WA_BASE = "https://wa.me/919140948445"
+JERRY_WA_MSG = JERRY_WA_BASE + "?text=Hello%20SAINI%20TRADERS%2C%20I%20need%20a%20bulk%20quote%20for%20HDPE%20Plastic%20Jerry%20Cans.%20Please%20share%20sizes%20and%20today%27s%20price."
+JERRY_HERO_TAG = f'<img src="{BASE}/assets/plastic-jerry-can-manufacturer-kanpur.webp" width="1024" height="576" alt="High Quality Plastic Jerry Can Manufacturer in Kanpur by SAINI TRADERS with white HDPE jerry cans, phone 09140948445 and scannable WhatsApp QR code" fetchpriority="high" decoding="async">'
+
+JERRY_FAQS = [
+    (
+        "What is a plastic jerry can and what material is used to manufacture it?",
+        "A plastic jerry can is a heavy-duty rectangular liquid container with an integrated top handle and screw-neck opening designed for safe industrial and commercial storage and transport. Quality plastic jerry cans are manufactured from High-Density Polyethylene (HDPE), which delivers strong impact resistance, chemical compatibility, and reliable stacking performance.",
+    ),
+    (
+        "What sizes of plastic jerry cans are available?",
+        "We handle multiple standard commercial and industrial plastic jerry can capacities suitable for small retail packs through bulk liquid drums and warehouse containers. Call 09140948445 or message us on WhatsApp with your required litre capacity to confirm live ready stock and exact specifications.",
+    ),
+    (
+        "How is plastic jerry can price calculated for wholesale and bulk orders?",
+        "Plastic jerry can price depends on litre capacity, HDPE resin grade, container gram weight and wall thickness, cap type (standard screw cap, inner plug, or tamper-evident closure), and total order quantity. Because polymer rates vary with batch specifications, we share live wholesale pricing on call or WhatsApp with full transparency.",
+    ),
+    (
+        "How do I choose a reliable jerry can manufacturer in Kanpur or India?",
+        "When comparing any jerry can manufacturer in Kanpur or jerry can manufacturers in India, verify four details before placing a bulk order: consistent HDPE material grade, uniform wall thickness without thin corners, leak-resistant screw neck and cap fit, and local delivery speed. Sourcing locally in Kanpur saves freight and allows direct sample inspection before committing to volume.",
+    ),
+    (
+        "Where can I find plastic jerry can manufacturers near me in Kanpur?",
+        "SAINI TRADERS operates from D-95, Ispat Nagar, Bhautipratappur, Kanpur (208022), actively supplying plastic jerry cans across Panki Industrial Area, Dada Nagar, Fazalganj, Ratan Lal Nagar, Kidwai Nagar, Shastri Nagar, and neighbouring Unnao. Visit our stock point face-to-face or call 09140948445 for prompt local dispatch.",
+    ),
+    (
+        "Can I order plastic jerry cans in bulk or request customized options?",
+        "Yes. Both wholesale carton lots and recurring bulk factory orders are available. Depending on order volume, we also discuss specific capacity, weight, cap configuration, and colour or labelling requirements directly with your procurement team.",
+    ),
+    (
+        "How can I request a quotation from SAINI TRADERS?",
+        "Call 09140948445 or 07786843061, message us directly on WhatsApp, or use the Request a Bulk Quote form at the bottom of this page with your preferred capacity, required quantity, and delivery location for a quick wholesale quotation.",
+    ),
+]
+
+jerry_faq_html = "".join(
+    f'<div class="faq-card"><h3>{q}</h3><p>{a}</p></div>'
+    for q, a in JERRY_FAQS
+)
+
+JERRY_BODY = f'''<div class="banner-hotspot">
+  <img src="{BASE}/assets/plastic-jerry-can-manufacturer-kanpur.webp" width="1024" height="576" loading="eager" decoding="async" alt="Plastic Jerry Can Manufacturer in Kanpur banner by SAINI TRADERS with clickable Call Now 09140948445 and scannable WhatsApp QR code">
+  <a class="hs hs-call" href="tel:+919140948445" aria-label="Call Now: 09140948445"></a>
+  <a class="hs hs-wa" href="{JERRY_WA_BASE}" rel="noopener" aria-label="WhatsApp Now: Scan QR Code or Click to Chat"></a>
+  <a class="hs hs-web" href="{BASE}/" aria-label="Visit packagingtraders.in homepage"></a>
+</div>
+
+<div class="action-strip">
+  <a class="btn" href="tel:+919140948445">Call Now: 09140948445</a>
+  <a class="btn btn-wa" href="{JERRY_WA_BASE}" rel="noopener">WhatsApp Now</a>
+  <a class="btn btn-navy" href="#bulk-quote">Request Bulk Quote Form</a>
+</div>
+
+<div class="trust-bar">Direct Wholesale Supply in Kanpur &nbsp;|&nbsp; Durable HDPE Containers &nbsp;|&nbsp; Multiple Industrial Capacities &nbsp;|&nbsp; Prompt Local Dispatch</div>
+
+<h2>Plastic Jerry Can Manufacturer in Kanpur</h2>
+
+<h3>Introduction to Plastic Jerry Can Products</h3>
+<p>Industrial and commercial businesses handling liquids need containers that survive rough handling, long-distance transport, and stacked warehouse storage without leaking or cracking. As a dedicated <strong>Plastic Jerry Can Manufacturer in Kanpur</strong> and wholesale industrial packaging partner, <strong>SAINI TRADERS</strong> (<em>packagingtraders.in</em>), led by owner <strong>Sujeet Saini</strong> from Ispat Nagar, supplies high-quality HDPE plastic jerry cans built for factories, chemical units, lubricant blenders, agro-processors, and wholesale traders across Kanpur and Unnao.</p>
+
+<h3>Rectangular Plastic Jerry Can Design</h3>
+<p>Unlike round drums that leave wasted gaps inside trucks and storerooms, rectangular plastic jerry cans maximise every inch of pallet and floor space. Ribbed side panels add structural rigidity so filled cans resist bulging and stay stable when tightly unitised with our <a href="{BASE}{PARENT}">industrial stretch film rolls</a> during transit.</p>
+
+<h3>Applications in Commercial and Industrial Packaging</h3>
+<p>From manufacturing plants in <a href="{BASE}{url("panki")}">Panki</a> and <a href="{BASE}{url("dada-nagar")}">Dada Nagar</a> to heavy engineering workshops in <a href="{BASE}{url("fazalganj")}">Fazalganj</a> and export units in <a href="{BASE}{url("unnao")}">Unnao</a>, rectangular HDPE jerry cans serve as the standard workhorse for packing industrial chemicals, cleaning liquids, lubricants, adhesives, edible oils, and commercial bulk liquids.</p>
+
+<h2>Our Plastic Jerry Can Product Range</h2>
+
+<h3>White Plastic Jerry Cans</h3>
+<p>Natural and opaque white HDPE plastic jerry cans are our most widely demanded B2B packaging containers. Clean white walls keep external product stickers, batch codes, and hazard labels clearly readable while giving finished goods a neat, professional dispatch appearance.</p>
+
+<h3>Available Jerry Can Capacities</h3>
+<p>Different dispatch operations call for different container volumes, from compact retail-ready liquid cans to heavy-duty bulk industrial jerry cans. We handle multiple standard capacities suited for both small-batch commercial filling and high-volume factory packaging. Share your required litre size on call or WhatsApp to confirm live stock and exact container options.</p>
+
+<h3>Different Cap and Handle Configurations</h3>
+<p>Every jerry can in our range features an integrated grip handle for safe manual pouring and lifting, paired with precision-threaded screw-neck closures. Depending on your liquid type and transit distance, discuss standard screw caps, inner seal plugs, or tamper-evident cap options before confirming your batch.</p>
+
+<div class="cta-inline">
+  <h3>Need Live Plastic Jerry Can Price &amp; Ready Sizes in Kanpur?</h3>
+  <p>Tell us your preferred litre capacity, liquid application, and quantity. We reply promptly with today's wholesale rate and Kanpur dispatch timing.</p>
+  <a class="btn" href="tel:+919140948445">Call Now: 09140948445</a>
+  <a class="btn o" href="{JERRY_WA_BASE}" rel="noopener">WhatsApp Now</a>
+  <a class="btn o" href="#bulk-quote">Fill Quick Quote Form</a>
+</div>
+
+<h2>HDPE Plastic Jerry Can Material and Features</h2>
+
+<h3>HDPE Material Properties</h3>
+<p>High-Density Polyethylene (HDPE) is the preferred polymer for industrial liquid containers because it combines high strength-to-weight efficiency with broad chemical resistance. Quality HDPE resists moisture absorption, corrosion, and environmental stress cracking far better than fragile low-grade plastics or rust-prone metal tins.</p>
+
+<h3>Plastic Body Construction</h3>
+<p>Consistent blow-moulded body construction ensures balanced wall distribution across corners, base edges, and side ribs. Reinforced sidewalls help containers withstand vertical stacking pressure in godowns and resist impact knocks during loading and unloading.</p>
+
+<h3>Handle and Screw Neck Design</h3>
+<p>A sturdy top-moulded integrated handle provides comfortable grip balance even when containers are filled to capacity. Accurate neck threading creates a snug, leak-resistant seal with matching caps so consignments arrive dry and intact at buyer gates.</p>
+
+<h2>Plastic Jerry Can Sizes and Specifications</h2>
+<p>Exact dimensions, gram weight, and cap specifications depend on the container capacity and liquid density you pack. Review the core specification parameters we verify with every B2B buyer before dispatch:</p>
+<div class="tbl-wrap">
+  <table class="cmp">
+    <thead>
+      <tr><th>Specification Parameter</th><th>Standard B2B Option</th><th>How to Confirm</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Material Grade</strong></td><td>High-Density Polyethylene (HDPE)</td><td>Matched to industrial or commercial liquid compatibility</td></tr>
+      <tr><td><strong>Container Shape</strong></td><td>Rectangular ribbed body with integrated top handle</td><td>Designed for tight palletisation &amp; truck loading</td></tr>
+      <tr><td><strong>Standard Colour</strong></td><td>White / Natural (other options on bulk discussion)</td><td>Ideal for high-contrast printed labels &amp; batch stickers</td></tr>
+      <tr><td><strong>Neck &amp; Closure</strong></td><td>Precision screw-neck opening with matching cap</td><td>Confirm standard cap, inner plug, or tamper-evident fit</td></tr>
+      <tr><td><strong>Capacity &amp; Gram Weight</strong></td><td>Multiple commercial &amp; heavy-duty capacities</td><td>Confirmed live on call/WhatsApp per required litre size</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h3>Available Capacity Options</h3>
+<p>Whether your filling line runs compact commercial packs or larger bulk industrial containers, we help you select the right litre capacity based on product weight, handling ergonomics, and distributor demand. Contact us directly to check current ready-stock sizes.</p>
+
+<h3>Product Dimensions and Weight</h3>
+<p>Container height, footprint, and empty gram weight directly affect carton fit, pallet stacking count, and drop durability. Before placing a bulk order, we share verified container weight and dimensional fit so your storage racks and transport crates match cleanly.</p>
+
+<h3>Material and Wall Thickness</h3>
+<p>Heavy or corrosive industrial liquids require higher gram-weight walls than lightweight commercial formulations. Choosing the proper HDPE wall thickness avoids costly transit leaks while keeping your per-container packaging cost controlled.</p>
+
+<h2>Applications of Plastic Jerry Cans</h2>
+
+<h3>Industrial Liquid Packaging</h3>
+<p>Chemical manufacturers, textile auxiliaries, leather chemical formulators, industrial detergent plants, and lubricant blenders rely on HDPE plastic jerry cans for dependable containment, stackable warehouse storage, and safe highway dispatch.</p>
+
+<h3>Commercial Packaging Applications</h3>
+<p>Cleaning solution suppliers, commercial kitchen oil distributors, automotive coolant packers, agro-liquid sellers, and hardware chemical traders use white rectangular jerry cans for clean branding and convenient customer pouring.</p>
+
+<h3>Storage and Transportation Requirements</h3>
+<p>Filled jerry cans frequently move across stacked pallets and multi-stop freight trucks. Pair sturdy rectangular HDPE cans with consistent <a href="{BASE}/blog/best-stretch-film-for-pallet-wrapping/">pallet wrapping stretch film</a> to lock multi-can layers tightly and prevent shifting during long-distance road transit.</p>
+
+<div class="cta-inline">
+  <h3>Looking for Bulk HDPE Jerry Can Wholesale Supply?</h3>
+  <p>Order directly from SAINI TRADERS in Ispat Nagar, Kanpur for consistent quality, honest weight specifications, and fast local delivery to your factory gate.</p>
+  <a class="btn" href="tel:+919140948445">Call Now: 09140948445</a>
+  <a class="btn o" href="{JERRY_WA_BASE}" rel="noopener">WhatsApp Now</a>
+</div>
+
+<h2>Wholesale Plastic Jerry Can Supplier in Kanpur</h2>
+
+<h3>Bulk Order Availability</h3>
+<p>As a responsive <strong>Plastic Jerry Can Supplier in Kanpur</strong>, we support regular wholesale lots and recurring bulk dispatches for factories, filling units, and distributors. Sourcing locally reduces freight overhead and keeps your filling line supplied without long outstation lead times.</p>
+
+<h3>Minimum Order Quantity</h3>
+<p>Minimum order quantities depend on your selected litre capacity, standard vs. custom colour/cap requirement, and delivery location. Both trial commercial enquiries and recurring wholesale bulk orders are welcome. Call or message us with your expected count for clear terms.</p>
+
+<h3>Customization and Supply Options</h3>
+<p>Need specific gram weights for heavy liquids, specific cap closures, or scheduled monthly replenishment for your Kanpur or Unnao plant? Discuss your filling-line requirements directly with our team so we can align consistent batch supply.</p>
+
+<h2>Why Choose SAINI TRADERS for Plastic Jerry Cans?</h2>
+
+<h3>Product Quality and Specifications</h3>
+<p>Every enquiry at <strong>SAINI TRADERS</strong> starts with honest specifications: dependable HDPE build, consistent wall strength, secure screw caps, and straightforward replacement support if supplied pieces do not match agreed batch specs.</p>
+
+<h3>Supply Capabilities Across Kanpur and Nearby Hubs</h3>
+<p>From our Ispat Nagar stock hub, we actively coordinate timely delivery across <a href="{BASE}{url("kanpur")}">Kanpur</a>, <a href="{BASE}{url("panki")}">Panki</a>, <a href="{BASE}{url("dada-nagar")}">Dada Nagar</a>, <a href="{BASE}{url("fazalganj")}">Fazalganj</a>, <a href="{BASE}{url("ratan-lal-nagar")}">Ratan Lal Nagar</a>, <a href="{BASE}{url("kidwai-nagar")}">Kidwai Nagar</a>, <a href="{BASE}{url("shastri-nagar")}">Shastri Nagar</a>, and industrial clusters in <a href="{BASE}{url("unnao")}">Unnao</a>.</p>
+
+<h3>Business Enquiry and Customer Support</h3>
+<p>With owner <strong>Sujeet Saini</strong> directly accessible by phone, WhatsApp, or face-to-face at D-95, Ispat Nagar, Kanpur, you get fast quotations, honest specification guidance, and clear local accountability. <a href="{BASE}/about/">Read more about SAINI TRADERS</a> or combine your container order with our <a href="{BASE}{PARENT}">stretch film packaging range</a>.</p>
+
+<h2>Frequently Asked Questions About Plastic Jerry Cans</h2>
+{jerry_faq_html}
+
+<h2 id="bulk-quote">Request a Bulk Quote for Plastic Jerry Cans</h2>
+<p>Share your preferred capacity, required quantity, and delivery location below for today's wholesale plastic jerry can price from SAINI TRADERS, or reach us directly on call or WhatsApp.</p>
+
+<div class="action-strip">
+  <a class="btn" href="tel:+919140948445">Call Now: 09140948445</a>
+  <a class="btn btn-wa" href="{JERRY_WA_BASE}" rel="noopener">WhatsApp Now</a>
+  <a class="btn btn-navy" href="tel:+917786843061">Alternate Call: 07786843061</a>
+</div>
+
+<div class="quote-grid">
+  <form class="quote-form" id="jerryQuoteForm" action="{JERRY_WA_BASE}" method="get" target="_blank" rel="noopener">
+    <label for="jqName">Your Name / Company Name</label>
+    <input id="jqName" type="text" placeholder="e.g. Rajesh Industries, Kanpur" required>
+
+    <label for="jqCapacity">Preferred Capacity</label>
+    <select id="jqCapacity" required>
+      <option value="">Select preferred capacity</option>
+      <option value="Small commercial capacity (1L to 5L)">Small commercial capacity (1L to 5L)</option>
+      <option value="Medium industrial capacity (10L to 20L)">Medium industrial capacity (10L to 20L)</option>
+      <option value="Heavy bulk capacity (25L to 50L)">Heavy bulk capacity (25L to 50L)</option>
+      <option value="Multiple / Mixed capacities">Multiple / Mixed capacities</option>
+    </select>
+
+    <label for="jqQty">Required Quantity (Pieces / Bulk Lot)</label>
+    <input id="jqQty" type="text" placeholder="e.g. 200 pieces or monthly bulk requirement" required>
+
+    <label for="jqLoc">Delivery Location</label>
+    <input id="jqLoc" type="text" placeholder="e.g. Panki, Dada Nagar, Fazalganj, Kanpur or Unnao" required>
+
+    <label for="jqNote">Liquid Type / Cap Requirement (Optional)</label>
+    <textarea id="jqNote" rows="2" placeholder="e.g. Chemical, oil, cleaning liquid, standard or tamper-evident cap"></textarea>
+
+    <button type="submit" class="btn">Send Bulk Quote Request on WhatsApp</button>
+  </form>
+
+  <div class="qr-card">
+    <h3>Scan QR Code on WhatsApp</h3>
+    <p>Scan with your phone camera or click below to chat directly with SAINI TRADERS for instant wholesale jerry can pricing.</p>
+    <a href="{JERRY_WA_BASE}" rel="noopener" aria-label="WhatsApp Now QR Code">
+      <img src="{BASE}/assets/whatsapp-qr-saini-traders.webp" width="220" height="220" loading="lazy" decoding="async" alt="Scannable WhatsApp QR code for SAINI TRADERS 09140948445">
+    </a>
+    <a class="btn" href="tel:+919140948445">Call Now: 09140948445</a>
+    <a class="btn o" href="{JERRY_WA_BASE}" rel="noopener">WhatsApp Now</a>
+  </div>
+</div>
+<script>
+document.getElementById("jerryQuoteForm").addEventListener("submit", function(e) {{
+  e.preventDefault();
+  var name = document.getElementById("jqName").value.trim();
+  var cap = document.getElementById("jqCapacity").value.trim();
+  var qty = document.getElementById("jqQty").value.trim();
+  var loc = document.getElementById("jqLoc").value.trim();
+  var note = document.getElementById("jqNote").value.trim();
+  var msg = "Hello SAINI TRADERS, I want a bulk quote for Plastic Jerry Cans.%0A"
+    + "Name/Company: " + encodeURIComponent(name) + "%0A"
+    + "Preferred Capacity: " + encodeURIComponent(cap) + "%0A"
+    + "Required Quantity: " + encodeURIComponent(qty) + "%0A"
+    + "Delivery Location: " + encodeURIComponent(loc);
+  if (note) msg += "%0ADetails: " + encodeURIComponent(note);
+  window.open("https://wa.me/919140948445?text=" + msg, "_blank", "noopener");
+}});
+</script>'''
+
+write(
+    JERRY_PATH,
+    page(
+        JERRY_PATH,
+        JERRY_TITLE,
+        JERRY_DESC,
+        "Plastic Jerry Can Manufacturer in Kanpur",
+        "Durable rectangular HDPE plastic jerry cans for industrial and commercial liquid packaging. Direct wholesale supply from SAINI TRADERS, Ispat Nagar, Kanpur.",
+        JERRY_BODY,
+        [("Home", "/"), ("Plastic Jerry Can Manufacturer in Kanpur", JERRY_PATH)],
+        faqs=JERRY_FAQS,
+        hero_img=JERRY_HERO_TAG,
+        og_image=JERRY_IMG_URL,
+        product_service={
+            "name": "HDPE Plastic Jerry Can",
+            "description": "Rectangular HDPE plastic jerry can with an integrated handle and screw-neck opening for industrial and commercial liquid packaging. Contact SAINI TRADERS, Kanpur for available sizes and bulk supply.",
+            "images": [JERRY_IMG_URL],
+            "category": "Plastic Packaging Containers",
+            "material": "High-Density Polyethylene (HDPE)",
+            "service_name": "Wholesale Plastic Jerry Can Supply in Kanpur",
+            "service_type": "Industrial Plastic Packaging Supply",
+            "service_description": "Bulk wholesale supply of rectangular HDPE plastic jerry cans for industrial and commercial packaging buyers in Kanpur and Unnao.",
+            "url": f"{DOMAIN}{JERRY_PATH}",
+        },
+    ),
+)
+
+# ============================================================
+# 7. BRANDED 404 PAGE: /404.html
 # ============================================================
 body_404 = f'''<h2>Page Not Found (404)</h2>
-<p>The page you are looking for may have moved or does not exist. Use the links below to explore our stretch film range, local Kanpur delivery areas, or learn about SAINI TRADERS.</p>
+<p>The page you are looking for may have moved or does not exist. Use the links below to explore our stretch film range, plastic jerry cans, local Kanpur delivery areas, or learn about SAINI TRADERS.</p>
 <div class="grid" style="margin:24px 0">
-  <div class="card"><h3><a href="{BASE}/">Homepage</a></h3><p>Overview of SAINI TRADERS stretch film supply in Kanpur.</p></div>
+  <div class="card"><h3><a href="{BASE}/">Homepage</a></h3><p>Overview of SAINI TRADERS industrial packaging supply in Kanpur.</p></div>
   <div class="card"><h3><a href="{BASE}{PARENT}">Stretch Film Range</a></h3><p>Compare hand-grade, machine-grade, transparent &amp; black rolls.</p></div>
+  <div class="card"><h3><a href="{BASE}{JERRY_PATH}">Plastic Jerry Cans</a></h3><p>HDPE rectangular plastic jerry cans &amp; bulk wholesale supply in Kanpur.</p></div>
   <div class="card"><h3><a href="{BASE}{ABOUT_PATH}">About SAINI TRADERS</a></h3><p>Meet owner Sujeet Saini &amp; our quality, pricing, and easy-return standards.</p></div>
-  <div class="card"><h3><a href="{BASE}{BLOG_INDEX}">Packaging Blog</a></h3><p>Read our pallet wrapping &amp; micron selection buyer's guide.</p></div>
 </div>'''
 
 html_404 = page(
     "",
     "Page Not Found | SAINI TRADERS, Kanpur",
-    "The requested page was not found on packagingtraders.in. Browse SAINI TRADERS stretch film rolls in Kanpur or contact us on WhatsApp.",
+    "The requested page was not found on packagingtraders.in. Browse SAINI TRADERS stretch film rolls and plastic jerry cans in Kanpur or contact us on WhatsApp.",
     "Sorry, That Page Could Not Be Found",
-    "Looking for stretch film rolls in Kanpur? Jump straight to our product range or reach us on WhatsApp.",
+    "Looking for stretch film rolls or plastic jerry cans in Kanpur? Jump straight to our products or reach us on WhatsApp.",
     body_404,
     [("Home", "/")],
     robots="noindex",
@@ -1322,12 +1638,13 @@ html_404 = page(
 open(os.path.join(OUT, "404.html"), "w", encoding="utf-8").write(html_404)
 
 # ============================================================
-# 7. CLEAN SITEMAP.XML, ROBOTS.TXT, CNAME (Existing URLs 100% unchanged!)
+# 8. CLEAN SITEMAP.XML, ROBOTS.TXT, CNAME (Existing URLs 100% unchanged!)
 # ============================================================
 sitemap_urls = [
     "/",
     ABOUT_PATH,
     PARENT,
+    JERRY_PATH,
 ] + [url(l["slug"]) for l in LOCS] + [
     BLOG_INDEX,
     BLOG_SLUG,
@@ -1393,4 +1710,4 @@ Sitemap: {DOMAIN}/sitemap.xml
 """
 open(os.path.join(OUT, "robots.txt"), "w", encoding="utf-8").write(robots_content)
 open(os.path.join(OUT, "CNAME"), "w", encoding="utf-8").write("packagingtraders.in\n")
-print("Built all 13 pages + 404.html + sitemap.xml + robots.txt successfully.")
+print("Built all 14 pages + 404.html + sitemap.xml + robots.txt successfully.")
