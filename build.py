@@ -74,6 +74,9 @@ table.cmp td:nth-child(2){font-weight:600;color:var(--n)}
 .hs-call{left:40%;top:62%;width:31.5%;height:18%}
 .hs-wa{left:72%;top:56%;width:27.5%;height:27%}
 .hs-web{left:1%;top:83%;width:49%;height:14%}
+.hs-b-call{left:2%;top:84%;width:30%;height:14%}
+.hs-b-web{left:34%;top:84%;width:35%;height:14%}
+.hs-b-wa{left:70%;top:80%;width:28%;height:19%}
 .action-strip{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 26px}
 .action-strip .btn-wa{background:#128c4a;border-color:#128c4a;color:#fff}
 .action-strip .btn-wa:hover{background:#0e723c;border-color:#0e723c}
@@ -339,10 +342,10 @@ def schema(trail, faqs=None, article=None, about_page=None, product_service=None
         })
     if article:
         graph.append({
-            "@type": "BlogPosting",
+            "@type": article.get("type", "BlogPosting"),
             "headline": article["headline"],
             "description": article["description"],
-            "image": article["image"],
+            "image": [article["image"]] if isinstance(article["image"], str) else article["image"],
             "datePublished": article["datePublished"],
             "dateModified": article["dateModified"],
             "author": {"@type": "Organization", "name": NAME, "url": f"{DOMAIN}/"},
@@ -1150,10 +1153,225 @@ write(
     ),
 )
 
+# ============================================================
+# 3B. BLOG ARTICLE 2: /blog/plastic-jerry-can-price-india/
+# ============================================================
+JERRY_BLOG_SLUG = "/blog/plastic-jerry-can-price-india/"
+JERRY_BLOG_TITLE = "Plastic Jerry Can Price in India: Sizes & Buying Guide"
+JERRY_BLOG_DESC = "Compare plastic jerry can price in India (₹18 onwards), 2L to 50L sizes, HDPE weight & buying factors. Check fresh 2–5 Kg stock & request a bulk quote."
+JERRY_BLOG_IMG = f"{DOMAIN}/assets/plastic-jerry-can-price-india.webp"
+JERRY_BLOG_HERO_TAG = f'<img src="{BASE}/assets/plastic-jerry-can-price-india.webp" width="1024" height="576" alt="Plastic Jerry Can Price in India Sizes Capacity and Buying Guide by SAINI TRADERS" fetchpriority="high" decoding="async">'
+JERRY_BLOG_WA = "https://wa.me/919140948445?text=Hello%20SAINI%20TRADERS%2C%20I%20read%20your%20Plastic%20Jerry%20Can%20Price%20guide%20and%20want%20live%20wholesale%20rates%20for%202%20to%205%20Kg%20cans."
+
+JERRY_BLOG_FAQS = [
+    (
+        "What is the price of a plastic jerry can in India?",
+        "If you are budgeting for small commercial packs, indicative starting rates for 2 Kg to 5 Kg HDPE jerry cans begin around ₹18 to ₹23.50 per piece and rise with wall thickness, virgin resin grade, and order size.",
+    ),
+    (
+        "Which plastic material is used in jerry cans?",
+        "If liquids leak or crack cheap containers during transport, switch to High-Density Polyethylene (HDPE), which offers impact strength, chemical resistance, and stackability.",
+    ),
+    (
+        "What sizes are available in plastic jerry cans?",
+        "Across India, jerry cans span 2L to 50L, and SAINI TRADERS currently holds fresh ready stock in 2 Kg, 3 Kg, 4 Kg, and 5 Kg (2L to 5.5L) sizes with larger requirements discussed on enquiry.",
+    ),
+    (
+        "How much does an empty plastic jerry can weigh?",
+        "If thin cans bulge or collapse when stacked, check the empty gram weight first: heavier gram weights mean thicker walls and safer transit for dense oils and chemicals.",
+    ),
+    (
+        "Where can I buy plastic jerry cans in bulk?",
+        "To avoid middleman markups and outstation freight delays, source directly from a local wholesale stockist like SAINI TRADERS in Kanpur and verify sample weight before bulk dispatch.",
+    ),
+    (
+        "What is the difference between a 5L and 20L jerry can?",
+        "Choose a 5L jerry can for easy one-hand pouring, retail shelves, and small packs; choose a 20L container only when factories need bulk industrial storage with heavier wall support.",
+    ),
+    (
+        "How do I choose the correct jerry can capacity?",
+        "Match container size to your liquid density, buyer handling comfort, and carton space: use 2 Kg to 5 Kg cans for agile retail and trade sales, and higher-litre drums for bulk plant consumption.",
+    ),
+]
+
+jerry_blog_faq_html = "".join(
+    f'<div class="faq-card"><h3>{q}</h3><p>{a}</p></div>'
+    for q, a in JERRY_BLOG_FAQS
+)
+
+JERRY_BLOG_BODY = f'''<div class="blog-meta">
+  <span><strong>Published by:</strong> <a href="{BASE}/">SAINI TRADERS</a></span>
+  <span>&bull;</span>
+  <span><strong>Category:</strong> <a href="{BASE}{BLOG_INDEX}">Industrial Packaging Guide</a></span>
+  <span>&bull;</span>
+  <span><strong>Updated:</strong> December 3, 2026</span>
+</div>
+
+<div class="banner-hotspot">
+  <img src="{BASE}/assets/plastic-jerry-can-price-india.webp" width="1024" height="576" loading="eager" decoding="async" alt="Plastic Jerry Can Price in India table for 2 Kg to 5 Kg HDPE jerry cans with clickable Call Now 09140948445 and scannable WhatsApp QR">
+  <a class="hs hs-b-call" href="tel:+919140948445" aria-label="Call Now: 09140948445"></a>
+  <a class="hs hs-b-web" href="{BASE}/" aria-label="Visit packagingtraders.in"></a>
+  <a class="hs hs-b-wa" href="{JERRY_BLOG_WA}" rel="noopener" aria-label="Scan QR Code on WhatsApp or Click to Chat"></a>
+</div>
+
+<p>When factories, chemical packers, oil traders, or commercial distributors compare <strong>Plastic Jerry Can Price in India</strong>, looking only at the lowest per-piece rate often backfires. A container that saves two rupees upfront can leak during highway loading, deform in stacked godowns, or fail to seal properly under liquid pressure.</p>
+<p>This buying guide breaks down what actually drives jerry can prices in India, how capacities from 2L to 50L compare, what empty container weight tells you about durability, and what to verify before placing a wholesale order. If you are sourcing locally, you can also review ready stock directly on our <a href="{BASE}/plastic-jerry-can-manufacturer-kanpur/">Plastic Jerry Can Manufacturer in Kanpur</a> page.</p>
+
+<h2>How Much Does a Plastic Jerry Can Cost in India?</h2>
+<p>Plastic jerry can prices in India are not fixed nationwide because polymer costs move with HDPE resin markets and every buyer requires a different container gram weight. At SAINI TRADERS in Kanpur, we currently keep <strong>fresh ready stock in 2 Kg to 5 Kg (2L to 5.5L) HDPE plastic jerry cans</strong>. Below are indicative starting rates to help you benchmark typical market pricing:</p>
+
+<div class="tbl-wrap">
+  <table class="cmp">
+    <thead>
+      <tr><th>Capacity (Kgs / Ltrs)</th><th>Starting Price (Per Piece)</th><th>Material &amp; Grade</th><th>Remarks</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>2 Kg (2 – 2.2 L)</strong></td><td>₹23 onwards</td><td>HDPE Plastic</td><td>Standard &amp; food-grade options</td></tr>
+      <tr><td><strong>3 Kg (3 – 3.3 L)</strong></td><td>₹23.50 onwards</td><td>HDPE Plastic</td><td>Lightweight to heavy-duty</td></tr>
+      <tr><td><strong>4 Kg (4 L)</strong></td><td>₹18 onwards</td><td>HDPE Plastic</td><td>Price varies by wall thickness</td></tr>
+      <tr><td><strong>5 Kg (5 – 5.5 L)</strong></td><td>₹18 onwards</td><td>HDPE Plastic</td><td>Standard &amp; chemical-grade options</td></tr>
+    </tbody>
+  </table>
+</div>
+<p><em>Note: These are indicative starting prices, not fixed rates. Actual quotations depend on daily HDPE rates, container gram weight, cap type, and total order quantity.</em></p>
+
+<h3>Factors That Affect Jerry Can Prices</h3>
+<p>Four technical variables determine why two identical-looking 5 litre jerry cans can carry very different prices: container gram weight (how much HDPE plastic goes into each body), virgin vs. semi-virgin resin grade, closure configuration (plain screw cap vs. inner plug or tamper-evident induction seal cap), and transport distance from the stock point.</p>
+
+<h3>Material Quality and Manufacturing Cost</h3>
+<p>Blow-moulding uniform sidewalls without thin corners requires quality HDPE granules and consistent parison control. Cheaper off-grade or heavily recycled blends reduce upfront cost per piece, but they become brittle in heat and prone to stress cracking when packed with industrial chemicals or stacked several layers high.</p>
+
+<h3>Bulk Purchasing vs Individual Orders</h3>
+<p>Individual or small retail purchases always carry higher per-piece handling and freight overhead. When businesses move to carton-level or recurring monthly wholesale quantities, manufacturers and local stockists can pass on better polymer pricing and lower landed transport cost per container.</p>
+
+<h2>Plastic Jerry Can Sizes and Available Capacities</h2>
+<p>Choosing the right <strong>jerry can capacity</strong> depends on who handles the filled container and how it ships. Currently, <strong>SAINI TRADERS maintains fresh ready stock across 2 Kg, 3 Kg, 4 Kg, and 5 Kg (2L to 5.5L) plastic jerry cans</strong>. Larger industrial capacities (10L to 50L) are widely used across Indian industries and are explained below for comparison; check live availability directly on enquiry.</p>
+
+<h3>5 Litre Plastic Jerry Can</h3>
+<p>The <strong>5 litre jerry can</strong> (including 2 Kg, 3 Kg, 4 Kg, and 5 Kg / 5.5L commercial sizes) is the most versatile pack size in India. Easy to lift and pour with one hand, it is heavily used for edible oils, cleaning liquids, phenyl, automotive coolants, agro-liquids, and small chemical batches. Fresh stock in 2 Kg to 5 Kg HDPE jerry cans is ready for immediate dispatch from our Kanpur hub.</p>
+
+<h3>10 Litre Plastic Jerry Can</h3>
+<p>Across commercial distribution, a <strong>10 litre jerry can</strong> bridges retail packs and bulk factory cans. It is commonly chosen by catering oil suppliers, laundry chemical vendors, and medium-volume lubricant packers who want fewer refills than 5L cans while staying manageable for manual delivery staff.</p>
+
+<h3>15 Litre Plastic Jerry Can</h3>
+<p>The <strong>15 litre jerry can</strong> is popular in edible oil wholesale, commercial housekeeping supply, and regional liquid trade where standard tin-equivalent volumes are preferred in a rust-free, reusable HDPE body.</p>
+
+<h3>20 Litre Plastic Jerry Can</h3>
+<p>A <strong>20 litre jerry can</strong> is an industrial standard for factories, chemical blenders, textile auxiliaries, and automotive workshops. Because filled weight exceeds 20 kg for denser liquids, buyers should always verify heavy wall thickness and top-load stacking strength before selecting this capacity.</p>
+
+<h3>25 Litre, 30 Litre and 50 Litre Options</h3>
+<p><strong>25 litre, 30 litre, and 50 litre jerry cans</strong> serve high-volume industrial plants, chemical transport, and bulk raw-material storage where forklift or two-person handling is normal. Always confirm exact stock availability, cap venting needs, and stacking limits with your supplier before ordering large-volume drums.</p>
+
+<h2>Plastic Jerry Can Dimensions and Weight</h2>
+
+<h3>Understanding Jerry Can Dimensions</h3>
+<p><strong>Jerry can dimensions</strong> (height, length, width, and neck diameter) determine how many containers fit cleanly inside an outer corrugated master carton or across a standard wooden pallet. Even a 10 mm mismatch in width can force awkward truck loading and wasted freight space.</p>
+
+<h3>Capacity vs Physical Dimensions</h3>
+<p>Two containers with the same 5L nominal capacity can have different footprints depending on whether the mould is tall-and-slim or wide-and-compact. Tall designs save shelf width, while wider bases provide better stability on conveyor lines and moving trucks.</p>
+
+<h3>Factors Affecting Empty Container Weight</h3>
+<p><strong>Empty jerry can weight</strong> (measured in grams) is the clearest indicator of wall strength. Light commercial cans for water-based cleaners use lower gram weight to stay economical, whereas heavy-duty chemical or long-haul export cans require higher gram weights to prevent panelling, corner splits, and leakage.</p>
+
+<h2>What Material Is Used in Plastic Jerry Cans?</h2>
+
+<h3>HDPE Plastic and Its Properties</h3>
+<p>Nearly all reliable industrial jerry cans are moulded from <strong>High-Density Polyethylene (HDPE)</strong>. HDPE delivers high tensile strength, strong drop resistance, moisture protection, and chemical compatibility across acids, alkalis, oils, and detergents without rusting like metal containers.</p>
+
+<h3>Virgin Plastic vs Recycled Plastic</h3>
+<p>Virgin HDPE provides clean white or natural appearance, predictable impact strength, and suitability for food-grade or sensitive chemical formulations. Recycled or regrind HDPE lowers cost for non-critical utility liquids, but colour consistency, odour neutrality, and stress-crack resistance are lower than virgin grades.</p>
+
+<h3>Material Selection for Different Applications</h3>
+<p>Match polymer grade strictly to what goes inside: choose food-grade virgin HDPE for edible oils and consumables, chemical-grade heavy-wall HDPE for industrial solvents or cleaners, and standard commercial HDPE for routine non-hazardous liquids.</p>
+
+<h2>Different Types of Plastic Jerry Cans</h2>
+
+<h3>Rectangular Plastic Jerry Cans</h3>
+<p>Rectangular jerry cans with ribbed sidewalls are the preferred B2B format because they sit flush side-by-side with zero dead air space. Ribbing stiffens the body so multi-can stacks wrap tightly with <a href="{BASE}/blog/best-stretch-film-for-pallet-wrapping/">pallet wrapping stretch film</a> for safe highway movement.</p>
+
+<h3>Small Capacity Jerry Cans</h3>
+<p>Small capacities from <strong>2 Kg to 5 Kg (2L to 5.5L)</strong> dominate retail shelves, hardware counters, and distributor cartons. They balance durable HDPE protection with effortless single-hand pouring and clear front-panel space for printed brand stickers.</p>
+
+<h3>Industrial Plastic Jerry Cans</h3>
+<p>Heavy-duty industrial jerry cans are built with thicker walls, reinforced base edges, and deeper screw-neck threading to withstand multi-tier warehouse stacking, forklift transfers, and dense liquid loads.</p>
+
+<h2>What to Check Before Buying a Plastic Jerry Can</h2>
+
+<h3>Material and Product Quality</h3>
+<p>Inspect sample cans under strong light for uniform wall thickness, clean finish around the mould seam, and absence of brittle spots or strong recycled odour. Ask the supplier to state the empty gram weight clearly.</p>
+
+<h3>Capacity and Dimensions</h3>
+<p>Confirm overflow capacity versus nominal fill capacity (for example, a 5L pack typically needs 5.2L to 5.5L headspace so liquids do not spill during capping) and verify dimensions against your cartons or racks.</p>
+
+<h3>Cap, Handle and Opening Design</h3>
+<p>Check that the screw cap threads smoothly without cross-threading, test whether an inner bung/plug or induction wad is required to stop leaks during upside-down handling, and ensure the handle offers comfortable finger clearance.</p>
+
+<h3>Application and Compatibility Requirements</h3>
+<p>Always test your actual liquid inside a sample can for 48 to 72 hours if you pack strong chemicals, oils, or warm-filled liquids, checking for panelling, softening, or cap loosening before locking a bulk order.</p>
+
+<h2>Where to Buy Plastic Jerry Cans in India?</h2>
+
+<h3>Direct Manufacturers</h3>
+<p>Buying directly from blow-moulding manufacturers works well for continuous full-truckload plant schedules or custom-moulded branding, though minimum order quantities and lead times are usually higher.</p>
+
+<h3>Wholesale Suppliers</h3>
+<p>Regional wholesale packaging suppliers keep fast-moving capacities ready in local stock, letting factories, traders, and commercial packers source consistent batches quickly without paying long-distance freight on bulky empty containers.</p>
+
+<h3>Bulk Purchase and Quotation Process</h3>
+<p>To get an accurate wholesale quotation fast, share four details in your first enquiry: required litre/kg capacity, liquid application (standard, food-grade, or chemical-grade), estimated quantity, and delivery city or industrial area.</p>
+
+<h2>Frequently Asked Questions About Plastic Jerry Cans</h2>
+{jerry_blog_faq_html}
+
+<div class="cta-inline">
+  <h3>Looking for Plastic Jerry Cans in Bulk?</h3>
+  <p>Explore ready fresh stock in 2 Kg to 5 Kg HDPE containers and wholesale supply options from our <a href="{BASE}/plastic-jerry-can-manufacturer-kanpur/" style="color:#ffd166;font-weight:700;text-decoration:underline">Plastic Jerry Can Manufacturer in Kanpur</a> page. Contact the SAINI TRADERS team to confirm available capacities, wall weight specifications, and today's bulk quotation.</p>
+  <a class="btn" href="{BASE}/plastic-jerry-can-manufacturer-kanpur/">Plastic Jerry Can Manufacturer in Kanpur</a>
+  <a class="btn o" href="tel:+919140948445">Call Now: 09140948445</a>
+  <a class="btn o" href="{JERRY_BLOG_WA}" rel="noopener">WhatsApp for Today's Rate</a>
+</div>'''
+
+write(
+    JERRY_BLOG_SLUG,
+    page(
+        JERRY_BLOG_SLUG,
+        JERRY_BLOG_TITLE,
+        JERRY_BLOG_DESC,
+        "Plastic Jerry Can Price in India: Sizes, Capacity and Buying Guide",
+        "Understand HDPE plastic jerry can prices in India, 2L to 50L capacities, empty container weight, and key bulk buying checks.",
+        JERRY_BLOG_BODY,
+        [("Home", "/"), ("Blog", BLOG_INDEX), ("Plastic Jerry Can Price in India", JERRY_BLOG_SLUG)],
+        faqs=JERRY_BLOG_FAQS,
+        hero_img=JERRY_BLOG_HERO_TAG,
+        og_image=JERRY_BLOG_IMG,
+        og_type="article",
+        wa_msg=JERRY_BLOG_WA,
+        include_founder=False,
+        article={
+            "type": "Article",
+            "headline": "Plastic Jerry Can Price in India: Sizes, Capacity and Buying Guide",
+            "description": "A buying guide covering plastic jerry can prices, sizes, capacities, materials and important purchasing considerations in India.",
+            "image": JERRY_BLOG_IMG,
+            "url": f"{DOMAIN}{JERRY_BLOG_SLUG}",
+            "datePublished": "2026-12-03",
+            "dateModified": LASTMOD,
+        },
+    ),
+)
+
 BLOG_INDEX_BODY = f'''<h2>Latest Packaging Guides &amp; Buying Resources</h2>
-<p>Practical industrial packaging articles from <a href="{BASE}/">SAINI TRADERS</a> (<em>packagingtraders.in</em>) to help Kanpur and Unnao factories, warehouses, and logistics teams choose the right <a href="{BASE}{PARENT}">stretch film for pallet packaging</a>, cut film waste, and verify true per-kg value before ordering in bulk.</p>
+<p>Practical industrial packaging articles from <a href="{BASE}/">SAINI TRADERS</a> (<em>packagingtraders.in</em>) to help Kanpur, Unnao, and Indian businesses compare <a href="{BASE}{PARENT}">stretch film for pallet packaging</a> and <a href="{BASE}/plastic-jerry-can-manufacturer-kanpur/">HDPE plastic jerry cans</a> before placing wholesale orders.</p>
 
 <div class="grid" style="margin-top:20px">
+  <article class="blog-card">
+    <a href="{BASE}{JERRY_BLOG_SLUG}"><img src="{BASE}/assets/plastic-jerry-can-price-india.webp" width="1024" height="576" loading="lazy" decoding="async" alt="Plastic Jerry Can Price in India Sizes Capacity and Buying Guide"></a>
+    <div class="bc-body">
+      <span class="blog-tag">Price &amp; Buying Guide</span>
+      <h3><a href="{BASE}{JERRY_BLOG_SLUG}">Plastic Jerry Can Price in India: Sizes, Capacity and Buying Guide</a></h3>
+      <p>Compare 2 Kg to 5 Kg starting rates (₹18 onwards), 2L to 50L capacities, HDPE weight, and bulk buying checks before ordering containers.</p>
+      <a class="btn" href="{BASE}{JERRY_BLOG_SLUG}" style="color:#0b2447">Read Full Guide &rarr;</a>
+    </div>
+  </article>
   <article class="blog-card">
     <a href="{BASE}{BLOG_SLUG}"><img src="{BASE}/assets/best-stretch-film-for-pallet-wrapping.webp" width="1024" height="576" loading="lazy" decoding="async" alt="Best Stretch Film for Pallet Wrapping Buyer's Guide"></a>
     <div class="bc-body">
@@ -1167,14 +1385,14 @@ BLOG_INDEX_BODY = f'''<h2>Latest Packaging Guides &amp; Buying Resources</h2>
 
 <h2>Key Packaging Topics We Cover for Industrial Buyers</h2>
 <div class="grid">
-  <div class="card"><h3>Hand vs. Machine Grade Selection</h3><p>Calculate when daily pallet output justifies moving from manual rolls to pre-stretch machine film.</p></div>
-  <div class="card"><h3>Micron &amp; Load Matching</h3><p>Stop snapping and over-wrapping by matching LLDPE gauge to carton weight, sharp edges, and transit distance.</p></div>
+  <div class="card"><h3>Jerry Can Price &amp; Capacity</h3><p>Understand how gram weight, HDPE grade, and bulk volume shape plastic jerry can rates from 2L to 50L.</p></div>
+  <div class="card"><h3>Hand vs. Machine Stretch Film</h3><p>Calculate when daily pallet output justifies moving from manual rolls to pre-stretch machine film.</p></div>
   <div class="card"><h3>Net Weight vs. Core Weight</h3><p>Learn how to compare wholesale per-kg quotations accurately without getting caught by heavy paper cores.</p></div>
-  <div class="card"><h3>Clear vs. Black Film Uses</h3><p>Choose transparent wrap for barcode scanning or opaque black film for pilferage control and UV protection.</p></div>
+  <div class="card"><h3>Industrial Load Protection</h3><p>Combine leak-resistant HDPE jerry cans with consistent stretch film for safe warehouse stacking and transit.</p></div>
 </div>
 
-<h2>Explore Direct Stretch Film Supply Across Kanpur &amp; Unnao</h2>
-<p>Ready to order directly from local Kanpur stock? View our complete <a href="{BASE}{PARENT}">Stretch Film Range</a> or check active delivery details for <a href="{BASE}{url("kanpur")}">Kanpur</a>, <a href="{BASE}{url("dada-nagar")}">Dada Nagar</a>, <a href="{BASE}{url("panki")}">Panki</a>, <a href="{BASE}{url("fazalganj")}">Fazalganj</a>, <a href="{BASE}{url("ratan-lal-nagar")}">Ratan Lal Nagar</a>, <a href="{BASE}{url("kidwai-nagar")}">Kidwai Nagar</a>, <a href="{BASE}{url("shastri-nagar")}">Shastri Nagar</a>, and <a href="{BASE}{url("unnao")}">Unnao</a>.</p>'''
+<h2>Explore Direct Packaging Supply Across Kanpur &amp; Unnao</h2>
+<p>Ready to order directly from local Kanpur stock? View our <a href="{BASE}/plastic-jerry-can-manufacturer-kanpur/">Plastic Jerry Can Manufacturer in Kanpur</a> page, explore our <a href="{BASE}{PARENT}">Stretch Film Range</a>, or check local delivery pages for <a href="{BASE}{url("kanpur")}">Kanpur</a>, <a href="{BASE}{url("dada-nagar")}">Dada Nagar</a>, <a href="{BASE}{url("panki")}">Panki</a>, <a href="{BASE}{url("fazalganj")}">Fazalganj</a>, <a href="{BASE}{url("ratan-lal-nagar")}">Ratan Lal Nagar</a>, <a href="{BASE}{url("kidwai-nagar")}">Kidwai Nagar</a>, <a href="{BASE}{url("shastri-nagar")}">Shastri Nagar</a>, and <a href="{BASE}{url("unnao")}">Unnao</a>.</p>'''
 
 write(
     BLOG_INDEX,
@@ -1237,6 +1455,15 @@ hbody = f'''<h2>Industrial Stretch Film Rolls Supplied Direct from Ispat Nagar, 
 
 <h2>Latest from Our Packaging Blog</h2>
 <div class="grid" style="margin-top:16px">
+  <article class="blog-card">
+    <a href="{BASE}{JERRY_BLOG_SLUG}"><img src="{BASE}/assets/plastic-jerry-can-price-india.webp" width="1024" height="576" loading="lazy" decoding="async" alt="Plastic Jerry Can Price in India Sizes Capacity and Buying Guide"></a>
+    <div class="bc-body">
+      <span class="blog-tag">Price &amp; Buying Guide</span>
+      <h3><a href="{BASE}{JERRY_BLOG_SLUG}">Plastic Jerry Can Price in India: Sizes &amp; Buying Guide</a></h3>
+      <p>2 Kg to 5 Kg starting rates, 2L to 50L capacity comparison, HDPE weight checks, and wholesale buying tips.</p>
+      <a href="{BASE}{JERRY_BLOG_SLUG}">Read the complete guide &rarr;</a> &nbsp;|&nbsp; <a href="{BASE}{BLOG_INDEX}">All blog posts</a>
+    </div>
+  </article>
   <article class="blog-card">
     <a href="{BASE}{BLOG_SLUG}"><img src="{BASE}/assets/best-stretch-film-for-pallet-wrapping.webp" width="1024" height="576" loading="lazy" decoding="async" alt="Best Stretch Film for Pallet Wrapping Buyer's Guide"></a>
     <div class="bc-body">
@@ -1498,7 +1725,7 @@ JERRY_BODY = f'''<div class="banner-hotspot">
     </tbody>
   </table>
 </div>
-<div class="trust-bar"><strong>Note:</strong> These are indicative starting prices, not fixed rates. Plastic jerry can prices vary regularly based on HDPE raw material rates, gram weight, wall thickness, and order quantity. <a href="tel:+919140948445">Call 09140948445</a> or <a href="{JERRY_WA_MSG}" rel="noopener">WhatsApp us</a> for today's live wholesale rate.</div>
+<div class="trust-bar"><strong>Note:</strong> These are indicative starting prices, not fixed rates. Plastic jerry can prices vary regularly based on HDPE raw material rates, gram weight, wall thickness, and order quantity. <a href="tel:+919140948445">Call 09140948445</a> or <a href="{JERRY_WA_MSG}" rel="noopener">WhatsApp us</a> for today's live wholesale rate, or read our full <a href="{BASE}{JERRY_BLOG_SLUG}">Plastic Jerry Can Price in India buying guide</a>.</div>
 
 <h2>Applications of Plastic Jerry Cans</h2>
 
@@ -1670,6 +1897,7 @@ sitemap_urls = [
 ] + [url(l["slug"]) for l in LOCS] + [
     BLOG_INDEX,
     BLOG_SLUG,
+    JERRY_BLOG_SLUG,
 ]
 
 sitemap_xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
@@ -1732,4 +1960,4 @@ Sitemap: {DOMAIN}/sitemap.xml
 """
 open(os.path.join(OUT, "robots.txt"), "w", encoding="utf-8").write(robots_content)
 open(os.path.join(OUT, "CNAME"), "w", encoding="utf-8").write("packagingtraders.in\n")
-print("Built all 14 pages + 404.html + sitemap.xml + robots.txt successfully.")
+print("Built all 15 pages + 404.html + sitemap.xml + robots.txt successfully.")
