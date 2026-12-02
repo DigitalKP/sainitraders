@@ -386,13 +386,14 @@ GTM_BODY = """<!-- Google Tag Manager (noscript) -->
 <!-- End Google Tag Manager (noscript) -->"""
 
 
-def page(path, title, desc, h1, lead, body, trail, faqs=None, hero_img=None, og_image=None, og_type="website", article=None, robots=None, about_page=None, product_service=None):
+def page(path, title, desc, h1, lead, body, trail, faqs=None, hero_img=None, og_image=None, og_type="website", article=None, robots=None, about_page=None, product_service=None, wa_msg=None):
     bc = " &rsaquo; ".join(f'<a href="{BASE}{u}">{n}</a>' if i < len(trail) - 1 else n for i, (n, u) in enumerate(trail))
     crumb = f'<nav class="crumb w" aria-label="Breadcrumb">{bc}</nav>' if len(trail) > 1 else ""
     ld = schema(trail, faqs, article, about_page, product_service) if robots != "noindex" else ""
     locs = " ".join(f'<a href="{BASE}{url(l["slug"])}">{l["name"]}</a>' for l in LOCS)
     img_tag = hero_img if hero_img is not None else ROLL
     og_img = og_image or f"{DOMAIN}/assets/stretch-film-pallet-hero.webp"
+    wa_href = wa_msg or WA_MSG
     robots_tag = f'<meta name="robots" content="{robots}">' if robots else ""
     canonical_tag = f'<link rel="canonical" href="{DOMAIN}{path}">' if path else ""
     og_url_tag = f'<meta property="og:url" content="{DOMAIN}{path}">' if path else ""
@@ -408,12 +409,12 @@ def page(path, title, desc, h1, lead, body, trail, faqs=None, hero_img=None, og_
 {GTM_BODY}
 <header><div class="w bar"><a class="logo" href="{BASE}/"><img src="{BASE}/assets/logo.webp" width="40" height="40" alt="SAINI TRADERS logo"><span>SAINI <b>TRADERS</b></span></a><nav aria-label="Main"><a href="{BASE}{PARENT}">Stretch Film</a><a href="{BASE}/plastic-jerry-can-manufacturer-kanpur/">Jerry Cans</a><a href="{BASE}{url("kanpur")}">Kanpur</a><a href="{BASE}/blog/">Blog</a><a href="{BASE}/about/">About</a><a href="#contact">Contact</a></nav></div></header>
 {crumb}
-<section class="hero"><div class="w"><div><h1>{h1}</h1><p>{lead}</p><a class="btn" href="{WA_MSG}" rel="noopener">WhatsApp enquiry</a><a class="btn o" href="tel:+919140948445">Call 09140948445</a></div><div>{img_tag}</div></div></section>
+<section class="hero"><div class="w"><div><h1>{h1}</h1><p>{lead}</p><a class="btn" href="{wa_href}" rel="noopener">WhatsApp enquiry</a><a class="btn o" href="tel:+919140948445">Call 09140948445</a></div><div>{img_tag}</div></div></section>
 <main class="w">{body}</main>
-<section class="cta" id="contact"><div class="w"><h2>Contact {NAME}</h2><p>{ADDR}<br>Open Monday to Sunday, 9:00 AM to 8:00 PM</p><p>Phone: <a href="tel:+919140948445">09140948445</a> / <a href="tel:+917786843061">07786843061</a></p><a class="btn" href="{WA_MSG}" rel="noopener">Chat on WhatsApp</a> <a class="btn o" href="{DIR}" rel="noopener">Get directions</a> <a class="btn o" href="{GBP}" rel="noopener">View on Google Maps</a></div></section>
+<section class="cta" id="contact"><div class="w"><h2>Contact {NAME}</h2><p>{ADDR}<br>Open Monday to Sunday, 9:00 AM to 8:00 PM</p><p>Phone: <a href="tel:+919140948445">09140948445</a> / <a href="tel:+917786843061">07786843061</a></p><a class="btn" href="{wa_href}" rel="noopener">Chat on WhatsApp</a> <a class="btn o" href="{DIR}" rel="noopener">Get directions</a> <a class="btn o" href="{GBP}" rel="noopener">View on Google Maps</a></div></section>
 <div class="w" style="padding-top:24px"><iframe class="map" title="SAINI TRADERS location map, Ispat Nagar, Kanpur" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="{EMBED}"></iframe></div>
 <footer><div class="w"><p><strong>{NAME}</strong> (packagingtraders.in), Industrial Stretch Film &amp; Plastic Jerry Can Supplier, Ispat Nagar, Kanpur.</p><p>{locs} <a href="{BASE}/plastic-jerry-can-manufacturer-kanpur/">Plastic Jerry Cans</a> <a href="{BASE}/blog/">Blog</a> <a href="{BASE}/about/">About Us</a></p></div></footer>
-<a class="btn fab" href="{WA_MSG}" rel="noopener" aria-label="Chat on WhatsApp">WhatsApp</a></body></html>'''
+<a class="btn fab" href="{wa_href}" rel="noopener" aria-label="Chat on WhatsApp">WhatsApp</a></body></html>'''
 
 
 def faq(items):
@@ -1599,6 +1600,7 @@ write(
         faqs=JERRY_FAQS,
         hero_img=JERRY_HERO_TAG,
         og_image=JERRY_IMG_URL,
+        wa_msg=JERRY_WA_MSG,
         product_service={
             "name": "HDPE Plastic Jerry Can",
             "description": "Rectangular HDPE plastic jerry can with an integrated handle and screw-neck opening for industrial and commercial liquid packaging. Contact SAINI TRADERS, Kanpur for available sizes and bulk supply.",
