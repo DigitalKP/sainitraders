@@ -265,12 +265,11 @@ FAQ_PARENT = [
 ]
 
 
-def schema(trail, faqs=None, article=None, about_page=None, product_service=None):
-    graph = [{
+def schema(trail, faqs=None, article=None, about_page=None, product_service=None, include_founder=True):
+    biz = {
         "@type": ["LocalBusiness", "Organization"],
         "@id": f"{DOMAIN}/#business",
         "name": NAME,
-        "founder": {"@type": "Person", "name": "Sujeet Saini"},
         "description": "Industrial packaging supplier in Ispat Nagar, Kanpur supplying stretch film rolls and HDPE plastic jerry cans across Kanpur and Unnao.",
         "url": f"{DOMAIN}/",
         "logo": f"{DOMAIN}/assets/logo.webp",
@@ -303,7 +302,10 @@ def schema(trail, faqs=None, article=None, about_page=None, product_service=None
             "opens": "09:00",
             "closes": "20:00",
         },
-    }]
+    }
+    if include_founder:
+        biz["founder"] = {"@type": "Person", "name": "Sujeet Saini"}
+    graph = [biz]
     if product_service:
         graph.append({
             "@type": "Product",
@@ -386,10 +388,10 @@ GTM_BODY = """<!-- Google Tag Manager (noscript) -->
 <!-- End Google Tag Manager (noscript) -->"""
 
 
-def page(path, title, desc, h1, lead, body, trail, faqs=None, hero_img=None, og_image=None, og_type="website", article=None, robots=None, about_page=None, product_service=None, wa_msg=None):
+def page(path, title, desc, h1, lead, body, trail, faqs=None, hero_img=None, og_image=None, og_type="website", article=None, robots=None, about_page=None, product_service=None, wa_msg=None, include_founder=True):
     bc = " &rsaquo; ".join(f'<a href="{BASE}{u}">{n}</a>' if i < len(trail) - 1 else n for i, (n, u) in enumerate(trail))
     crumb = f'<nav class="crumb w" aria-label="Breadcrumb">{bc}</nav>' if len(trail) > 1 else ""
-    ld = schema(trail, faqs, article, about_page, product_service) if robots != "noindex" else ""
+    ld = schema(trail, faqs, article, about_page, product_service, include_founder=include_founder) if robots != "noindex" else ""
     locs = " ".join(f'<a href="{BASE}{url(l["slug"])}">{l["name"]}</a>' for l in LOCS)
     img_tag = hero_img if hero_img is not None else ROLL
     og_img = og_image or f"{DOMAIN}/assets/stretch-film-pallet-hero.webp"
@@ -1356,8 +1358,8 @@ write(
 # 6. PRODUCT / SERVICE PAGE: /plastic-jerry-can-manufacturer-kanpur/
 # ============================================================
 JERRY_PATH = "/plastic-jerry-can-manufacturer-kanpur/"
-JERRY_TITLE = "High Quality Plastic Jerry Can Manufacturer in Kanpur | SAINI TRADERS"
-JERRY_DESC = "Looking for plastic jerry cans in Kanpur? Explore HDPE jerry can sizes, material specs, wholesale pricing & bulk supply from SAINI TRADERS, Ispat Nagar."
+JERRY_TITLE = "High Quality Plastic Jerry Can Manufacturer in Kanpur"
+JERRY_DESC = "High quality HDPE plastic jerry cans in Kanpur from SAINI TRADERS. Durable containers in multiple sizes for bulk supply. Ask for price, contact us today!"
 JERRY_IMG_URL = f"{DOMAIN}/assets/plastic-jerry-can-manufacturer-kanpur.webp"
 JERRY_WA_BASE = "https://wa.me/919140948445"
 JERRY_WA_MSG = JERRY_WA_BASE + "?text=Hello%20SAINI%20TRADERS%2C%20I%20need%20a%20bulk%20quote%20for%20HDPE%20Plastic%20Jerry%20Cans.%20Please%20share%20sizes%20and%20today%27s%20price."
@@ -1417,7 +1419,7 @@ JERRY_BODY = f'''<div class="banner-hotspot">
 <h2>Plastic Jerry Can Manufacturer in Kanpur</h2>
 
 <h3>Introduction to Plastic Jerry Can Products</h3>
-<p>Industrial and commercial businesses handling liquids need containers that survive rough handling, long-distance transport, and stacked warehouse storage without leaking or cracking. As a dedicated <strong>Plastic Jerry Can Manufacturer in Kanpur</strong> and wholesale industrial packaging partner, <strong>SAINI TRADERS</strong> (<em>packagingtraders.in</em>), led by owner <strong>Sujeet Saini</strong> from Ispat Nagar, supplies high-quality HDPE plastic jerry cans built for factories, chemical units, lubricant blenders, agro-processors, and wholesale traders across Kanpur and Unnao.</p>
+<p>Industrial and commercial businesses handling liquids need containers that survive rough handling, long-distance transport, and stacked warehouse storage without leaking or cracking. As a dedicated <strong>Plastic Jerry Can Manufacturer in Kanpur</strong> and wholesale industrial packaging partner, <strong>SAINI TRADERS</strong> (<em>packagingtraders.in</em>) operates from Ispat Nagar to supply high-quality HDPE plastic jerry cans built for factories, chemical units, lubricant blenders, agro-processors, and wholesale traders across Kanpur and Unnao.</p>
 
 <h3>Rectangular Plastic Jerry Can Design</h3>
 <p>Unlike round drums that leave wasted gaps inside trucks and storerooms, rectangular plastic jerry cans maximise every inch of pallet and floor space. Ribbed side panels add structural rigidity so filled cans resist bulging and stay stable when tightly unitised with our <a href="{BASE}{PARENT}">industrial stretch film rolls</a> during transit.</p>
@@ -1519,7 +1521,7 @@ JERRY_BODY = f'''<div class="banner-hotspot">
 <p>From our Ispat Nagar stock hub, we actively coordinate timely delivery across <a href="{BASE}{url("kanpur")}">Kanpur</a>, <a href="{BASE}{url("panki")}">Panki</a>, <a href="{BASE}{url("dada-nagar")}">Dada Nagar</a>, <a href="{BASE}{url("fazalganj")}">Fazalganj</a>, <a href="{BASE}{url("ratan-lal-nagar")}">Ratan Lal Nagar</a>, <a href="{BASE}{url("kidwai-nagar")}">Kidwai Nagar</a>, <a href="{BASE}{url("shastri-nagar")}">Shastri Nagar</a>, and industrial clusters in <a href="{BASE}{url("unnao")}">Unnao</a>.</p>
 
 <h3>Business Enquiry and Customer Support</h3>
-<p>With owner <strong>Sujeet Saini</strong> directly accessible by phone, WhatsApp, or face-to-face at D-95, Ispat Nagar, Kanpur, you get fast quotations, honest specification guidance, and clear local accountability. <a href="{BASE}/about/">Read more about SAINI TRADERS</a> or combine your container order with our <a href="{BASE}{PARENT}">stretch film packaging range</a>.</p>
+<p>Our Ispat Nagar team at <strong>SAINI TRADERS</strong> is directly accessible by phone, WhatsApp, or face-to-face at D-95, Ispat Nagar, Kanpur, so you get fast quotations, honest specification guidance, and clear local accountability. <a href="{BASE}/about/">Read more about SAINI TRADERS</a> or combine your container order with our <a href="{BASE}{PARENT}">stretch film packaging range</a>.</p>
 
 <h2>Frequently Asked Questions About Plastic Jerry Cans</h2>
 {jerry_faq_html}
@@ -1593,7 +1595,7 @@ write(
         JERRY_PATH,
         JERRY_TITLE,
         JERRY_DESC,
-        "Plastic Jerry Can Manufacturer in Kanpur",
+        "Plastic Jerry Can Manufacturer in Kanpur | SAINI TRADERS",
         "Durable rectangular HDPE plastic jerry cans for industrial and commercial liquid packaging. Direct wholesale supply from SAINI TRADERS, Ispat Nagar, Kanpur.",
         JERRY_BODY,
         [("Home", "/"), ("Plastic Jerry Can Manufacturer in Kanpur", JERRY_PATH)],
@@ -1601,6 +1603,7 @@ write(
         hero_img=JERRY_HERO_TAG,
         og_image=JERRY_IMG_URL,
         wa_msg=JERRY_WA_MSG,
+        include_founder=False,
         product_service={
             "name": "HDPE Plastic Jerry Can",
             "description": "Rectangular HDPE plastic jerry can with an integrated handle and screw-neck opening for industrial and commercial liquid packaging. Contact SAINI TRADERS, Kanpur for available sizes and bulk supply.",
