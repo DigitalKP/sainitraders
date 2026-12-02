@@ -310,7 +310,7 @@ def schema(trail, faqs=None, article=None, about_page=None, product_service=None
         biz["founder"] = {"@type": "Person", "name": "Sujeet Saini"}
     graph = [biz]
     if product_service:
-        graph.append({
+        prod_node = {
             "@type": "Product",
             "name": product_service["name"],
             "description": product_service["description"],
@@ -319,7 +319,10 @@ def schema(trail, faqs=None, article=None, about_page=None, product_service=None
             "material": product_service["material"],
             "brand": {"@type": "Brand", "name": NAME},
             "manufacturer": {"@id": f"{DOMAIN}/#business"},
-        })
+        }
+        if product_service.get("offers"):
+            prod_node["offers"] = product_service["offers"]
+        graph.append(prod_node)
         graph.append({
             "@type": "Service",
             "name": product_service["service_name"],
@@ -1854,6 +1857,16 @@ write(
             "images": [JERRY_IMG_URL],
             "category": "Plastic Packaging Containers",
             "material": "High-Density Polyethylene (HDPE)",
+            "offers": {
+                "@type": "AggregateOffer",
+                "priceCurrency": "INR",
+                "lowPrice": "18",
+                "highPrice": "23.50",
+                "offerCount": "4",
+                "availability": "https://schema.org/InStock",
+                "url": f"{DOMAIN}{JERRY_PATH}",
+                "seller": {"@id": f"{DOMAIN}/#business"},
+            },
             "service_name": "Wholesale Plastic Jerry Can Supply in Kanpur",
             "service_type": "Industrial Plastic Packaging Supply",
             "service_description": "Bulk wholesale supply of rectangular HDPE plastic jerry cans for industrial and commercial packaging buyers in Kanpur and Unnao.",
