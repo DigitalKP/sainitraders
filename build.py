@@ -410,7 +410,7 @@ def page(path, title, desc, h1, lead, body, trail, faqs=None, hero_img=None, og_
     return f'''<!doctype html><html lang="en-IN"><head>
 {GTM_HEAD}
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{t_esc}</title><meta name="description" content="{d_esc}">{robots_tag}<meta name="google-site-verification" content="AGyL0ygXGcdupr7cqQcWE9-Uh1IIci3rVoyYxQLJXzg">{canonical_tag}
+<title>{t_esc}</title><meta name="description" content="{d_esc}">{robots_tag}<meta name="google-site-verification" content="AGyL0ygXGcdupr7cqQcWE9-Uh1IIci3rVoyYxQLJXzg"><meta name="business-profile-verification" content="vuWXRtcVuP8HPiTV81zumvOjAKvUsabJKa4WjBjFzFA">{canonical_tag}
 <meta property="og:site_name" content="{NAME}"><meta property="og:title" content="{t_esc}"><meta property="og:description" content="{d_esc}">{og_url_tag}<meta property="og:image" content="{og_img}"><meta property="og:type" content="{og_type}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{t_esc}"><meta name="twitter:description" content="{d_esc}"><meta name="twitter:image" content="{og_img}">
 <link rel="icon" href="{BASE}/favicon.ico" sizes="48x48"><link rel="shortcut icon" href="{BASE}/favicon.ico"><link rel="icon" type="image/png" href="{BASE}/assets/icon-192.png" sizes="192x192"><link rel="apple-touch-icon" href="{BASE}/assets/apple-touch-icon.png"><style>{CSS}</style>{ld}</head><body>
