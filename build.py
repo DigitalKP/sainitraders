@@ -11,10 +11,10 @@ GBP = "https://share.google/VzrvVFiXEuR6slk6Q"
 DIR = "https://www.google.com/maps/dir/?api=1&destination=D-95%2C+Ispat+Nagar%2C+Kanpur%2C+Uttar+Pradesh+208022"
 EMBED = "https://www.google.com/maps?q=D-95+Ispat+Nagar+Kanpur+Uttar+Pradesh+208022&output=embed"
 PARENT = "/stretch-film-supplier-near-me/"
-LASTMOD = "2026-12-03"
+LASTMOD = "2026-12-17"
 
-CSS = """:root{--n:#0b2447;--n2:#16365f;--g:#d4a72c;--bg:#fff;--s:#f3f6fa;--t:#1b2433;--m:#55627a;--l:#dbe3ee;--link:#0b57d0;--link-h:#0842a0}
-@media(prefers-color-scheme:dark){:root{--bg:#0a1424;--s:#102038;--t:#e8eef8;--m:#a9b7cc;--l:#223555;--n:#e8eef8;--n2:#cfdcf0;--link:#ffd166;--link-h:#ffe08a}.hero,.cta{--n:#0b2447;--n2:#16365f}}
+CSS = """:root{--n:#0b2447;--n2:#16365f;--g:#d4a72c;--bg:#fff;--s:#f3f6fa;--t:#1b2433;--m:#55627a;--l:#dbe3ee;--link:#0b57d0;--link-h:#0842a0;--err:#b42318;--err-bg:#fef3f2;--err-bd:#f04438;--ok:#0f6b3a;--ok-bg:#ecfdf3}
+@media(prefers-color-scheme:dark){:root{--bg:#0a1424;--s:#102038;--t:#e8eef8;--m:#a9b7cc;--l:#223555;--n:#e8eef8;--n2:#cfdcf0;--link:#ffd166;--link-h:#ffe08a;--err:#ffb4ab;--err-bg:#2a1215;--err-bd:#f97066;--ok:#6ce9a6;--ok-bg:#0d291c}.hero,.cta,.mela-promo{--n:#0b2447;--n2:#16365f}}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--t);background:var(--bg)}
 a{color:var(--link)}.w{max-width:1080px;margin:0 auto;padding:0 20px}
@@ -41,7 +41,7 @@ details{border:1px solid var(--l);border-radius:6px;padding:12px 16px;margin:10p
 .cta{background:#0b2447;color:#fff;padding:36px 0;margin-top:48px}.cta h2{color:#fff;margin-top:0}.cta p{color:#d6e0f0}
 footer{padding:28px 0;font-size:14px;color:var(--m);border-top:1px solid var(--l)}footer a{margin-right:12px}
 .fab{position:fixed;right:16px;bottom:16px;z-index:6;box-shadow:0 4px 14px rgba(0,0,0,.25)}
-.logo img{border-radius:8px;display:block}.hero img{width:100%;height:auto;border-radius:8px;display:block}.pic{float:right;margin:0 0 12px 20px;width:240px;max-width:42%}.pic img{width:100%;height:auto;border-radius:8px;display:block}
+.logo img{border-radius:8px;display:block;width:40px;height:40px;flex-shrink:0}.hero img{width:100%;height:auto;border-radius:8px;display:block}.pic{float:right;margin:0 0 12px 20px;width:240px;max-width:42%}.pic img{width:100%;height:auto;border-radius:8px;display:block}
 .trust-bar{background:var(--s);border:1px solid var(--l);border-left:4px solid var(--g);padding:14px 18px;border-radius:6px;margin:20px 0;font-weight:600}
 .tbl-wrap{overflow-x:auto;margin:18px 0}
 table.cmp{width:100%;border-collapse:collapse;background:var(--s);border:1px solid var(--l);border-radius:6px;overflow:hidden}
@@ -93,10 +93,52 @@ table.cmp td:nth-child(2){font-weight:600;color:var(--n)}
 .qr-card{background:linear-gradient(135deg,#0b2447,#16365f);color:#fff;border-radius:10px;padding:22px;text-align:center;border-top:5px solid var(--g)}
 .qr-card h3{color:#fff;margin:0 0 8px}
 .qr-card p{color:#d6e0f0;font-size:15px;margin:0 0 14px}
-.qr-card img{background:#fff;padding:10px;border-radius:10px;margin:0 auto 14px;display:block;max-width:200px;width:100%;height:auto}
+.qr-card img{background:#fff;padding:10px;border-radius:10px;margin:0 auto 14px;display:block;max-width:200px;width:100%;height:auto;aspect-ratio:1/1}
 .qr-card .btn{display:block;margin:8px 0;text-align:center}
 ul.clean,ol.clean{padding-left:22px;max-width:72ch}ul.clean li,ol.clean li{margin-bottom:8px}
-@media(max-width:760px){.pic{float:none;margin:0 0 14px;max-width:100%;width:100%}.hero .w,.quote-grid{grid-template-columns:1fr}nav a{margin:0 12px 0 0}.bar{padding:8px 0}.cta-inline{padding:18px}}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+.urgency-badge{display:inline-flex;align-items:center;gap:8px;background:#ffd166;color:#0b2447;font-size:14px;font-weight:800;line-height:1.3;padding:7px 14px;border-radius:999px;border:1px solid #d4a72c;margin:0 0 14px}
+.urgency-badge .u-dot{width:8px;height:8px;border-radius:50%;background:#b42318;flex:0 0 auto}
+.hero-sub{font-size:18px;font-weight:700;color:#ffd166;margin:0 0 12px;line-height:1.35}
+.trust-pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,209,102,.45);color:#fff;font-size:14.5px;line-height:1.4;padding:9px 14px;border-radius:8px;margin:0 0 18px}
+.trust-pill span{color:#ffd166;font-weight:800}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.hero-ctas .btn{margin:0;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+.eligibility-grid{display:grid;gap:24px;grid-template-columns:1.45fr .95fr;align-items:start;margin:20px 0 16px}
+.offer-box{background:var(--s);border:1px solid var(--l);border-top:5px solid var(--g);border-radius:10px;padding:24px}
+.offer-box h3{margin:0 0 6px;font-size:21px;color:var(--n)}
+.offer-sub{margin:0 0 16px;font-size:15px;color:var(--m)}
+.offer-row{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+.offer-field{margin-bottom:12px}
+.offer-field label{display:block;font-weight:700;font-size:14.5px;margin:0 0 5px;color:var(--n)}
+.offer-field .req{color:var(--err);font-weight:700}
+.offer-field input,.offer-field select{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--l);border-radius:6px;font:inherit;background:var(--bg);color:var(--t)}
+.offer-field input[aria-invalid="true"],.offer-field select[aria-invalid="true"]{border-color:var(--err-bd);background:var(--err-bg)}
+.field-err{display:block;min-height:18px;font-size:13px;font-weight:600;color:var(--err);margin-top:3px}
+.offer-status{display:none;padding:11px 14px;border-radius:6px;font-size:14.5px;font-weight:600;margin:0 0 14px;border:1px solid transparent}
+.offer-status.is-err{display:block;background:var(--err-bg);color:var(--err);border-color:var(--err-bd)}
+.offer-status.is-ok{display:block;background:var(--ok-bg);color:var(--ok);border-color:var(--ok)}
+.offer-submit{width:100%;min-height:48px;cursor:pointer;font:inherit;font-weight:800;background:#0f7a3f;border-color:#0f7a3f;color:#fff}
+.offer-submit:hover{background:#0c6232;border-color:#0c6232}
+.offer-note{margin:10px 0 0;font-size:13.5px;color:var(--m);text-align:center}
+.offer-proof-list{list-style:none;padding:0;margin:0 0 16px;text-align:left;font-size:14.5px;color:#d6e0f0}
+.offer-proof-list li{padding:5px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.offer-proof-list li:last-child{border-bottom:0}
+.offer-proof-list strong{color:#ffd166}
+.area-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin:18px 0 24px}
+.area-card{background:var(--s);border:1px solid var(--l);border-left:4px solid var(--g);border-radius:8px;padding:15px 17px;display:flex;flex-direction:column;gap:6px}
+.area-card h3{margin:0;font-size:17.5px;color:var(--n)}
+.area-card p{margin:0;font-size:14.5px;color:var(--m)}
+.area-tag{align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:rgba(212,167,44,.2);color:var(--n)}
+.mela-promo{background:linear-gradient(135deg,#0b2447,#16365f);color:#fff;border-radius:10px;padding:22px 24px;margin:24px 0;border-left:5px solid var(--g);box-shadow:0 8px 24px rgba(11,36,71,.16);display:grid;gap:18px;grid-template-columns:1.5fr auto;align-items:center}
+.mela-promo .mp-kicker{display:inline-block;background:#ffd166;color:#0b2447;font-size:12.5px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;padding:4px 10px;border-radius:999px;margin:0 0 8px}
+.mela-promo h3{color:#fff;margin:0 0 6px;font-size:clamp(19px,2.5vw,24px);line-height:1.25}
+.mela-promo p{color:#d6e0f0;margin:0;font-size:15.5px;max-width:64ch}
+.mela-promo .mp-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.mela-promo .btn{margin:0;text-decoration:none;white-space:nowrap}
+.mela-promo .btn:not(.o){color:#0b2447}
+.mela-promo .btn.o{color:#fff}
+@media(max-width:760px){.pic{float:none;margin:0 0 14px;max-width:100%;width:100%}.hero .w,.quote-grid,.eligibility-grid,.offer-row,.mela-promo{grid-template-columns:1fr}nav a{margin:0 12px 0 0}.bar{padding:8px 0}.cta-inline,.offer-box,.mela-promo{padding:18px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}"""
 
 ROLL = f'<img src="{BASE}/assets/stretch-film-pallet-hero.webp" width="720" height="523" alt="Transparent stretch film rolls stacked on a pallet" fetchpriority="high" decoding="async">'
@@ -273,7 +315,7 @@ def schema(trail, faqs=None, article=None, about_page=None, product_service=None
         "@type": ["LocalBusiness", "Organization"],
         "@id": f"{DOMAIN}/#business",
         "name": NAME,
-        "description": "Industrial packaging supplier in Ispat Nagar, Kanpur supplying stretch film rolls and HDPE plastic jerry cans across Kanpur and Unnao.",
+        "description": "Industrial packaging supplier in Ispat Nagar, Kanpur supplying stretch film rolls and HDPE plastic jerry cans across Kanpur, Unnao, and Prayagraj (Allahabad).",
         "url": f"{DOMAIN}/",
         "logo": f"{DOMAIN}/assets/logo.webp",
         "image": f"{DOMAIN}/assets/stretch-film-pallet-hero.webp",
@@ -290,6 +332,7 @@ def schema(trail, faqs=None, article=None, about_page=None, product_service=None
             {"@type": "Place", "name": "Kidwai Nagar, Kanpur"},
             {"@type": "Place", "name": "Shastri Nagar, Kanpur"},
             {"@type": "City", "name": "Unnao"},
+            {"@type": "City", "name": "Prayagraj", "alternateName": "Allahabad"},
         ],
         "address": {
             "@type": "PostalAddress",
@@ -320,6 +363,12 @@ def schema(trail, faqs=None, article=None, about_page=None, product_service=None
             "brand": {"@type": "Brand", "name": NAME},
             "manufacturer": {"@id": f"{DOMAIN}/#business"},
         }
+        if product_service.get("alternateName"):
+            prod_node["alternateName"] = product_service["alternateName"]
+        if product_service.get("sku"):
+            prod_node["sku"] = product_service["sku"]
+        if product_service.get("additionalProperty"):
+            prod_node["additionalProperty"] = product_service["additionalProperty"]
         if product_service.get("offers"):
             prod_node["offers"] = product_service["offers"]
         graph.append(prod_node)
@@ -329,7 +378,7 @@ def schema(trail, faqs=None, article=None, about_page=None, product_service=None
             "serviceType": product_service["service_type"],
             "description": product_service["service_description"],
             "provider": {"@id": f"{DOMAIN}/#business"},
-            "areaServed": [
+            "areaServed": product_service.get("service_areas") or [
                 {"@type": "City", "name": "Kanpur"},
                 {"@type": "City", "name": "Unnao"},
             ],
@@ -378,7 +427,7 @@ def schema(trail, faqs=None, article=None, about_page=None, product_service=None
                 "item": f"{DOMAIN}{u}",
             } for i, (n, u) in enumerate(trail)],
         })
-    return '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False) + '</script>'
+    return '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, separators=(",", ":")) + '</script>'
 
 
 GTM_HEAD = """<!-- Google Tag Manager -->
@@ -394,7 +443,7 @@ GTM_BODY = """<!-- Google Tag Manager (noscript) -->
 <!-- End Google Tag Manager (noscript) -->"""
 
 
-def page(path, title, desc, h1, lead, body, trail, faqs=None, hero_img=None, og_image=None, og_type="website", article=None, robots=None, about_page=None, product_service=None, wa_msg=None, include_founder=True):
+def page(path, title, desc, h1, lead, body, trail, faqs=None, hero_img=None, og_image=None, og_type="website", article=None, robots=None, about_page=None, product_service=None, wa_msg=None, include_founder=True, hero_top="", hero_extra="", hero_ctas=None, preload_hero=""):
     bc = " &rsaquo; ".join(f'<a href="{BASE}{u}">{n}</a>' if i < len(trail) - 1 else n for i, (n, u) in enumerate(trail))
     crumb = f'<nav class="crumb w" aria-label="Breadcrumb">{bc}</nav>' if len(trail) > 1 else ""
     ld = schema(trail, faqs, article, about_page, product_service, include_founder=include_founder) if robots != "noindex" else ""
@@ -405,23 +454,25 @@ def page(path, title, desc, h1, lead, body, trail, faqs=None, hero_img=None, og_
     robots_tag = f'<meta name="robots" content="{robots}">' if robots else ""
     canonical_tag = f'<link rel="canonical" href="{DOMAIN}{path}">' if path else ""
     og_url_tag = f'<meta property="og:url" content="{DOMAIN}{path}">' if path else ""
+    cta_html = hero_ctas if hero_ctas is not None else f'<a class="btn" href="{wa_href}" rel="noopener">WhatsApp enquiry</a><a class="btn o" href="tel:+919140948445">Call 09140948445</a>'
     t_esc = html.escape(title)
     d_esc = html.escape(desc)
     return f'''<!doctype html><html lang="en-IN"><head>
-{GTM_HEAD}
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">{preload_hero}
 <title>{t_esc}</title><meta name="description" content="{d_esc}">{robots_tag}<meta name="google-site-verification" content="AGyL0ygXGcdupr7cqQcWE9-Uh1IIci3rVoyYxQLJXzg"><meta name="business-profile-verification" content="vuWXRtcVuP8HPiTV81zumvOjAKvUsabJKa4WjBjFzFA">{canonical_tag}
 <meta property="og:site_name" content="{NAME}"><meta property="og:title" content="{t_esc}"><meta property="og:description" content="{d_esc}">{og_url_tag}<meta property="og:image" content="{og_img}"><meta property="og:type" content="{og_type}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{t_esc}"><meta name="twitter:description" content="{d_esc}"><meta name="twitter:image" content="{og_img}">
-<link rel="icon" href="{BASE}/favicon.ico" sizes="48x48"><link rel="shortcut icon" href="{BASE}/favicon.ico"><link rel="icon" type="image/png" href="{BASE}/assets/icon-192.png" sizes="192x192"><link rel="apple-touch-icon" href="{BASE}/assets/apple-touch-icon.png"><style>{CSS}</style>{ld}</head><body>
+<link rel="icon" href="{BASE}/favicon.ico" sizes="48x48"><link rel="shortcut icon" href="{BASE}/favicon.ico"><link rel="icon" type="image/png" href="{BASE}/assets/icon-192.png" sizes="192x192"><link rel="apple-touch-icon" href="{BASE}/assets/apple-touch-icon.png"><style>{CSS}</style>
+{GTM_HEAD}
+{ld}</head><body>
 {GTM_BODY}
-<header><div class="w bar"><a class="logo" href="{BASE}/"><img src="{BASE}/assets/logo.webp" width="40" height="40" alt="SAINI TRADERS logo"><span>SAINI <b>TRADERS</b></span></a><nav aria-label="Main"><a href="{BASE}{PARENT}">Stretch Film</a><a href="{BASE}/plastic-jerry-can-manufacturer-kanpur/">Jerry Cans</a><a href="{BASE}{url("kanpur")}">Kanpur</a><a href="{BASE}/blog/">Blog</a><a href="{BASE}/about/">About</a><a href="#contact">Contact</a></nav></div></header>
+<header><div class="w bar"><a class="logo" href="{BASE}/"><img src="{BASE}/assets/logo.webp" width="40" height="40" decoding="async" alt="SAINI TRADERS logo"><span>SAINI <b>TRADERS</b></span></a><nav aria-label="Main"><a href="{BASE}{PARENT}">Stretch Film</a><a href="{BASE}/plastic-jerry-can-manufacturer-kanpur/">Jerry Cans</a><a href="{BASE}{url("kanpur")}">Kanpur</a><a href="{BASE}/blog/">Blog</a><a href="{BASE}/about/">About</a><a href="#contact">Contact</a></nav></div></header>
 {crumb}
-<section class="hero"><div class="w"><div><h1>{h1}</h1><p>{lead}</p><a class="btn" href="{wa_href}" rel="noopener">WhatsApp enquiry</a><a class="btn o" href="tel:+919140948445">Call 09140948445</a></div><div>{img_tag}</div></div></section>
+<section class="hero"><div class="w"><div>{hero_top}<h1>{h1}</h1><p>{lead}</p>{hero_extra}{cta_html}</div><div>{img_tag}</div></div></section>
 <main class="w">{body}</main>
 <section class="cta" id="contact"><div class="w"><h2>Contact {NAME}</h2><p>{ADDR}<br>Open Monday to Sunday, 9:00 AM to 8:00 PM</p><p>Phone: <a href="tel:+919140948445">09140948445</a> / <a href="tel:+917786843061">07786843061</a></p><a class="btn" href="{wa_href}" rel="noopener">Chat on WhatsApp</a> <a class="btn o" href="{DIR}" rel="noopener">Get directions</a> <a class="btn o" href="{GBP}" rel="noopener">View on Google Maps</a></div></section>
-<div class="w" style="padding-top:24px"><iframe class="map" title="SAINI TRADERS location map, Ispat Nagar, Kanpur" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="{EMBED}"></iframe></div>
-<footer><div class="w"><p><strong>{NAME}</strong> (packagingtraders.in), Industrial Stretch Film &amp; Plastic Jerry Can Supplier, Ispat Nagar, Kanpur.</p><p>{locs} <a href="{BASE}/plastic-jerry-can-manufacturer-kanpur/">Plastic Jerry Cans</a> <a href="{BASE}/blog/">Blog</a> <a href="{BASE}/about/">About Us</a></p></div></footer>
+<div class="w" style="padding-top:24px"><iframe class="map" width="1040" height="320" title="SAINI TRADERS location map, Ispat Nagar, Kanpur" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="{EMBED}"></iframe></div>
+<footer><div class="w"><p><strong>{NAME}</strong> (packagingtraders.in), Industrial Stretch Film &amp; Plastic Jerry Can Supplier, Ispat Nagar, Kanpur.</p><p>{locs} <a href="{BASE}/plastic-jerry-can-manufacturer-kanpur/">Plastic Jerry Cans</a> <a href="{BASE}/1-litre-jerry-can-in-lowest-cost/">1L Jerry Can Prayagraj</a> <a href="{BASE}/blog/">Blog</a> <a href="{BASE}/about/">About Us</a></p></div></footer>
 <a class="btn fab" href="{wa_href}" rel="noopener" aria-label="Chat on WhatsApp">WhatsApp</a></body></html>'''
 
 
@@ -1293,7 +1344,7 @@ JERRY_BLOG_BODY = f'''<div class="blog-meta">
 <p>Rectangular jerry cans with ribbed sidewalls are the preferred B2B format because they sit flush side-by-side with zero dead air space. Ribbing stiffens the body so multi-can stacks wrap tightly with <a href="{BASE}/blog/best-stretch-film-for-pallet-wrapping/">pallet wrapping stretch film</a> for safe highway movement.</p>
 
 <h3>Small Capacity Jerry Cans</h3>
-<p>Small capacities from <strong>2 Kg to 5 Kg (2L to 5.5L)</strong> dominate retail shelves, hardware counters, and distributor cartons. They balance durable HDPE protection with effortless single-hand pouring and clear front-panel space for printed brand stickers.</p>
+<p>Small capacities from <strong>2 Kg to 5 Kg (2L to 5.5L)</strong> dominate retail shelves, hardware counters, and distributor cartons. They balance durable HDPE protection with effortless single-hand pouring and clear front-panel space for printed brand stickers. Looking specifically for compact 1 kg seasonal or retail containers? Check our dedicated <a href="{BASE}/1-litre-jerry-can-in-lowest-cost/">1 litre plastic jerry can bulk quote in Prayagraj</a> page for Magh Mela and wholesale ready stock.</p>
 
 <h3>Industrial Plastic Jerry Cans</h3>
 <p>Heavy-duty industrial jerry cans are built with thicker walls, reinforced base edges, and deeper screw-neck threading to withstand multi-tier warehouse stacking, forklift transfers, and dense liquid loads.</p>
@@ -1443,6 +1494,17 @@ hbody = f'''<h2>Industrial Stretch Film Rolls Supplied Direct from Ispat Nagar, 
 <h2>HDPE Plastic Jerry Cans for Industrial &amp; Commercial Packaging</h2>
 <p>Alongside stretch film rolls, SAINI TRADERS also supplies durable, rectangular <strong>HDPE plastic jerry cans in Kanpur</strong> with integrated handles and secure screw-neck caps for chemicals, oils, industrial liquids, and commercial bulk storage.</p>
 <p><a class="btn" href="{BASE}/plastic-jerry-can-manufacturer-kanpur/" style="color:#0b2447">Explore Plastic Jerry Cans &amp; Bulk Quotes</a></p>
+<aside class="mela-promo" aria-label="Magh Mela 1 Litre Jerry Can Bulk Offer">
+  <div>
+    <span class="mp-kicker">Magh Mela Bulk Offer &bull; Starts 15th Jan</span>
+    <h3>1 Litre HDPE Jerry Cans at Lowest Wholesale Cost &mdash; Prayagraj Delivery</h3>
+    <p>50+ bulk orders supplied in Prayagraj last Magh Mela season. Ready factory-direct stock for Prasad Oil, Gangajal, Puja, Ghee &amp; edible oil bulk buyers (MOQ 500+ pcs).</p>
+  </div>
+  <div class="mp-actions">
+    <a class="btn" href="{BASE}/1-litre-jerry-can-in-lowest-cost/">1 Litre Bulk Offer &rarr;</a>
+    <a class="btn o" href="tel:+919140948445">Call 09140948445</a>
+  </div>
+</aside>
 
 <h2>Why Kanpur Factories &amp; Traders Order Direct from SAINI TRADERS</h2>
 <div class="grid">
@@ -1730,6 +1792,18 @@ JERRY_BODY = f'''<div class="banner-hotspot">
 </div>
 <div class="trust-bar"><strong>Note:</strong> These are indicative starting prices, not fixed rates. Plastic jerry can prices vary regularly based on HDPE raw material rates, gram weight, wall thickness, and order quantity. <a href="tel:+919140948445">Call 09140948445</a> or <a href="{JERRY_WA_MSG}" rel="noopener">WhatsApp us</a> for today's live wholesale rate, or read our full <a href="{BASE}{JERRY_BLOG_SLUG}">Plastic Jerry Can Price in India buying guide</a>.</div>
 
+<aside class="mela-promo" aria-label="Magh Mela 1 Litre Jerry Can Bulk Offer for Prayagraj">
+  <div>
+    <span class="mp-kicker">Magh Mela Starts 15th January &bull; Ready Stock</span>
+    <h3>Need 1 Litre / 1 Kg HDPE Jerry Cans in Bulk for Prayagraj (Allahabad)?</h3>
+    <p>50+ bulk orders delivered last Magh Mela season. Direct Kanpur-to-Prayagraj dispatch for Gangajal, prasad oil, ghee, edible oil, phenyl &amp; chemical packing at lowest wholesale rates.</p>
+  </div>
+  <div class="mp-actions">
+    <a class="btn" href="{BASE}/1-litre-jerry-can-in-lowest-cost/">Check 1L Bulk Offer &rarr;</a>
+    <a class="btn o" href="tel:+919140948445">Call 09140948445</a>
+  </div>
+</aside>
+
 <h2>Applications of Plastic Jerry Cans</h2>
 
 <h3>Industrial Liquid Packaging</h3>
@@ -1765,7 +1839,7 @@ JERRY_BODY = f'''<div class="banner-hotspot">
 <p>Every enquiry at <strong>SAINI TRADERS</strong> starts with honest specifications: dependable HDPE build, consistent wall strength, secure screw caps, and straightforward replacement support if supplied pieces do not match agreed batch specs.</p>
 
 <h3>Supply Capabilities Across Kanpur and Nearby Hubs</h3>
-<p>From our Ispat Nagar stock hub, we actively coordinate timely delivery across <a href="{BASE}{url("kanpur")}">Kanpur</a>, <a href="{BASE}{url("panki")}">Panki</a>, <a href="{BASE}{url("dada-nagar")}">Dada Nagar</a>, <a href="{BASE}{url("fazalganj")}">Fazalganj</a>, <a href="{BASE}{url("ratan-lal-nagar")}">Ratan Lal Nagar</a>, <a href="{BASE}{url("kidwai-nagar")}">Kidwai Nagar</a>, <a href="{BASE}{url("shastri-nagar")}">Shastri Nagar</a>, and industrial clusters in <a href="{BASE}{url("unnao")}">Unnao</a>.</p>
+<p>From our Ispat Nagar stock hub, we actively coordinate timely delivery across <a href="{BASE}{url("kanpur")}">Kanpur</a>, <a href="{BASE}{url("panki")}">Panki</a>, <a href="{BASE}{url("dada-nagar")}">Dada Nagar</a>, <a href="{BASE}{url("fazalganj")}">Fazalganj</a>, <a href="{BASE}{url("ratan-lal-nagar")}">Ratan Lal Nagar</a>, <a href="{BASE}{url("kidwai-nagar")}">Kidwai Nagar</a>, <a href="{BASE}{url("shastri-nagar")}">Shastri Nagar</a>, industrial clusters in <a href="{BASE}{url("unnao")}">Unnao</a>, and dedicated <a href="{BASE}/1-litre-jerry-can-in-lowest-cost/">1 litre jerry can wholesale supply for Prayagraj &amp; Magh Mela</a>.</p>
 
 <h3>Business Enquiry and Customer Support</h3>
 <p>Our Ispat Nagar team at <strong>SAINI TRADERS</strong> is directly accessible by phone, WhatsApp, or face-to-face at D-95, Ispat Nagar, Kanpur, so you get fast quotations, honest specification guidance, and clear local accountability. <a href="{BASE}/about/">Read more about SAINI TRADERS</a> or combine your container order with our <a href="{BASE}{PARENT}">stretch film packaging range</a>.</p>
@@ -1876,6 +1950,322 @@ write(
 )
 
 # ============================================================
+# 6B. PRAYAGRAJ MAGH MELA LANDING PAGE: /1-litre-jerry-can-in-lowest-cost/
+# ============================================================
+MELA_PATH = "/1-litre-jerry-can-in-lowest-cost/"
+MELA_TITLE = "1 Litre Jerry Can Bulk Supplier in Prayagraj (Allahabad) | Lowest Wholesale Price"
+MELA_DESC = "Looking for a 1 litre plastic jerry can bulk supplier in Prayagraj & Allahabad at the lowest wholesale cost? Ready stock for Magh Mela (15 Jan). 50+ bulk orders delivered. Send company details on WhatsApp for instant bulk quote."
+MELA_H1 = "1 Litre HDPE Plastic Jerry Can Bulk Supplier in Prayagraj (Allahabad) at Lowest Cost"
+MELA_IMG_URL = f"{DOMAIN}/assets/1-litre-jerry-can-prayagraj.webp"
+MELA_WA_MSG = "https://wa.me/919140948445?text=Hello%20SAINI%20TRADERS%2C%20I%20need%20a%20Magh%20Mela%20bulk%20quote%20for%201%20Litre%20HDPE%20Jerry%20Cans%20in%20Prayagraj.%20Please%20share%20today%27s%20lowest%20wholesale%20rate."
+MELA_PRELOAD = f'<link rel="preload" as="image" href="{BASE}/assets/1-litre-jerry-can-prayagraj.webp" imagesrcset="{BASE}/assets/1-litre-jerry-can-prayagraj-480.webp 480w, {BASE}/assets/1-litre-jerry-can-prayagraj.webp 960w" imagesizes="(max-width:760px) calc(100vw - 40px), 440px" fetchpriority="high">'
+MELA_HERO_IMG = f'<img src="{BASE}/assets/1-litre-jerry-can-prayagraj.webp" srcset="{BASE}/assets/1-litre-jerry-can-prayagraj-480.webp 480w, {BASE}/assets/1-litre-jerry-can-prayagraj.webp 960w" sizes="(max-width:760px) calc(100vw - 40px), 440px" width="960" height="640" alt="Virgin food grade 1 litre Gangajal packing can Prayagraj stall near Triveni Sangam during Magh Mela displaying Natural White leak-proof HDPE cans with tamper evident caps" fetchpriority="high" decoding="async">'
+MELA_HERO_TOP = '<div class="urgency-badge" role="note"><span class="u-dot" aria-hidden="true"></span>Magh Mela Starts 15th January &mdash; Bulk Stock Selling Out Fast!</div>'
+MELA_HERO_EXTRA = '<p class="hero-sub">1 Litre Jerry Can Bulk Supplier in Prayagraj &amp; Allahabad &mdash; Lowest Wholesale Cost</p><div class="trust-pill"><span aria-hidden="true">&#10003;</span> <strong>50+ Bulk Orders</strong> Successfully Supplied in Prayagraj Last Magh Mela Season.</div>'
+MELA_HERO_CTAS = '<div class="hero-ctas"><a class="btn" href="#bulk-offer-form">Unlock Bulk Offer on WhatsApp</a><a class="btn o" href="tel:+919140948445">Call 09140948445</a><a class="btn o" href="tel:+917786843061">Call 07786843061</a></div>'
+
+MELA_FAQS = [
+    (
+        "How fast can SAINI TRADERS deliver a bulk 1 litre jerry can order to Prayagraj?",
+        "From our Ispat Nagar, Kanpur hub on NH-19, we arrange same day transport to Prayagraj for bulk lots confirmed before afternoon cut-off. Consignments reach local hubs in 6 to 18 hours so your Magh Mela counter stays stocked.",
+    ),
+    (
+        "How is the wholesale price decided for a 1 litre plastic jerry can?",
+        "Your per-piece rate depends on resin grade (Virgin Food-Grade vs Industrial HDPE), container gram weight, poly-bag or carton packing, and order slab (500 to 5,000+ pcs). Submit your company details above for live slab pricing.",
+    ),
+    (
+        "Are your 1L HDPE cans food-safe and leak-proof for Gangajal, ghee, and prasad oil?",
+        "Yes. Our virgin food-grade 1L HDPE containers use odourless polymer suited for Gangajal, pure ghee, edible oil, and prasad oil. Each unit pairs a snug inner wad with a tamper-evident screw cap to prevent travel leaks across Allahabad.",
+    ),
+    (
+        "What is the minimum order quantity (MOQ) and which colors are ready?",
+        "Wholesale orders start at 500 pcs, with deeper volume discounts at 1,000, 2,500+, and 5,000+ pcs. Natural White, Yellow, and Blue 1-litre HDPE containers remain in regular stock, with mixed-color lots available on qualifying bookings.",
+    ),
+    (
+        "Can these 1 kg cans pack phenyl, agrochemicals, lubricant oil, and chemical samples safely?",
+        "Yes. Heavy-duty Industrial HDPE resists chemical corrosion and stress cracking, making each 1L container reliable for floor cleaner, phenyl, pesticide sprays, lubricant oil, and chemical sample dispatches in Naini Industrial Area and Phaphamau.",
+    ),
+    (
+        "How do I reserve Magh Mela stock before 15th January at the lowest cost?",
+        "Fill your required quantity, purpose, and area in the form above, or call 09140948445. Once verified, we reserve your 1 litre jerry can batch, share a GST invoice, and schedule immediate highway dispatch.",
+    ),
+]
+
+mela_faq_html = "".join(
+    f'<div class="faq-card"><h3>{q}</h3><p>{a}</p></div>'
+    for q, a in MELA_FAQS
+)
+
+MELA_FORM_JS = r'''<script>
+(function(){var f=document.getElementById("melaOfferForm");if(!f)return;var s=document.getElementById("offerFormStatus"),fs=[["moCompany","Enter Company, Shop, or Sanstha name."],["moBuyer","Enter buyer name."],["moArea","Select delivery area."],["moQty","Select required quantity."],["moPurpose","Select filling purpose."],["moPhone","Enter a valid 10-digit Indian mobile number."]];function err(el,m){var e=document.getElementById("err-"+el.id);if(m){el.setAttribute("aria-invalid","true");if(e)e.textContent=m}else{el.removeAttribute("aria-invalid");if(e)e.textContent=""}}function chk(x){var el=document.getElementById(x[0]),v=el.value.trim();if(!v){err(el,x[1]);return null}if(x[0]==="moPhone"){var d=v.replace(/\D/g,"").replace(/^(?:91|0)(?=\d{10}$)/,"");if(!/^[6-9]\d{9}$/.test(d)){err(el,x[1]);return null}err(el,"");return d}err(el,"");return v}fs.forEach(function(x){var el=document.getElementById(x[0]);el.addEventListener(el.tagName==="SELECT"?"change":"input",function(){if(el.getAttribute("aria-invalid")==="true")chk(x)})});f.addEventListener("submit",function(e){e.preventDefault();var vals={},bad=null;fs.forEach(function(x){var r=chk(x);if(r===null&&!bad)bad=document.getElementById(x[0]);vals[x[0]]=r});if(bad){s.className="offer-status is-err";s.textContent="Please fix the highlighted fields to unlock your WhatsApp bulk offer.";bad.focus();return}var u="https://wa.me/919140948445?text="+encodeURIComponent(["Hello SAINI TRADERS, I want to check Magh Mela bulk offer & stock eligibility for 1 Litre HDPE Jerry Cans:","Company / Shop / Sanstha: "+vals.moCompany,"Buyer Name: "+vals.moBuyer,"Delivery Area: "+vals.moArea,"Required Quantity: "+vals.moQty,"Purpose: "+vals.moPurpose,"Mobile Number: +91 "+vals.moPhone].join("\n"));s.className="offer-status is-ok";s.textContent="Verified! Opening WhatsApp with your pre-filled bulk quote request...";var w=window.open(u,"_blank","noopener,noreferrer");if(!w||w.closed||typeof w.closed==="undefined")location.href=u})})();
+</script>'''
+
+MELA_BODY = f'''<section id="bulk-offer-form" aria-labelledby="bulk-offer-heading">
+  <h2 id="bulk-offer-heading">Check Your Bulk Offer &amp; Stock Eligibility</h2>
+  <p>Because bulk stock is moving fast before 15th January, share your required quantity and company details first. Our team will verify your requirement against our supply data and unlock the lowest wholesale rate for you.</p>
+
+  <div class="eligibility-grid">
+    <form class="offer-box" id="melaOfferForm" novalidate aria-describedby="offerFormStatus">
+      <h3>Unlock Instant Magh Mela Bulk Rate</h3>
+      <p class="offer-sub">Direct Kanpur stock &bull; Fast highway dispatch &bull; Zero middleman margin</p>
+      <div id="offerFormStatus" class="offer-status" role="status" aria-live="polite"></div>
+
+      <div class="offer-row">
+        <div class="offer-field">
+          <label for="moCompany">Company / Shop / Sanstha Name <span class="req" aria-hidden="true">*</span></label>
+          <input id="moCompany" name="company" type="text" autocomplete="organization" placeholder="e.g. Triveni Prasad Bhandar / Shri Ram Traders" required aria-required="true" aria-describedby="err-moCompany">
+          <span class="field-err" id="err-moCompany" aria-live="polite"></span>
+        </div>
+        <div class="offer-field">
+          <label for="moBuyer">Buyer Name <span class="req" aria-hidden="true">*</span></label>
+          <input id="moBuyer" name="buyer" type="text" autocomplete="name" placeholder="e.g. Ramesh Tiwari" required aria-required="true" aria-describedby="err-moBuyer">
+          <span class="field-err" id="err-moBuyer" aria-live="polite"></span>
+        </div>
+      </div>
+
+      <div class="offer-row">
+        <div class="offer-field">
+          <label for="moArea">Delivery Area <span class="req" aria-hidden="true">*</span></label>
+          <select id="moArea" name="area" required aria-required="true" aria-describedby="err-moArea">
+            <option value="">Select delivery area</option>
+            <option value="Sangam / Magh Mela Area">Sangam / Magh Mela Area</option>
+            <option value="Triveni Sangam">Triveni Sangam</option>
+            <option value="Daraganj">Daraganj</option>
+            <option value="Jhunsi">Jhunsi</option>
+            <option value="Naini Industrial Area">Naini Industrial Area</option>
+            <option value="Kydganj">Kydganj</option>
+            <option value="Civil Lines">Civil Lines</option>
+            <option value="Phaphamau">Phaphamau</option>
+            <option value="Chowk">Chowk</option>
+            <option value="Other">Other</option>
+          </select>
+          <span class="field-err" id="err-moArea" aria-live="polite"></span>
+        </div>
+        <div class="offer-field">
+          <label for="moQty">Required Quantity <span class="req" aria-hidden="true">*</span></label>
+          <select id="moQty" name="quantity" required aria-required="true" aria-describedby="err-moQty">
+            <option value="">Select bulk quantity</option>
+            <option value="500 pcs">500 pcs</option>
+            <option value="1,000 pcs">1,000 pcs</option>
+            <option value="2,500+ pcs">2,500+ pcs</option>
+            <option value="5,000+ pcs">5,000+ pcs</option>
+            <option value="Custom Bulk Lot (10,000+ pcs)">Custom Bulk Lot (10,000+ pcs)</option>
+          </select>
+          <span class="field-err" id="err-moQty" aria-live="polite"></span>
+        </div>
+      </div>
+
+      <div class="offer-row">
+        <div class="offer-field">
+          <label for="moPurpose">Purpose <span class="req" aria-hidden="true">*</span></label>
+          <select id="moPurpose" name="purpose" required aria-required="true" aria-describedby="err-moPurpose">
+            <option value="">Select filling purpose</option>
+            <option value="Prasad Oil">Prasad Oil</option>
+            <option value="Puja &amp; Gangajal">Puja &amp; Gangajal</option>
+            <option value="Edible Oil &amp; Ghee">Edible Oil &amp; Ghee</option>
+            <option value="Chemical">Chemical</option>
+            <option value="Lubricant">Lubricant</option>
+            <option value="Phenyl / Floor Cleaner">Phenyl / Floor Cleaner</option>
+            <option value="Agrochemical / Pesticide">Agrochemical / Pesticide</option>
+          </select>
+          <span class="field-err" id="err-moPurpose" aria-live="polite"></span>
+        </div>
+        <div class="offer-field">
+          <label for="moPhone">Mobile Number <span class="req" aria-hidden="true">*</span></label>
+          <input id="moPhone" name="mobile" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="15" placeholder="10-digit WhatsApp number" required aria-required="true" aria-describedby="err-moPhone">
+          <span class="field-err" id="err-moPhone" aria-live="polite"></span>
+        </div>
+      </div>
+
+      <button type="submit" class="btn offer-submit">Verify Stock &amp; Unlock Wholesale Rate on WhatsApp</button>
+      <p class="offer-note">Direct desk verification from <a href="{BASE}/about/">SAINI TRADERS</a> (GST invoice available). Opens WhatsApp (+91 91409 48445) pre-filled.</p>
+    </form>
+
+    <aside class="qr-card" aria-label="Direct WhatsApp and Phone Bulk Desk">
+      <h3>Instant Bulk Stock Desk</h3>
+      <p>Scan QR or call to lock pre-15th January 1L HDPE stock.</p>
+      <ul class="offer-proof-list">
+        <li><strong>50+ Orders Supplied</strong> last Magh Mela</li>
+        <li><strong>Virgin &amp; Industrial HDPE</strong> + inner wad</li>
+        <li><strong>Direct Dispatch</strong> from Ispat Nagar, Kanpur</li>
+        <li><strong>NH-19 Transport</strong> for part &amp; full loads</li>
+      </ul>
+      <a href="{MELA_WA_MSG}" rel="noopener" aria-label="Open SAINI TRADERS WhatsApp chat via QR code">
+        <img src="{BASE}/assets/whatsapp-qr-saini-traders.webp" width="220" height="220" loading="lazy" decoding="async" alt="Scannable WhatsApp QR code for SAINI TRADERS 09140948445">
+      </a>
+      <a class="btn" href="tel:+919140948445">Call Now: 09140948445</a>
+      <a class="btn o" href="tel:+917786843061">Alternate: 07786843061</a>
+    </aside>
+  </div>
+</section>
+
+<h2>1 Litre Jerry Can Specifications &amp; Volume-Tier Wholesale Pricing</h2>
+<p>Not every 1 kg container survives stacked highway transport. Review our verified 1 litre plastic jerry can specs and volume slabs supplied across Prayagraj at a transparent wholesale price.</p>
+
+<div class="tbl-wrap">
+  <table class="cmp">
+    <thead>
+      <tr><th>Specification</th><th>Food-Grade (Puja / Oil / Ghee)</th><th>Industrial (Chemical / Lubricant)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Capacity &amp; Body</strong></td><td>1 Litre / 1 Kg ribbed rectangular HDPE + handle</td><td>1 Litre / 1 Kg heavy-wall rectangular HDPE</td></tr>
+      <tr><td><strong>Polymer Grade</strong></td><td><strong>Virgin food grade 1 litre jerry can</strong> (odourless)</td><td>Heavy-duty Industrial HDPE (crack-resistant)</td></tr>
+      <tr><td><strong>Cap &amp; Seal</strong></td><td><strong>Tamper evident cap 1 litre plastic can</strong> + inner wad</td><td>Leak-proof screw cap + chemical inner wad</td></tr>
+      <tr><td><strong>Ready Colors</strong></td><td>Natural White, Yellow</td><td>Natural White, Blue, Yellow</td></tr>
+      <tr><td><strong>Packing &amp; MOQ</strong></td><td>Poly-bag (50/100 pcs) or carton &bull; MOQ 500 pcs</td><td>Poly-bag or master carton &bull; MOQ 500 pcs</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h3>Volume-Tier Wholesale Pricing Slabs</h3>
+<div class="tbl-wrap">
+  <table class="cmp">
+    <thead>
+      <tr><th>Order Slab</th><th>Ideal Buyer Profile</th><th>Grade &amp; Colors</th><th>Pricing Tier</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>500 pcs (MOQ)</strong></td><td>Ghat stalls, oil shops &amp; trial orders</td><td>Virgin or Industrial HDPE (White / Yellow / Blue)</td><td>Base Slab (<a href="#bulk-offer-form">Verify Above</a>)</td></tr>
+      <tr><td><strong>1,000 pcs</strong></td><td>Magh Mela vendors, bhandaras &amp; phenyl units</td><td>Virgin or Industrial, bag or carton</td><td>Priority Mela Slab (<a href="#bulk-offer-form">Verify Above</a>)</td></tr>
+      <tr><td><strong>2,500+ pcs</strong></td><td>Wholesalers, ghee mills &amp; agro packers</td><td>Mixed colors, priority highway load</td><td>Distributor Slab (<a href="#bulk-offer-form">Verify Above</a>)</td></tr>
+      <tr><td><strong>5,000+ pcs</strong></td><td>Mela contractors, tenders &amp; factories</td><td>Custom gram weight &amp; blocked stock</td><td>Factory-Direct Best (<a href="#bulk-offer-form">Unlock</a>)</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>Each 1 litre jerry can is quoted transparently by resin grade, empty gram weight, cap type, and lot volume. Unlike thin rejects that crack mid-transit, our uniform 1L HDPE containers protect your fill at the lowest cost per unit. Need larger packs? See our <a href="{BASE}{JERRY_PATH}">2 Kg to 5 Kg HDPE plastic jerry cans</a> or <a href="{BASE}{JERRY_BLOG_SLUG}">plastic jerry can price buying guide</a>.</p>
+
+<h2>Magh Mela &amp; Prayagraj High-Demand Use Cases</h2>
+<p>From ghat counters opening before 15th January to industrial plants, our leak-proof 1 litre plastic jerry can with cap serves three high-demand segments:</p>
+<div class="grid">
+  <div class="card">
+    <h3>Puja, Gangajal &amp; Prasad Oil Packaging</h3>
+    <p>Pilgrims travelling home ask for a leak-proof <strong>1 litre Gangajal packing can Prayagraj</strong> vendors trust. Our odourless virgin 1 litre jerry can pairs a screw cap and inner wad so Gangajal and prasad oil never seep inside bags. Natural White and Yellow 1 ltr packs stack cleanly on ghat stalls.</p>
+  </div>
+  <div class="card">
+    <h3>Mela Camp, Bhandara &amp; Ghee / Edible Oil</h3>
+    <p>Ashrams, kalpvasi camps, bhandaras, and kirana dealers rely on hygienic small packs. Moulded as a clean <strong>1 kg ghee and edible oil jerry can Allahabad</strong> traders prefer, this virgin 1 litre plastic jerry can preserves pure aroma with zero odour and pours neatly via its top handle.</p>
+  </div>
+  <div class="card">
+    <h3>Lubricant, Phenyl, Agro &amp; Chemical Sampling</h3>
+    <p>Manufacturers need rigid, chemical-safe walls. We supply <strong>1 kg phenyl and floor cleaner HDPE can</strong> lots plus rugged <strong>1 litre agrochemical and pesticide jerry can</strong> batches for crop sprays, automotive lubricant oil, and laboratory chemical sample packs. Every 1 litre jerry can seals tightly with tamper-evident threading.</p>
+  </div>
+</div>
+
+<div class="cta-inline">
+  <h3>Reserve Bulk Stock Before Peak Magh Mela Rush</h3>
+  <p>Confirm your 1L HDPE lot today to lock our factory-direct wholesale price and avoid last-minute rate hikes. Bundle <a href="{BASE}{PARENT}">pallet wrapping stretch film</a> so stacked cartons arrive dry and intact.</p>
+  <a class="btn" href="#bulk-offer-form">Check Bulk Eligibility</a>
+  <a class="btn o" href="tel:+919140948445">Call 09140948445</a>
+  <a class="btn o" href="{MELA_WA_MSG}" rel="noopener">WhatsApp Direct</a>
+</div>
+
+<h2>Prayagraj &amp; Magh Mela Local Area Delivery Coverage</h2>
+<p>Dispatching direct from Ispat Nagar, Kanpur lets SAINI TRADERS act as a reliable bulk supplier for part-load and full-vehicle dispatches. Book your 1 litre plastic jerry can lot before afternoon cut-off for <strong>same day transport to Prayagraj</strong> across seven priority delivery zones:</p>
+
+<div class="area-grid" role="list" aria-label="Prayagraj and Magh Mela bulk delivery areas">
+  <article class="area-card" role="listitem">
+    <span class="area-tag">Priority Mela Zone</span>
+    <h3>Sangam / Magh Mela</h3>
+    <p>Pre-15th January stock booking for Mela stalls, akhara kitchens, and seasonal distributors near permitted entry gates.</p>
+  </article>
+  <article class="area-card" role="listitem">
+    <span class="area-tag">Ghat Counters</span>
+    <h3>Triveni Sangam</h3>
+    <p>Ready Natural White and Yellow 1-litre HDPE containers with tamper-evident caps for busy Triveni Sangam Gangajal and puja oil counters.</p>
+  </article>
+  <article class="area-card" role="listitem">
+    <span class="area-tag">Wholesale Market</span>
+    <h3>Daraganj</h3>
+    <p>Compact poly-bag bundles of leak-proof 1 kg cans tailored for Daraganj puja samagri wholesalers and ghat-side shops.</p>
+  </article>
+  <article class="area-card" role="listitem">
+    <span class="area-tag">Camp &amp; Bypass</span>
+    <h3>Jhunsi</h3>
+    <p>Prompt dispatches to Jhunsi ashram camps, kalpvasi suppliers, and bypass dealers ordering food-grade 1 ltr packs for ghee and bhandaras.</p>
+  </article>
+  <article class="area-card" role="listitem">
+    <span class="area-tag">Industrial Belt</span>
+    <h3>Naini Industrial Area</h3>
+    <p>Scheduled B2B supply for <strong>Naini Industrial Area</strong> phenyl plants, lubricant oil blenders, and chemical units with GST billing.</p>
+  </article>
+  <article class="area-card" role="listitem">
+    <span class="area-tag">Trade Hub</span>
+    <h3>Kydganj</h3>
+    <p>Reliable reach to Kydganj edible oil shops and packaging stockists needing sticker-ready 1L bottle-cans with exact bundle counts.</p>
+  </article>
+  <article class="area-card" role="listitem">
+    <span class="area-tag">Commercial Hub</span>
+    <h3>Civil Lines</h3>
+    <p>Carton-packed 1 kg cans delivered across Civil Lines for branded ghee units, chemical sample labs, and institutional catering.</p>
+  </article>
+</div>
+
+<div class="trust-bar"><strong>Also Serving Phaphamau &amp; Chowk Allahabad:</strong> Regular NH-19 transport serves agri-input buyers in <strong>Phaphamau</strong> plus oil, ghee, and kirana wholesalers around <strong>Chowk Allahabad</strong>. Select your landmark above to lock your unloading slot.</div>
+
+<h2>Prayagraj Bulk Buyer FAQs</h2>
+{mela_faq_html}
+''' + MELA_FORM_JS
+
+write(
+    MELA_PATH,
+    page(
+        MELA_PATH,
+        MELA_TITLE,
+        MELA_DESC,
+        MELA_H1,
+        "Need a leak-proof 1 litre plastic jerry can with cap at a factory-direct wholesale price before peak Mela demand hits? Ready Virgin Food-Grade &amp; Industrial 1L HDPE stock dispatched fast from Kanpur to Sangam stalls, bhandaras, oil traders, and factories.",
+        MELA_BODY,
+        [("Home", "/"), ("Plastic Jerry Cans", JERRY_PATH), ("1 Litre Jerry Can in Prayagraj", MELA_PATH)],
+        faqs=MELA_FAQS,
+        hero_img=MELA_HERO_IMG,
+        og_image=MELA_IMG_URL,
+        wa_msg=MELA_WA_MSG,
+        include_founder=True,
+        hero_top=MELA_HERO_TOP,
+        hero_extra=MELA_HERO_EXTRA,
+        hero_ctas=MELA_HERO_CTAS,
+        preload_hero=MELA_PRELOAD,
+        product_service={
+            "name": "1 Litre / 1 Kg HDPE Plastic Jerry Can",
+            "alternateName": "1 Litre Plastic Jerry Can with Leak-Proof Tamper-Evident Cap",
+            "sku": "ST-HDPE-JC-1L",
+            "description": "Virgin food-grade and industrial HDPE 1 litre / 1 kg plastic jerry can with leak-proof tamper-evident screw cap and inner wad. Ready bulk stock for Magh Mela (15 Jan), Gangajal, prasad oil, edible oil, ghee, lubricant oil, phenyl, agrochemicals, and chemical samples in Prayagraj (Allahabad).",
+            "images": [MELA_IMG_URL],
+            "category": "Plastic Packaging Containers > HDPE Jerry Cans",
+            "material": "Virgin Food-Grade & Industrial High-Density Polyethylene (HDPE)",
+            "additionalProperty": [
+                {"@type": "PropertyValue", "name": "Capacity", "value": "1 Litre / 1 Kg"},
+                {"@type": "PropertyValue", "name": "Closure", "value": "Leak-proof tamper-evident screw cap with inner wad"},
+                {"@type": "PropertyValue", "name": "Colors", "value": "Natural White, Yellow, Blue"},
+                {"@type": "PropertyValue", "name": "Minimum Order Quantity", "value": "500 pieces"},
+            ],
+            "offers": {
+                "@type": "Offer",
+                "priceCurrency": "INR",
+                "availability": "https://schema.org/InStock",
+                "url": f"{DOMAIN}{MELA_PATH}",
+                "seller": {"@id": f"{DOMAIN}/#business"},
+                "areaServed": {"@type": "City", "name": "Prayagraj", "alternateName": "Allahabad"},
+            },
+            "service_name": "1 Litre HDPE Jerry Can Bulk Supply in Prayagraj (Allahabad)",
+            "service_type": "Wholesale Plastic Packaging Supply",
+            "service_description": "Bulk wholesale supply and same-day Kanpur-to-Prayagraj highway dispatch of 1 litre / 1 kg HDPE plastic jerry cans for Magh Mela, Sangam, Daraganj, Jhunsi, Naini Industrial Area, Kydganj, Civil Lines, Phaphamau, and Chowk.",
+            "service_areas": [
+                {"@type": "City", "name": "Prayagraj", "alternateName": "Allahabad"},
+                {"@type": "Place", "name": "Sangam / Magh Mela Area, Prayagraj"},
+                {"@type": "Place", "name": "Daraganj, Prayagraj"},
+                {"@type": "Place", "name": "Jhunsi, Prayagraj"},
+                {"@type": "Place", "name": "Naini Industrial Area, Prayagraj"},
+                {"@type": "Place", "name": "Kydganj, Prayagraj"},
+                {"@type": "Place", "name": "Civil Lines, Prayagraj"},
+                {"@type": "Place", "name": "Phaphamau, Prayagraj"},
+                {"@type": "Place", "name": "Chowk, Prayagraj"},
+            ],
+            "url": f"{DOMAIN}{MELA_PATH}",
+        },
+    ),
+)
+
+# ============================================================
 # 7. BRANDED 404 PAGE: /404.html
 # ============================================================
 body_404 = f'''<h2>Page Not Found (404)</h2>
@@ -1884,6 +2274,7 @@ body_404 = f'''<h2>Page Not Found (404)</h2>
   <div class="card"><h3><a href="{BASE}/">Homepage</a></h3><p>Overview of SAINI TRADERS industrial packaging supply in Kanpur.</p></div>
   <div class="card"><h3><a href="{BASE}{PARENT}">Stretch Film Range</a></h3><p>Compare hand-grade, machine-grade, transparent &amp; black rolls.</p></div>
   <div class="card"><h3><a href="{BASE}{JERRY_PATH}">Plastic Jerry Cans</a></h3><p>HDPE rectangular plastic jerry cans &amp; bulk wholesale supply in Kanpur.</p></div>
+  <div class="card"><h3><a href="{BASE}{MELA_PATH}">1L Jerry Can Prayagraj</a></h3><p>1 Litre / 1 Kg HDPE jerry cans in bulk for Prayagraj &amp; Magh Mela.</p></div>
   <div class="card"><h3><a href="{BASE}{ABOUT_PATH}">About SAINI TRADERS</a></h3><p>Meet owner Sujeet Saini &amp; our quality, pricing, and easy-return standards.</p></div>
 </div>'''
 
@@ -1907,6 +2298,7 @@ sitemap_urls = [
     ABOUT_PATH,
     PARENT,
     JERRY_PATH,
+    MELA_PATH,
 ] + [url(l["slug"]) for l in LOCS] + [
     BLOG_INDEX,
     BLOG_SLUG,
@@ -1973,4 +2365,4 @@ Sitemap: {DOMAIN}/sitemap.xml
 """
 open(os.path.join(OUT, "robots.txt"), "w", encoding="utf-8").write(robots_content)
 open(os.path.join(OUT, "CNAME"), "w", encoding="utf-8").write("packagingtraders.in\n")
-print("Built all 15 pages + 404.html + sitemap.xml + robots.txt successfully.")
+print(f"Built all {len(sitemap_urls)} pages + 404.html + sitemap.xml + robots.txt successfully.")
