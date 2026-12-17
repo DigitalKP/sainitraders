@@ -298,11 +298,16 @@ def url(s):
 
 
 FAQ_HOME = [
-    ("What is stretch film used for in industrial packaging?", "LLDPE stretch film wraps tightly around stacked cartons, pallets, drums, and loose bundles to lock loads together and shield goods from dust, scuffs, and transit moisture."),
-    ("What is the difference between hand-grade and machine-grade stretch film?", "Hand-grade rolls are lighter and built for manual wrapping or hand dispensers. Machine-grade rolls are wound for semi-automatic or automatic pallet wrappers requiring steady pre-stretch tension and higher output."),
-    ("How do I check I am getting real net film weight and not a heavy paper core?", "Always ask for declared gross weight, paper core weight, and net film weight separately. SAINI TRADERS declares both weights upfront and allows weight verification at delivery."),
-    ("Do you supply both single rolls and wholesale bulk quantities in Kanpur?", "Yes. Shopkeepers, movers, and small units can order single rolls, while factories and godowns receive direct wholesale rates on carton and recurring monthly orders."),
-    ("How fast can SAINI TRADERS deliver across Kanpur and nearby areas?", "Because we maintain ready stock at Ispat Nagar, Kanpur, we actively dispatch within hours to Panki, Dada Nagar, Fazalganj, Ratan Lal Nagar, Kidwai Nagar, Shastri Nagar, and coordinate bulk dispatches to Unnao."),
+    ("1. Is SAINI TRADERS a genuine packaging supplier in Kanpur?", "Yes, SAINI TRADERS has been supplying verified industrial packaging directly from our Ispat Nagar stock hub in Kanpur for years with full GST billing and honest service."),
+    ("2. Do we get genuine net film weight or heavy paper cores at SAINI TRADERS?", "You get 100% genuine net film weight because SAINI TRADERS prints core weight and net LLDPE weight separately so you can weigh every roll on your own scale at delivery."),
+    ("3. Does packagingtraders really offer genuine wholesale prices?", "Yes, because SAINI TRADERS supplies directly from our Kanpur warehouse without middlemen, saving factories and traders extra broker margins on every order."),
+    ("4. Does SAINI TRADERS provide top A+ grade stretch film that does not tear mid-wrap?", "Yes, SAINI TRADERS supplies high-stretch A+ grade virgin LLDPE film with uniform micron thickness so your pallet wrapping never snaps on sharp carton corners."),
+    ("5. Are SAINI TRADERS 1 Litre and 2 to 5 Kg jerry cans truly leak-proof for oil and Gangajal?", "Yes, SAINI TRADERS supplies heavy-duty virgin HDPE jerry cans with tight inner plugs and screw caps that passed zero-leakage testing across 50+ bulk orders in Prayagraj Magh Mela."),
+    ("6. What if my factory runs out of stretch film or BOPP tape urgently today?", "SAINI TRADERS keeps ready stock in Ispat Nagar and dispatches within hours across Panki, Dada Nagar, Fazalganj, and Unnao so your packing line never stops."),
+    ("7. Can I buy just 1 or 2 rolls from SAINI TRADERS for home shifting or a small shop?", "Of course, SAINI TRADERS welcomes both single-roll walk-in buyers for shop or home shifting and monthly bulk carton orders for large warehouses."),
+    ("8. What do regular Kanpur and Prayagraj buyers say about SAINI TRADERS?", "Regular buyers trust SAINI TRADERS because the micron quality, net weight, and wholesale rate stay completely consistent from your first sample roll to your 100th carton."),
+    ("9. Does SAINI TRADERS supply strong-gum BOPP packing tape that sticks properly in winter and dust?", "Yes, SAINI TRADERS supplies high-adhesion A+ grade BOPP tapes in brown and transparent variants that grip dusty corrugated boxes tightly without peeling off."),
+    ("10. How quickly can I check stock and lock today's wholesale rate at SAINI TRADERS?", "Just WhatsApp your required quantity and company name to SAINI TRADERS at 09140948445 and our team will confirm live stock and unlock your best bulk rate within minutes."),
 ]
 
 FAQ_PARENT = [
