@@ -11,6 +11,9 @@ GBP = "https://share.google/VzrvVFiXEuR6slk6Q"
 DIR = "https://www.google.com/maps/dir/?api=1&destination=D-95%2C+Ispat+Nagar%2C+Kanpur%2C+Uttar+Pradesh+208022"
 EMBED = "https://www.google.com/maps?q=D-95+Ispat+Nagar+Kanpur+Uttar+Pradesh+208022&output=embed"
 PARENT = "/stretch-film-supplier-near-me/"
+JERRY_HUB = "/jerrycan/"
+JERRY_PATH = "/jerrycan/plastic-jerry-can-manufacturer-kanpur/"
+MELA_PATH = "/jerrycan/1-litre-jerry-can-in-lowest-cost/"
 LASTMOD = "2026-12-17"
 
 CSS = """:root{--n:#0b2447;--n2:#16365f;--g:#d4a72c;--bg:#fff;--s:#f3f6fa;--t:#1b2433;--m:#55627a;--l:#dbe3ee;--link:#0b57d0;--link-h:#0842a0;--err:#b42318;--err-bg:#fef3f2;--err-bd:#f04438;--ok:#0f6b3a;--ok-bg:#ecfdf3}
@@ -466,13 +469,13 @@ def page(path, title, desc, h1, lead, body, trail, faqs=None, hero_img=None, og_
 {GTM_HEAD}
 {ld}</head><body>
 {GTM_BODY}
-<header><div class="w bar"><a class="logo" href="{BASE}/"><img src="{BASE}/assets/logo.webp" width="40" height="40" decoding="async" alt="SAINI TRADERS logo"><span>SAINI <b>TRADERS</b></span></a><nav aria-label="Main"><a href="{BASE}{PARENT}">Stretch Film</a><a href="{BASE}/plastic-jerry-can-manufacturer-kanpur/">Jerry Cans</a><a href="{BASE}{url("kanpur")}">Kanpur</a><a href="{BASE}/blog/">Blog</a><a href="{BASE}/about/">About</a><a href="#contact">Contact</a></nav></div></header>
+<header><div class="w bar"><a class="logo" href="{BASE}/"><img src="{BASE}/assets/logo.webp" width="40" height="40" decoding="async" alt="SAINI TRADERS logo"><span>SAINI <b>TRADERS</b></span></a><nav aria-label="Main"><a href="{BASE}{PARENT}">Stretch Film</a><a href="{BASE}{JERRY_HUB}">Jerry Cans</a><a href="{BASE}{url("kanpur")}">Kanpur</a><a href="{BASE}/blog/">Blog</a><a href="{BASE}/about/">About</a><a href="#contact">Contact</a></nav></div></header>
 {crumb}
 <section class="hero"><div class="w"><div>{hero_top}<h1>{h1}</h1><p>{lead}</p>{hero_extra}{cta_html}</div><div>{img_tag}</div></div></section>
 <main class="w">{body}</main>
 <section class="cta" id="contact"><div class="w"><h2>Contact {NAME}</h2><p>{ADDR}<br>Open Monday to Sunday, 9:00 AM to 8:00 PM</p><p>Phone: <a href="tel:+919140948445">09140948445</a> / <a href="tel:+917786843061">07786843061</a></p><a class="btn" href="{wa_href}" rel="noopener">Chat on WhatsApp</a> <a class="btn o" href="{DIR}" rel="noopener">Get directions</a> <a class="btn o" href="{GBP}" rel="noopener">View on Google Maps</a></div></section>
 <div class="w" style="padding-top:24px"><iframe class="map" width="1040" height="320" title="SAINI TRADERS location map, Ispat Nagar, Kanpur" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="{EMBED}"></iframe></div>
-<footer><div class="w"><p><strong>{NAME}</strong> (packagingtraders.in), Industrial Stretch Film &amp; Plastic Jerry Can Supplier, Ispat Nagar, Kanpur.</p><p>{locs} <a href="{BASE}/plastic-jerry-can-manufacturer-kanpur/">Plastic Jerry Cans</a> <a href="{BASE}/1-litre-jerry-can-in-lowest-cost/">1L Jerry Can Prayagraj</a> <a href="{BASE}/blog/">Blog</a> <a href="{BASE}/about/">About Us</a></p></div></footer>
+<footer><div class="w"><p><strong>{NAME}</strong> (packagingtraders.in), Industrial Stretch Film &amp; Plastic Jerry Can Supplier, Ispat Nagar, Kanpur.</p><p>{locs} <a href="{BASE}{JERRY_HUB}">Jerry Cans</a> <a href="{BASE}{JERRY_PATH}">Jerry Cans Kanpur</a> <a href="{BASE}{MELA_PATH}">1L Jerry Can Prayagraj</a> <a href="{BASE}/blog/">Blog</a> <a href="{BASE}/about/">About Us</a></p></div></footer>
 <a class="btn fab" href="{wa_href}" rel="noopener" aria-label="Chat on WhatsApp">WhatsApp</a></body></html>'''
 
 
@@ -496,6 +499,12 @@ def write(path, content):
     d = os.path.join(OUT, path.strip("/"))
     os.makedirs(d, exist_ok=True)
     open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(content)
+
+
+def write_redirect(old_path, new_path):
+    target_url = f"{DOMAIN}{new_path}"
+    stub = f'''<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow"><link rel="canonical" href="{target_url}"><meta http-equiv="refresh" content="0;url={new_path}"><title>Redirecting to {new_path}</title><script>location.replace("{new_path}");</script></head><body><p>This page has moved to <a href="{new_path}">{target_url}</a>.</p></body></html>'''
+    write(old_path, stub)
 
 
 # ============================================================
@@ -604,7 +613,7 @@ AREA_BODIES = {
 </ul>
 
 <h2>Citywide Coverage Across Kanpur Industrial &amp; Commercial Zones</h2>
-<p>Our active delivery network covers all major Kanpur belts directly from Ispat Nagar, including <a href="{BASE}{url("panki")}">Panki Industrial Area</a>, <a href="{BASE}{url("dada-nagar")}">Dada Nagar</a>, <a href="{BASE}{url("fazalganj")}">Fazalganj</a>, <a href="{BASE}{url("ratan-lal-nagar")}">Ratan Lal Nagar</a>, <a href="{BASE}{url("kidwai-nagar")}">Kidwai Nagar</a>, and <a href="{BASE}{url("shastri-nagar")}">Shastri Nagar</a>, alongside scheduled bulk orders for <a href="{BASE}{url("unnao")}">Unnao</a>. Review our full <a href="{BASE}{PARENT}">stretch film specifications</a>, explore our <a href="{BASE}/plastic-jerry-can-manufacturer-kanpur/">HDPE plastic jerry cans in Kanpur</a>, or read our <a href="{BASE}/blog/best-stretch-film-for-pallet-wrapping/">pallet wrapping buyer's guide</a> before requesting today's rate.</p>
+<p>Our active delivery network covers all major Kanpur belts directly from Ispat Nagar, including <a href="{BASE}{url("panki")}">Panki Industrial Area</a>, <a href="{BASE}{url("dada-nagar")}">Dada Nagar</a>, <a href="{BASE}{url("fazalganj")}">Fazalganj</a>, <a href="{BASE}{url("ratan-lal-nagar")}">Ratan Lal Nagar</a>, <a href="{BASE}{url("kidwai-nagar")}">Kidwai Nagar</a>, and <a href="{BASE}{url("shastri-nagar")}">Shastri Nagar</a>, alongside scheduled bulk orders for <a href="{BASE}{url("unnao")}">Unnao</a>. Review our full <a href="{BASE}{PARENT}">stretch film specifications</a>, explore our <a href="{BASE}{JERRY_PATH}">HDPE plastic jerry cans in Kanpur</a>, or read our <a href="{BASE}/blog/best-stretch-film-for-pallet-wrapping/">pallet wrapping buyer's guide</a> before requesting today's rate.</p>
 
 <div class="cta-inline">
   <h3>Need Today's Wholesale Stretch Film Rate in Kanpur?</h3>
@@ -1269,7 +1278,7 @@ JERRY_BLOG_BODY = f'''<div class="blog-meta">
 </div>
 
 <p>When factories, chemical packers, oil traders, or commercial distributors compare <strong>Plastic Jerry Can Price in India</strong>, looking only at the lowest per-piece rate often backfires. A container that saves two rupees upfront can leak during highway loading, deform in stacked godowns, or fail to seal properly under liquid pressure.</p>
-<p>This buying guide breaks down what actually drives jerry can prices in India, how capacities from 2L to 50L compare, what empty container weight tells you about durability, and what to verify before placing a wholesale order. If you are sourcing locally, you can also review ready stock directly on our <a href="{BASE}/plastic-jerry-can-manufacturer-kanpur/">Plastic Jerry Can Manufacturer in Kanpur</a> page.</p>
+<p>This buying guide breaks down what actually drives jerry can prices in India, how capacities from 2L to 50L compare, what empty container weight tells you about durability, and what to verify before placing a wholesale order. If you are sourcing locally, you can also review ready stock directly on our <a href="{BASE}{JERRY_PATH}">Plastic Jerry Can Manufacturer in Kanpur</a> page.</p>
 
 <h2>How Much Does a Plastic Jerry Can Cost in India?</h2>
 <p>Plastic jerry can prices in India are not fixed nationwide because polymer costs move with HDPE resin markets and every buyer requires a different container gram weight. At SAINI TRADERS in Kanpur, we currently keep <strong>fresh ready stock in 2 Kg to 5 Kg (2L to 5.5L) HDPE plastic jerry cans</strong>. Below are indicative starting rates to help you benchmark typical market pricing:</p>
@@ -1344,7 +1353,7 @@ JERRY_BLOG_BODY = f'''<div class="blog-meta">
 <p>Rectangular jerry cans with ribbed sidewalls are the preferred B2B format because they sit flush side-by-side with zero dead air space. Ribbing stiffens the body so multi-can stacks wrap tightly with <a href="{BASE}/blog/best-stretch-film-for-pallet-wrapping/">pallet wrapping stretch film</a> for safe highway movement.</p>
 
 <h3>Small Capacity Jerry Cans</h3>
-<p>Small capacities from <strong>2 Kg to 5 Kg (2L to 5.5L)</strong> dominate retail shelves, hardware counters, and distributor cartons. They balance durable HDPE protection with effortless single-hand pouring and clear front-panel space for printed brand stickers. Looking specifically for compact 1 kg seasonal or retail containers? Check our dedicated <a href="{BASE}/1-litre-jerry-can-in-lowest-cost/">1 litre plastic jerry can bulk quote in Prayagraj</a> page for Magh Mela and wholesale ready stock.</p>
+<p>Small capacities from <strong>2 Kg to 5 Kg (2L to 5.5L)</strong> dominate retail shelves, hardware counters, and distributor cartons. They balance durable HDPE protection with effortless single-hand pouring and clear front-panel space for printed brand stickers. Looking specifically for compact 1 kg seasonal or retail containers? Check our dedicated <a href="{BASE}{MELA_PATH}">1 litre plastic jerry can bulk quote in Prayagraj</a> page for Magh Mela and wholesale ready stock.</p>
 
 <h3>Industrial Plastic Jerry Cans</h3>
 <p>Heavy-duty industrial jerry cans are built with thicker walls, reinforced base edges, and deeper screw-neck threading to withstand multi-tier warehouse stacking, forklift transfers, and dense liquid loads.</p>
@@ -1379,8 +1388,8 @@ JERRY_BLOG_BODY = f'''<div class="blog-meta">
 
 <div class="cta-inline">
   <h3>Looking for Plastic Jerry Cans in Bulk?</h3>
-  <p>Explore ready fresh stock in 2 Kg to 5 Kg HDPE containers and wholesale supply options from our <a href="{BASE}/plastic-jerry-can-manufacturer-kanpur/" style="color:#ffd166;font-weight:700;text-decoration:underline">Plastic Jerry Can Manufacturer in Kanpur</a> page. Contact the SAINI TRADERS team to confirm available capacities, wall weight specifications, and today's bulk quotation.</p>
-  <a class="btn" href="{BASE}/plastic-jerry-can-manufacturer-kanpur/">Plastic Jerry Can Manufacturer in Kanpur</a>
+  <p>Explore ready fresh stock in 2 Kg to 5 Kg HDPE containers and wholesale supply options from our <a href="{BASE}{JERRY_PATH}" style="color:#ffd166;font-weight:700;text-decoration:underline">Plastic Jerry Can Manufacturer in Kanpur</a> page. Contact the SAINI TRADERS team to confirm available capacities, wall weight specifications, and today's bulk quotation.</p>
+  <a class="btn" href="{BASE}{JERRY_PATH}">Plastic Jerry Can Manufacturer in Kanpur</a>
   <a class="btn o" href="tel:+919140948445">Call Now: 09140948445</a>
   <a class="btn o" href="{JERRY_BLOG_WA}" rel="noopener">WhatsApp for Today's Rate</a>
 </div>'''
@@ -1414,7 +1423,7 @@ write(
 )
 
 BLOG_INDEX_BODY = f'''<h2>Latest Packaging Guides &amp; Buying Resources</h2>
-<p>Practical industrial packaging articles from <a href="{BASE}/">SAINI TRADERS</a> (<em>packagingtraders.in</em>) to help Kanpur, Unnao, and Indian businesses compare <a href="{BASE}{PARENT}">stretch film for pallet packaging</a> and <a href="{BASE}/plastic-jerry-can-manufacturer-kanpur/">HDPE plastic jerry cans</a> before placing wholesale orders.</p>
+<p>Practical industrial packaging articles from <a href="{BASE}/">SAINI TRADERS</a> (<em>packagingtraders.in</em>) to help Kanpur, Unnao, and Indian businesses compare <a href="{BASE}{PARENT}">stretch film for pallet packaging</a> and <a href="{BASE}{JERRY_HUB}">HDPE plastic jerry cans</a> before placing wholesale orders.</p>
 
 <div class="grid" style="margin-top:20px">
   <article class="blog-card">
@@ -1446,7 +1455,7 @@ BLOG_INDEX_BODY = f'''<h2>Latest Packaging Guides &amp; Buying Resources</h2>
 </div>
 
 <h2>Explore Direct Packaging Supply Across Kanpur &amp; Unnao</h2>
-<p>Ready to order directly from local Kanpur stock? View our <a href="{BASE}/plastic-jerry-can-manufacturer-kanpur/">Plastic Jerry Can Manufacturer in Kanpur</a> page, explore our <a href="{BASE}{PARENT}">Stretch Film Range</a>, or check local delivery pages for <a href="{BASE}{url("kanpur")}">Kanpur</a>, <a href="{BASE}{url("dada-nagar")}">Dada Nagar</a>, <a href="{BASE}{url("panki")}">Panki</a>, <a href="{BASE}{url("fazalganj")}">Fazalganj</a>, <a href="{BASE}{url("ratan-lal-nagar")}">Ratan Lal Nagar</a>, <a href="{BASE}{url("kidwai-nagar")}">Kidwai Nagar</a>, <a href="{BASE}{url("shastri-nagar")}">Shastri Nagar</a>, and <a href="{BASE}{url("unnao")}">Unnao</a>.</p>'''
+<p>Ready to order directly from local Kanpur stock? View our <a href="{BASE}{JERRY_HUB}">HDPE Plastic Jerry Cans Hub</a>, explore our <a href="{BASE}{PARENT}">Stretch Film Range</a>, or check local delivery pages for <a href="{BASE}{url("kanpur")}">Kanpur</a>, <a href="{BASE}{url("dada-nagar")}">Dada Nagar</a>, <a href="{BASE}{url("panki")}">Panki</a>, <a href="{BASE}{url("fazalganj")}">Fazalganj</a>, <a href="{BASE}{url("ratan-lal-nagar")}">Ratan Lal Nagar</a>, <a href="{BASE}{url("kidwai-nagar")}">Kidwai Nagar</a>, <a href="{BASE}{url("shastri-nagar")}">Shastri Nagar</a>, and <a href="{BASE}{url("unnao")}">Unnao</a>.</p>'''
 
 write(
     BLOG_INDEX,
@@ -1493,7 +1502,7 @@ hbody = f'''<h2>Industrial Stretch Film Rolls Supplied Direct from Ispat Nagar, 
 
 <h2>HDPE Plastic Jerry Cans for Industrial &amp; Commercial Packaging</h2>
 <p>Alongside stretch film rolls, SAINI TRADERS also supplies durable, rectangular <strong>HDPE plastic jerry cans in Kanpur</strong> with integrated handles and secure screw-neck caps for chemicals, oils, industrial liquids, and commercial bulk storage.</p>
-<p><a class="btn" href="{BASE}/plastic-jerry-can-manufacturer-kanpur/" style="color:#0b2447">Explore Plastic Jerry Cans &amp; Bulk Quotes</a></p>
+<p><a class="btn" href="{BASE}{JERRY_HUB}" style="color:#0b2447">Explore All Plastic Jerry Cans &rarr;</a> <a class="btn" href="{BASE}{JERRY_PATH}" style="color:#0b2447;margin-left:8px">Kanpur 2–5 Kg Bulk Quotes</a></p>
 <aside class="mela-promo" aria-label="Magh Mela 1 Litre Jerry Can Bulk Offer">
   <div>
     <span class="mp-kicker">Magh Mela Bulk Offer &bull; Starts 15th Jan</span>
@@ -1501,7 +1510,7 @@ hbody = f'''<h2>Industrial Stretch Film Rolls Supplied Direct from Ispat Nagar, 
     <p>50+ bulk orders supplied in Prayagraj last Magh Mela season. Ready factory-direct stock for Prasad Oil, Gangajal, Puja, Ghee &amp; edible oil bulk buyers (MOQ 500+ pcs).</p>
   </div>
   <div class="mp-actions">
-    <a class="btn" href="{BASE}/1-litre-jerry-can-in-lowest-cost/">1 Litre Bulk Offer &rarr;</a>
+    <a class="btn" href="{BASE}{MELA_PATH}">1 Litre Bulk Offer &rarr;</a>
     <a class="btn o" href="tel:+919140948445">Call 09140948445</a>
   </div>
 </aside>
@@ -1609,7 +1618,7 @@ ABOUT_BODY = f'''<h2>Who We Are: Direct Industrial Stretch Film Supply in Kanpur
   <li><strong>Machine-grade stretch film:</strong> High-elongation rolls engineered for semi-automatic and automatic pallet wrapping machines with steady tension.</li>
   <li><strong>Transparent stretch film:</strong> High-clarity wrap that keeps barcodes, shipping marks, and carton labels readable throughout transit.</li>
   <li><strong>Black stretch film:</strong> Opaque wrap for privacy, pilferage deterrence, and UV protection on sensitive or high-value loads.</li>
-  <li><strong>HDPE plastic jerry cans:</strong> Durable rectangular industrial liquid containers with integrated handles and screw-neck caps. Explore our dedicated <a href="{BASE}/plastic-jerry-can-manufacturer-kanpur/">Plastic Jerry Can Manufacturer in Kanpur</a> page for sizes and bulk supply options.</li>
+  <li><strong>HDPE plastic jerry cans:</strong> Durable rectangular industrial liquid containers with integrated handles and screw-neck caps. Explore our dedicated <a href="{BASE}{JERRY_HUB}">HDPE Plastic Jerry Cans</a> hub for Kanpur and Prayagraj bulk supply options.</li>
 </ul>
 <p>Compare full product grades on our <a href="{BASE}{PARENT}">Stretch Film Range page</a>, or read our detailed <a href="{BASE}{BLOG_SLUG}">Best Stretch Film for Pallet Wrapping Buyer's Guide</a> to understand micron selection and cost per kg.</p>
 
@@ -1647,9 +1656,81 @@ write(
 )
 
 # ============================================================
-# 6. PRODUCT / SERVICE PAGE: /plastic-jerry-can-manufacturer-kanpur/
+# 6A. JERRY CANS SERVICE HUB PAGE: /jerrycan/
 # ============================================================
-JERRY_PATH = "/plastic-jerry-can-manufacturer-kanpur/"
+JERRY_HUB_TITLE = "HDPE Plastic Jerry Cans Bulk Supplier | SAINI TRADERS"
+JERRY_HUB_DESC = "Explore SAINI TRADERS HDPE plastic jerry can bulk supply options: 2 Kg to 5 Kg+ industrial jerry cans in Kanpur and 1 Litre Magh Mela bulk cans for Prayagraj."
+JERRY_HUB_WA = "https://wa.me/919140948445?text=Hello%20SAINI%20TRADERS%2C%20I%20want%20a%20bulk%20quote%20for%20HDPE%20Plastic%20Jerry%20Cans.%20Please%20share%20today%27s%20wholesale%20rates."
+JERRY_HUB_HERO_TAG = f'<img src="{BASE}/assets/plastic-jerry-can-manufacturer-kanpur.webp" width="1024" height="576" alt="HDPE Plastic Jerry Cans Wholesale Supply Hub by SAINI TRADERS for Kanpur and Prayagraj" fetchpriority="high" decoding="async">'
+
+JERRY_HUB_BODY = f'''<h2>Choose Your HDPE Plastic Jerry Can Requirement</h2>
+<p><strong>SAINI TRADERS</strong> (<em>packagingtraders.in</em>) supplies Virgin Food-Grade and heavy-duty Industrial HDPE plastic jerry cans directly from our Ispat Nagar, Kanpur stock hub. Select the page below that matches your capacity and delivery city:</p>
+
+<div class="grid" style="margin:22px 0 28px">
+  <article class="blog-card" style="max-width:none">
+    <a href="{BASE}{JERRY_PATH}"><img src="{BASE}/assets/plastic-jerry-can-manufacturer-kanpur.webp" width="1024" height="576" loading="lazy" decoding="async" alt="Plastic Jerry Can Manufacturer in Kanpur 2 Kg to 5 Kg HDPE jerry cans"></a>
+    <div class="bc-body">
+      <span class="blog-tag">Kanpur &amp; Unnao &bull; 2 Kg – 5 Kg+</span>
+      <h3><a href="{BASE}{JERRY_PATH}">Plastic Jerry Can Manufacturer in Kanpur</a></h3>
+      <p>Direct wholesale supply of rectangular HDPE plastic jerry cans (2 Kg, 3 Kg, 4 Kg, 5 Kg &amp; bulk capacities) for chemical, oil, detergent, and industrial units across Kanpur &amp; Unnao.</p>
+      <a class="btn" href="{BASE}{JERRY_PATH}" style="color:#0b2447">View Kanpur Jerry Cans &rarr;</a>
+    </div>
+  </article>
+
+  <article class="blog-card" style="max-width:none">
+    <a href="{BASE}{MELA_PATH}"><img src="{BASE}/assets/1-litre-jerry-can-prayagraj.webp" width="960" height="640" loading="lazy" decoding="async" alt="1 Litre HDPE Plastic Jerry Can Bulk Supplier in Prayagraj Allahabad for Magh Mela"></a>
+    <div class="bc-body">
+      <span class="blog-tag">Prayagraj / Allahabad &bull; Magh Mela (15 Jan)</span>
+      <h3><a href="{BASE}{MELA_PATH}">1 Litre Jerry Can Bulk Supplier in Prayagraj (Lowest Cost)</a></h3>
+      <p>Ready bulk stock of 1 Litre / 1 Kg Virgin Food-Grade &amp; Industrial HDPE jerry cans with leak-proof tamper-evident caps for Gangajal, prasad oil, ghee, edible oil &amp; chemical buyers in Prayagraj.</p>
+      <a class="btn" href="{BASE}{MELA_PATH}" style="color:#0b2447">Check 1L Prayagraj Bulk Offer &rarr;</a>
+    </div>
+  </article>
+</div>
+
+<div class="trust-bar">Direct Factory-Rate Stock &nbsp;|&nbsp; Virgin Food-Grade &amp; Industrial HDPE &nbsp;|&nbsp; Leak-Proof Caps + Inner Wad &nbsp;|&nbsp; Fast Kanpur &amp; Prayagraj Dispatch</div>
+
+<h2>Quick Comparison of Our Bulk Jerry Can Supply Pages</h2>
+<div class="tbl-wrap">
+  <table class="cmp">
+    <thead>
+      <tr><th>Requirement</th><th>Recommended Page</th><th>Best For</th><th>Direct Link</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>2 Kg – 5 Kg+ Industrial &amp; Commercial Cans</strong></td><td>Kanpur Manufacturer &amp; Wholesale Page</td><td>Chemicals, lubricants, edible oil, detergents across Kanpur &amp; Unnao</td><td><a href="{BASE}{JERRY_PATH}">Open Kanpur Page &rarr;</a></td></tr>
+      <tr><td><strong>1 Litre / 1 Kg Bulk Cans (MOQ 500+ pcs)</strong></td><td>Prayagraj Magh Mela Bulk Offer Page</td><td>Gangajal, prasad oil, bhandaras, ghee, phenyl &amp; agrochemicals in Prayagraj</td><td><a href="{BASE}{MELA_PATH}">Open Prayagraj 1L Page &rarr;</a></td></tr>
+      <tr><td><strong>Price &amp; Capacity Research</strong></td><td>Plastic Jerry Can Price in India Guide</td><td>Comparing 2L to 50L sizes, gram weight &amp; wholesale buying checks</td><td><a href="{BASE}{JERRY_BLOG_SLUG}">Read Buying Guide &rarr;</a></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="cta-inline">
+  <h3>Not Sure Which Jerry Can Capacity or Grade Fits Your Liquid?</h3>
+  <p>Call or message SAINI TRADERS directly on WhatsApp with your required capacity, liquid type, and delivery city for instant stock confirmation and wholesale rates.</p>
+  <a class="btn" href="{JERRY_HUB_WA}" rel="noopener">WhatsApp for Bulk Quote</a>
+  <a class="btn o" href="tel:+919140948445">Call 09140948445</a>
+  <a class="btn o" href="tel:+917786843061">Call 07786843061</a>
+</div>'''
+
+write(
+    JERRY_HUB,
+    page(
+        JERRY_HUB,
+        JERRY_HUB_TITLE,
+        JERRY_HUB_DESC,
+        "HDPE Plastic Jerry Cans Bulk Supply | SAINI TRADERS",
+        "Choose your required HDPE plastic jerry can supply page below — 2 Kg to 5 Kg+ industrial cans in Kanpur or 1 Litre Magh Mela bulk stock for Prayagraj (Allahabad).",
+        JERRY_HUB_BODY,
+        [("Home", "/"), ("Jerry Cans", JERRY_HUB)],
+        hero_img=JERRY_HUB_HERO_TAG,
+        og_image=f"{DOMAIN}/assets/plastic-jerry-can-manufacturer-kanpur.webp",
+        wa_msg=JERRY_HUB_WA,
+    ),
+)
+
+# ============================================================
+# 6. PRODUCT / SERVICE PAGE: /jerrycan/plastic-jerry-can-manufacturer-kanpur/
+# ============================================================
 JERRY_TITLE = "High Quality Plastic Jerry Can Manufacturer in Kanpur"
 JERRY_DESC = "High quality HDPE plastic jerry cans in Kanpur from SAINI TRADERS. Durable containers in multiple sizes for bulk supply. Ask for price, contact us today!"
 JERRY_IMG_URL = f"{DOMAIN}/assets/plastic-jerry-can-manufacturer-kanpur.webp"
@@ -1799,7 +1880,7 @@ JERRY_BODY = f'''<div class="banner-hotspot">
     <p>50+ bulk orders delivered last Magh Mela season. Direct Kanpur-to-Prayagraj dispatch for Gangajal, prasad oil, ghee, edible oil, phenyl &amp; chemical packing at lowest wholesale rates.</p>
   </div>
   <div class="mp-actions">
-    <a class="btn" href="{BASE}/1-litre-jerry-can-in-lowest-cost/">Check 1L Bulk Offer &rarr;</a>
+    <a class="btn" href="{BASE}{MELA_PATH}">Check 1L Bulk Offer &rarr;</a>
     <a class="btn o" href="tel:+919140948445">Call 09140948445</a>
   </div>
 </aside>
@@ -1839,7 +1920,7 @@ JERRY_BODY = f'''<div class="banner-hotspot">
 <p>Every enquiry at <strong>SAINI TRADERS</strong> starts with honest specifications: dependable HDPE build, consistent wall strength, secure screw caps, and straightforward replacement support if supplied pieces do not match agreed batch specs.</p>
 
 <h3>Supply Capabilities Across Kanpur and Nearby Hubs</h3>
-<p>From our Ispat Nagar stock hub, we actively coordinate timely delivery across <a href="{BASE}{url("kanpur")}">Kanpur</a>, <a href="{BASE}{url("panki")}">Panki</a>, <a href="{BASE}{url("dada-nagar")}">Dada Nagar</a>, <a href="{BASE}{url("fazalganj")}">Fazalganj</a>, <a href="{BASE}{url("ratan-lal-nagar")}">Ratan Lal Nagar</a>, <a href="{BASE}{url("kidwai-nagar")}">Kidwai Nagar</a>, <a href="{BASE}{url("shastri-nagar")}">Shastri Nagar</a>, industrial clusters in <a href="{BASE}{url("unnao")}">Unnao</a>, and dedicated <a href="{BASE}/1-litre-jerry-can-in-lowest-cost/">1 litre jerry can wholesale supply for Prayagraj &amp; Magh Mela</a>.</p>
+<p>From our Ispat Nagar stock hub, we actively coordinate timely delivery across <a href="{BASE}{url("kanpur")}">Kanpur</a>, <a href="{BASE}{url("panki")}">Panki</a>, <a href="{BASE}{url("dada-nagar")}">Dada Nagar</a>, <a href="{BASE}{url("fazalganj")}">Fazalganj</a>, <a href="{BASE}{url("ratan-lal-nagar")}">Ratan Lal Nagar</a>, <a href="{BASE}{url("kidwai-nagar")}">Kidwai Nagar</a>, <a href="{BASE}{url("shastri-nagar")}">Shastri Nagar</a>, industrial clusters in <a href="{BASE}{url("unnao")}">Unnao</a>, and dedicated <a href="{BASE}{MELA_PATH}">1 litre jerry can wholesale supply for Prayagraj &amp; Magh Mela</a>.</p>
 
 <h3>Business Enquiry and Customer Support</h3>
 <p>Our Ispat Nagar team at <strong>SAINI TRADERS</strong> is directly accessible by phone, WhatsApp, or face-to-face at D-95, Ispat Nagar, Kanpur, so you get fast quotations, honest specification guidance, and clear local accountability. <a href="{BASE}/about/">Read more about SAINI TRADERS</a> or combine your container order with our <a href="{BASE}{PARENT}">stretch film packaging range</a>.</p>
@@ -1919,7 +2000,7 @@ write(
         "Plastic Jerry Can Manufacturer in Kanpur | SAINI TRADERS",
         "Durable rectangular HDPE plastic jerry cans for industrial and commercial liquid packaging. Direct wholesale supply from SAINI TRADERS, Ispat Nagar, Kanpur.",
         JERRY_BODY,
-        [("Home", "/"), ("Plastic Jerry Can Manufacturer in Kanpur", JERRY_PATH)],
+        [("Home", "/"), ("Jerry Cans", JERRY_HUB), ("Plastic Jerry Can Manufacturer in Kanpur", JERRY_PATH)],
         faqs=JERRY_FAQS,
         hero_img=JERRY_HERO_TAG,
         og_image=JERRY_IMG_URL,
@@ -1950,9 +2031,8 @@ write(
 )
 
 # ============================================================
-# 6B. PRAYAGRAJ MAGH MELA LANDING PAGE: /1-litre-jerry-can-in-lowest-cost/
+# 6B. PRAYAGRAJ MAGH MELA LANDING PAGE: /jerrycan/1-litre-jerry-can-in-lowest-cost/
 # ============================================================
-MELA_PATH = "/1-litre-jerry-can-in-lowest-cost/"
 MELA_TITLE = "1 Litre Jerry Can Bulk Supplier in Prayagraj (Allahabad) | Lowest Wholesale Price"
 MELA_DESC = "Looking for a 1 litre plastic jerry can bulk supplier in Prayagraj & Allahabad at the lowest wholesale cost? Ready stock for Magh Mela (15 Jan). 50+ bulk orders delivered. Send company details on WhatsApp for instant bulk quote."
 MELA_H1 = "1 Litre HDPE Plastic Jerry Can Bulk Supplier in Prayagraj (Allahabad) at Lowest Cost"
@@ -2214,7 +2294,7 @@ write(
         MELA_H1,
         "Need a leak-proof 1 litre plastic jerry can with cap at a factory-direct wholesale price before peak Mela demand hits? Ready Virgin Food-Grade &amp; Industrial 1L HDPE stock dispatched fast from Kanpur to Sangam stalls, bhandaras, oil traders, and factories.",
         MELA_BODY,
-        [("Home", "/"), ("Plastic Jerry Cans", JERRY_PATH), ("1 Litre Jerry Can in Prayagraj", MELA_PATH)],
+        [("Home", "/"), ("Jerry Cans", JERRY_HUB), ("1 Litre Jerry Can in Prayagraj", MELA_PATH)],
         faqs=MELA_FAQS,
         hero_img=MELA_HERO_IMG,
         og_image=MELA_IMG_URL,
@@ -2265,6 +2345,10 @@ write(
     ),
 )
 
+# SEO Redirect stubs for moved legacy URLs (prevents 404s for indexed links)
+write_redirect("/plastic-jerry-can-manufacturer-kanpur/", JERRY_PATH)
+write_redirect("/1-litre-jerry-can-in-lowest-cost/", MELA_PATH)
+
 # ============================================================
 # 7. BRANDED 404 PAGE: /404.html
 # ============================================================
@@ -2273,8 +2357,9 @@ body_404 = f'''<h2>Page Not Found (404)</h2>
 <div class="grid" style="margin:24px 0">
   <div class="card"><h3><a href="{BASE}/">Homepage</a></h3><p>Overview of SAINI TRADERS industrial packaging supply in Kanpur.</p></div>
   <div class="card"><h3><a href="{BASE}{PARENT}">Stretch Film Range</a></h3><p>Compare hand-grade, machine-grade, transparent &amp; black rolls.</p></div>
-  <div class="card"><h3><a href="{BASE}{JERRY_PATH}">Plastic Jerry Cans</a></h3><p>HDPE rectangular plastic jerry cans &amp; bulk wholesale supply in Kanpur.</p></div>
-  <div class="card"><h3><a href="{BASE}{MELA_PATH}">1L Jerry Can Prayagraj</a></h3><p>1 Litre / 1 Kg HDPE jerry cans in bulk for Prayagraj &amp; Magh Mela.</p></div>
+  <div class="card"><h3><a href="{BASE}{JERRY_HUB}">Jerry Cans Hub</a></h3><p>Browse all HDPE plastic jerry can bulk options for Kanpur &amp; Prayagraj.</p></div>
+  <div class="card"><h3><a href="{BASE}{JERRY_PATH}">Plastic Jerry Cans (Kanpur)</a></h3><p>HDPE rectangular plastic jerry cans &amp; bulk wholesale supply in Kanpur.</p></div>
+  <div class="card"><h3><a href="{BASE}{MELA_PATH}">1L Jerry Can (Prayagraj)</a></h3><p>1 Litre / 1 Kg HDPE jerry cans in bulk for Prayagraj &amp; Magh Mela.</p></div>
   <div class="card"><h3><a href="{BASE}{ABOUT_PATH}">About SAINI TRADERS</a></h3><p>Meet owner Sujeet Saini &amp; our quality, pricing, and easy-return standards.</p></div>
 </div>'''
 
@@ -2297,6 +2382,7 @@ sitemap_urls = [
     "/",
     ABOUT_PATH,
     PARENT,
+    JERRY_HUB,
     JERRY_PATH,
     MELA_PATH,
 ] + [url(l["slug"]) for l in LOCS] + [
