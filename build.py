@@ -1,4 +1,4 @@
-import os, html, json
+import os, html, json, re
 
 DOMAIN = "https://packagingtraders.in"
 BASE = ""
@@ -318,7 +318,7 @@ FAQ_PARENT = [
 ]
 
 
-def schema(trail, faqs=None, article=None, about_page=None, product_service=None, include_founder=True):
+def schema(trail, faqs=None, article=None, about_page=None, product_service=None, include_founder=True, collection_page=None):
     biz = {
         "@type": ["LocalBusiness", "Organization"],
         "@id": f"{DOMAIN}/#business",
@@ -331,6 +331,11 @@ def schema(trail, faqs=None, article=None, about_page=None, product_service=None
         "priceRange": "₹₹",
         "hasMap": GBP,
         "sameAs": [GBP],
+        "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": 26.4499,
+            "longitude": 80.3319,
+        },
         "areaServed": [
             {"@type": "City", "name": "Kanpur"},
             {"@type": "Place", "name": "Panki, Kanpur"},
@@ -361,25 +366,26 @@ def schema(trail, faqs=None, article=None, about_page=None, product_service=None
         biz["founder"] = {"@type": "Person", "name": "Sujeet Saini"}
     graph = [biz]
     if product_service:
-        prod_node = {
-            "@type": "Product",
-            "name": product_service["name"],
-            "description": product_service["description"],
-            "image": product_service["images"],
-            "category": product_service["category"],
-            "material": product_service["material"],
-            "brand": {"@type": "Brand", "name": NAME},
-            "manufacturer": {"@id": f"{DOMAIN}/#business"},
-        }
-        if product_service.get("alternateName"):
-            prod_node["alternateName"] = product_service["alternateName"]
-        if product_service.get("sku"):
-            prod_node["sku"] = product_service["sku"]
-        if product_service.get("additionalProperty"):
-            prod_node["additionalProperty"] = product_service["additionalProperty"]
-        if product_service.get("offers"):
-            prod_node["offers"] = product_service["offers"]
-        graph.append(prod_node)
+        if not product_service.get("service_only"):
+            prod_node = {
+                "@type": "Product",
+                "name": product_service["name"],
+                "description": product_service["description"],
+                "image": product_service["images"],
+                "category": product_service["category"],
+                "material": product_service["material"],
+                "brand": {"@type": "Brand", "name": NAME},
+                "manufacturer": {"@id": f"{DOMAIN}/#business"},
+            }
+            if product_service.get("alternateName"):
+                prod_node["alternateName"] = product_service["alternateName"]
+            if product_service.get("sku"):
+                prod_node["sku"] = product_service["sku"]
+            if product_service.get("additionalProperty"):
+                prod_node["additionalProperty"] = product_service["additionalProperty"]
+            if product_service.get("offers"):
+                prod_node["offers"] = product_service["offers"]
+            graph.append(prod_node)
         graph.append({
             "@type": "Service",
             "name": product_service["service_name"],
@@ -391,6 +397,14 @@ def schema(trail, faqs=None, article=None, about_page=None, product_service=None
                 {"@type": "City", "name": "Unnao"},
             ],
             "url": product_service["url"],
+        })
+    if collection_page:
+        graph.append({
+            "@type": collection_page.get("type", "CollectionPage"),
+            "name": collection_page["name"],
+            "description": collection_page["description"],
+            "url": collection_page["url"],
+            "isPartOf": {"@id": f"{DOMAIN}/#business"},
         })
     if about_page:
         graph.append({
@@ -451,13 +465,22 @@ GTM_BODY = """<!-- Google Tag Manager (noscript) -->
 <!-- End Google Tag Manager (noscript) -->"""
 
 
-def page(path, title, desc, h1, lead, body, trail, faqs=None, hero_img=None, og_image=None, og_type="website", article=None, robots=None, about_page=None, product_service=None, wa_msg=None, include_founder=True, hero_top="", hero_extra="", hero_ctas=None, preload_hero=""):
+def page(path, title, desc, h1, lead, body, trail, faqs=None, hero_img=None, og_image=None, og_type="website", article=None, robots=None, about_page=None, product_service=None, wa_msg=None, include_founder=True, hero_top="", hero_extra="", hero_ctas=None, preload_hero="", collection_page=None):
     bc = " &rsaquo; ".join(f'<a href="{BASE}{u}">{n}</a>' if i < len(trail) - 1 else n for i, (n, u) in enumerate(trail))
     crumb = f'<nav class="crumb w" aria-label="Breadcrumb">{bc}</nav>' if len(trail) > 1 else ""
-    ld = schema(trail, faqs, article, about_page, product_service, include_founder=include_founder) if robots != "noindex" else ""
+    ld = schema(trail, faqs, article, about_page, product_service, include_founder=include_founder, collection_page=collection_page) if robots != "noindex" else ""
     locs = " ".join(f'<a href="{BASE}{url(l["slug"])}">{l["name"]}</a>' for l in LOCS)
     img_tag = hero_img if hero_img is not None else ROLL
     og_img = og_image or f"{DOMAIN}/assets/stretch-film-pallet-hero.webp"
+    src_m = re.search(r'src="([^"]+)"', img_tag)
+    w_m = re.search(r'width="(\d+)"', img_tag)
+    h_m = re.search(r'height="(\d+)"', img_tag)
+    auto_preload = preload_hero
+    if not auto_preload and src_m and robots != "noindex":
+        auto_preload = f'<link rel="preload" as="image" href="{src_m.group(1)}" fetchpriority="high">'
+    og_dims = ""
+    if w_m and h_m:
+        og_dims = f'<meta property="og:image:width" content="{w_m.group(1)}"><meta property="og:image:height" content="{h_m.group(1)}">'
     wa_href = wa_msg or WA_MSG
     robots_tag = f'<meta name="robots" content="{robots}">' if robots else ""
     canonical_tag = f'<link rel="canonical" href="{DOMAIN}{path}">' if path else ""
@@ -466,9 +489,9 @@ def page(path, title, desc, h1, lead, body, trail, faqs=None, hero_img=None, og_
     t_esc = html.escape(title)
     d_esc = html.escape(desc)
     return f'''<!doctype html><html lang="en-IN"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">{preload_hero}
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">{auto_preload}
 <title>{t_esc}</title><meta name="description" content="{d_esc}">{robots_tag}<meta name="google-site-verification" content="AGyL0ygXGcdupr7cqQcWE9-Uh1IIci3rVoyYxQLJXzg"><meta name="business-profile-verification" content="vuWXRtcVuP8HPiTV81zumvOjAKvUsabJKa4WjBjFzFA">{canonical_tag}
-<meta property="og:site_name" content="{NAME}"><meta property="og:title" content="{t_esc}"><meta property="og:description" content="{d_esc}">{og_url_tag}<meta property="og:image" content="{og_img}"><meta property="og:type" content="{og_type}">
+<meta property="og:site_name" content="{NAME}"><meta property="og:title" content="{t_esc}"><meta property="og:description" content="{d_esc}">{og_url_tag}<meta property="og:image" content="{og_img}">{og_dims}<meta property="og:type" content="{og_type}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{t_esc}"><meta name="twitter:description" content="{d_esc}"><meta name="twitter:image" content="{og_img}">
 <link rel="icon" href="{BASE}/favicon.ico" sizes="48x48"><link rel="shortcut icon" href="{BASE}/favicon.ico"><link rel="icon" type="image/png" href="{BASE}/assets/icon-192.png" sizes="192x192"><link rel="apple-touch-icon" href="{BASE}/assets/apple-touch-icon.png"><style>{CSS}</style>
 {GTM_HEAD}
@@ -1228,8 +1251,8 @@ JERRY_BLOG_SLUG = "/blog/plastic-jerry-can-price-india/"
 JERRY_BLOG_TITLE = "Plastic Jerry Can Price in India: Sizes & Buying Guide"
 JERRY_BLOG_DESC = "Compare plastic jerry can price in India (₹18 onwards), 2L to 50L sizes, HDPE weight & buying factors. Check fresh 2–5 Kg stock & request a bulk quote."
 JERRY_BLOG_IMG = f"{DOMAIN}/assets/plastic-jerry-can-price-india.webp"
-JERRY_BLOG_HERO_TAG = f'<img src="{BASE}/assets/plastic-jerry-can-price-india.webp" width="1024" height="576" alt="Plastic Jerry Can Price in India Sizes Capacity and Buying Guide by SAINI TRADERS" fetchpriority="high" decoding="async">'
 JERRY_BLOG_WA = "https://wa.me/919140948445?text=Hello%20SAINI%20TRADERS%2C%20I%20read%20your%20Plastic%20Jerry%20Can%20Price%20guide%20and%20want%20live%20wholesale%20rates%20for%202%20to%205%20Kg%20cans."
+JERRY_BLOG_HERO_TAG = f'<div class="banner-hotspot" style="margin:0"><img src="{BASE}/assets/plastic-jerry-can-price-india.webp" width="1024" height="576" alt="Plastic Jerry Can Price in India table for 2 Kg to 5 Kg HDPE jerry cans with clickable Call Now 09140948445 and scannable WhatsApp QR" fetchpriority="high" decoding="async"><a class="hs hs-b-call" href="tel:+919140948445" aria-label="Call Now: 09140948445"></a><a class="hs hs-b-web" href="{BASE}/" aria-label="Visit packagingtraders.in"></a><a class="hs hs-b-wa" href="{JERRY_BLOG_WA}" rel="noopener" aria-label="Scan QR Code on WhatsApp or Click to Chat"></a></div>'
 
 JERRY_BLOG_FAQS = [
     (
@@ -1273,13 +1296,6 @@ JERRY_BLOG_BODY = f'''<div class="blog-meta">
   <span><strong>Category:</strong> <a href="{BASE}{BLOG_INDEX}">Industrial Packaging Guide</a></span>
   <span>&bull;</span>
   <span><strong>Updated:</strong> December 3, 2026</span>
-</div>
-
-<div class="banner-hotspot">
-  <img src="{BASE}/assets/plastic-jerry-can-price-india.webp" width="1024" height="576" loading="eager" decoding="async" alt="Plastic Jerry Can Price in India table for 2 Kg to 5 Kg HDPE jerry cans with clickable Call Now 09140948445 and scannable WhatsApp QR">
-  <a class="hs hs-b-call" href="tel:+919140948445" aria-label="Call Now: 09140948445"></a>
-  <a class="hs hs-b-web" href="{BASE}/" aria-label="Visit packagingtraders.in"></a>
-  <a class="hs hs-b-wa" href="{JERRY_BLOG_WA}" rel="noopener" aria-label="Scan QR Code on WhatsApp or Click to Chat"></a>
 </div>
 
 <p>When factories, chemical packers, oil traders, or commercial distributors compare <strong>Plastic Jerry Can Price in India</strong>, looking only at the lowest per-piece rate often backfires. A container that saves two rupees upfront can leak during highway loading, deform in stacked godowns, or fail to seal properly under liquid pressure.</p>
@@ -1472,6 +1488,12 @@ write(
         "Practical stretch film and pallet wrapping buyer's guides for factories, warehouses, and distributors.",
         BLOG_INDEX_BODY,
         [("Home", "/"), ("Blog", BLOG_INDEX)],
+        collection_page={
+            "type": "Blog",
+            "name": "SAINI TRADERS Packaging Blog",
+            "description": "Practical stretch film & pallet wrapping and HDPE plastic jerry can buying guides from SAINI TRADERS, Kanpur.",
+            "url": f"{DOMAIN}{BLOG_INDEX}",
+        },
     ),
 )
 
@@ -1673,8 +1695,7 @@ JERRY_HUB_BODY = f'''<h2>Choose Your HDPE Plastic Jerry Can Requirement</h2>
 
 <div class="grid" style="margin:22px 0 28px">
   <article class="blog-card" style="max-width:none">
-    <a href="{BASE}{JERRY_PATH}"><img src="{BASE}/assets/plastic-jerry-can-manufacturer-kanpur.webp" width="1024" height="576" loading="lazy" decoding="async" alt="Plastic Jerry Can Manufacturer in Kanpur 2 Kg to 5 Kg HDPE jerry cans"></a>
-    <div class="bc-body">
+    <div class="bc-body" style="border-top:5px solid var(--g)">
       <span class="blog-tag">Kanpur &amp; Unnao &bull; 2 Kg – 5 Kg+</span>
       <h3><a href="{BASE}{JERRY_PATH}">Plastic Jerry Can Manufacturer in Kanpur</a></h3>
       <p>Direct wholesale supply of rectangular HDPE plastic jerry cans (2 Kg, 3 Kg, 4 Kg, 5 Kg &amp; bulk capacities) for chemical, oil, detergent, and industrial units across Kanpur &amp; Unnao.</p>
@@ -1730,6 +1751,12 @@ write(
         hero_img=JERRY_HUB_HERO_TAG,
         og_image=f"{DOMAIN}/assets/plastic-jerry-can-manufacturer-kanpur.webp",
         wa_msg=JERRY_HUB_WA,
+        collection_page={
+            "type": "CollectionPage",
+            "name": JERRY_HUB_TITLE,
+            "description": JERRY_HUB_DESC,
+            "url": f"{DOMAIN}{JERRY_HUB}",
+        },
     ),
 )
 
@@ -1741,7 +1768,7 @@ JERRY_DESC = "High quality HDPE plastic jerry cans in Kanpur from SAINI TRADERS.
 JERRY_IMG_URL = f"{DOMAIN}/assets/plastic-jerry-can-manufacturer-kanpur.webp"
 JERRY_WA_BASE = "https://wa.me/919140948445"
 JERRY_WA_MSG = JERRY_WA_BASE + "?text=Hello%20SAINI%20TRADERS%2C%20I%20need%20a%20bulk%20quote%20for%20HDPE%20Plastic%20Jerry%20Cans.%20Please%20share%20sizes%20and%20today%27s%20price."
-JERRY_HERO_TAG = f'<img src="{BASE}/assets/plastic-jerry-can-manufacturer-kanpur.webp" width="1024" height="576" alt="High Quality Plastic Jerry Can Manufacturer in Kanpur by SAINI TRADERS with white HDPE jerry cans, phone 09140948445 and scannable WhatsApp QR code" fetchpriority="high" decoding="async">'
+JERRY_HERO_TAG = f'<div class="banner-hotspot" style="margin:0"><img src="{BASE}/assets/plastic-jerry-can-manufacturer-kanpur.webp" width="1024" height="576" alt="High Quality Plastic Jerry Can Manufacturer in Kanpur by SAINI TRADERS with white HDPE jerry cans, phone 09140948445 and scannable WhatsApp QR code" fetchpriority="high" decoding="async"><a class="hs hs-call" href="tel:+919140948445" aria-label="Call Now: 09140948445"></a><a class="hs hs-wa" href="{JERRY_WA_BASE}" rel="noopener" aria-label="WhatsApp Now: Scan QR Code or Click to Chat"></a><a class="hs hs-web" href="{BASE}/" aria-label="Visit packagingtraders.in homepage"></a></div>'
 
 JERRY_FAQS = [
     (
@@ -1779,14 +1806,7 @@ jerry_faq_html = "".join(
     for q, a in JERRY_FAQS
 )
 
-JERRY_BODY = f'''<div class="banner-hotspot">
-  <img src="{BASE}/assets/plastic-jerry-can-manufacturer-kanpur.webp" width="1024" height="576" loading="eager" decoding="async" alt="Plastic Jerry Can Manufacturer in Kanpur banner by SAINI TRADERS with clickable Call Now 09140948445 and scannable WhatsApp QR code">
-  <a class="hs hs-call" href="tel:+919140948445" aria-label="Call Now: 09140948445"></a>
-  <a class="hs hs-wa" href="{JERRY_WA_BASE}" rel="noopener" aria-label="WhatsApp Now: Scan QR Code or Click to Chat"></a>
-  <a class="hs hs-web" href="{BASE}/" aria-label="Visit packagingtraders.in homepage"></a>
-</div>
-
-<div class="action-strip">
+JERRY_BODY = f'''<div class="action-strip">
   <a class="btn" href="tel:+919140948445">Call Now: 09140948445</a>
   <a class="btn btn-wa" href="{JERRY_WA_BASE}" rel="noopener">WhatsApp Now</a>
   <a class="btn btn-navy" href="#bulk-quote">Request Bulk Quote Form</a>
@@ -2310,30 +2330,10 @@ write(
         hero_ctas=MELA_HERO_CTAS,
         preload_hero=MELA_PRELOAD,
         product_service={
-            "name": "1 Litre / 1 Kg HDPE Plastic Jerry Can",
-            "alternateName": "1 Litre Plastic Jerry Can with Leak-Proof Tamper-Evident Cap",
-            "sku": "ST-HDPE-JC-1L",
-            "description": "Virgin food-grade and industrial HDPE 1 litre / 1 kg plastic jerry can with leak-proof tamper-evident screw cap and inner wad. Ready bulk stock for Magh Mela (15 Jan), Gangajal, prasad oil, edible oil, ghee, lubricant oil, phenyl, agrochemicals, and chemical samples in Prayagraj (Allahabad).",
-            "images": [MELA_IMG_URL],
-            "category": "Plastic Packaging Containers > HDPE Jerry Cans",
-            "material": "Virgin Food-Grade & Industrial High-Density Polyethylene (HDPE)",
-            "additionalProperty": [
-                {"@type": "PropertyValue", "name": "Capacity", "value": "1 Litre / 1 Kg"},
-                {"@type": "PropertyValue", "name": "Closure", "value": "Leak-proof tamper-evident screw cap with inner wad"},
-                {"@type": "PropertyValue", "name": "Colors", "value": "Natural White, Yellow, Blue"},
-                {"@type": "PropertyValue", "name": "Minimum Order Quantity", "value": "500 pieces"},
-            ],
-            "offers": {
-                "@type": "Offer",
-                "priceCurrency": "INR",
-                "availability": "https://schema.org/InStock",
-                "url": f"{DOMAIN}{MELA_PATH}",
-                "seller": {"@id": f"{DOMAIN}/#business"},
-                "areaServed": {"@type": "City", "name": "Prayagraj", "alternateName": "Allahabad"},
-            },
+            "service_only": True,
             "service_name": "1 Litre HDPE Jerry Can Bulk Supply in Prayagraj (Allahabad)",
             "service_type": "Wholesale Plastic Packaging Supply",
-            "service_description": "Bulk wholesale supply and same-day Kanpur-to-Prayagraj highway dispatch of 1 litre / 1 kg HDPE plastic jerry cans for Magh Mela, Sangam, Daraganj, Jhunsi, Naini Industrial Area, Kydganj, Civil Lines, Phaphamau, and Chowk.",
+            "service_description": "Bulk wholesale supply and same-day Kanpur-to-Prayagraj highway dispatch of 1 litre / 1 kg HDPE plastic jerry cans (Virgin Food-Grade & Industrial HDPE, MOQ 500 pcs) for Magh Mela, Sangam, Daraganj, Jhunsi, Naini Industrial Area, Kydganj, Civil Lines, Phaphamau, and Chowk.",
             "service_areas": [
                 {"@type": "City", "name": "Prayagraj", "alternateName": "Allahabad"},
                 {"@type": "Place", "name": "Sangam / Magh Mela Area, Prayagraj"},
@@ -2396,9 +2396,21 @@ sitemap_urls = [
     JERRY_BLOG_SLUG,
 ]
 
+LASTMOD_BY_URL = {
+    "/": "2026-12-17",
+    ABOUT_PATH: "2026-11-26",
+    PARENT: "2026-11-25",
+    JERRY_HUB: "2026-12-17",
+    JERRY_PATH: "2026-12-17",
+    MELA_PATH: "2026-12-17",
+    BLOG_INDEX: "2026-12-03",
+    BLOG_SLUG: "2026-11-25",
+    JERRY_BLOG_SLUG: "2026-12-03",
+}
 sitemap_xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
 for u in sitemap_urls:
-    sitemap_xml += f"  <url>\n    <loc>{DOMAIN}{u}</loc>\n    <lastmod>{LASTMOD}</lastmod>\n  </url>\n"
+    lm = LASTMOD_BY_URL.get(u, "2026-11-25")
+    sitemap_xml += f"  <url>\n    <loc>{DOMAIN}{u}</loc>\n    <lastmod>{lm}</lastmod>\n  </url>\n"
 sitemap_xml += "</urlset>\n"
 open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8").write(sitemap_xml)
 
