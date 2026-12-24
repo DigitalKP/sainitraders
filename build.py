@@ -14,10 +14,13 @@ PARENT = "/stretch-film-supplier-near-me/"
 JERRY_HUB = "/jerrycan/"
 JERRY_PATH = "/jerrycan/plastic-jerry-can-manufacturer-kanpur/"
 MELA_PATH = "/jerrycan/1-litre-jerry-can-in-lowest-cost/"
-LASTMOD = "2026-12-17"
+BUBBLE_HUB = "/bubble-wrap/"
+BUBBLE_KANPUR = "/bubble-wrap/bubble-wrap-roll-supplier-in-kanpur/"
+BUBBLE_UNNAO = "/bubble-wrap/bubble-wrap-roll-supplier-in-unnao/"
+LASTMOD = "2026-12-24"
 
 CSS = """:root{--n:#0b2447;--n2:#16365f;--g:#d4a72c;--bg:#fff;--s:#f3f6fa;--t:#1b2433;--m:#55627a;--l:#dbe3ee;--link:#0b57d0;--link-h:#0842a0;--err:#b42318;--err-bg:#fef3f2;--err-bd:#f04438;--ok:#0f6b3a;--ok-bg:#ecfdf3}
-@media(prefers-color-scheme:dark){:root{--bg:#0a1424;--s:#102038;--t:#e8eef8;--m:#a9b7cc;--l:#223555;--n:#e8eef8;--n2:#cfdcf0;--link:#ffd166;--link-h:#ffe08a;--err:#ffb4ab;--err-bg:#2a1215;--err-bd:#f97066;--ok:#6ce9a6;--ok-bg:#0d291c}.hero,.cta,.mela-promo{--n:#0b2447;--n2:#16365f}}
+@media(prefers-color-scheme:dark){:root{--bg:#0a1424;--s:#102038;--t:#e8eef8;--m:#a9b7cc;--l:#223555;--n:#e8eef8;--n2:#cfdcf0;--link:#ffd166;--link-h:#ffe08a;--err:#ffb4ab;--err-bg:#2a1215;--err-bd:#f97066;--ok:#6ce9a6;--ok-bg:#0d291c}.hero,.cta,.mela-promo,.cta-links-box{--n:#0b2447;--n2:#16365f}}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--t);background:var(--bg)}
 a{color:var(--link)}.w{max-width:1080px;margin:0 auto;padding:0 20px}
@@ -141,8 +144,9 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 .mela-promo .btn{margin:0;text-decoration:none;white-space:nowrap}
 .mela-promo .btn:not(.o){color:#0b2447}
 .mela-promo .btn.o{color:#fff}
-@media(max-width:760px){.pic{float:none;margin:0 0 14px;max-width:100%;width:100%}.hero .w,.quote-grid,.eligibility-grid,.offer-row,.mela-promo{grid-template-columns:1fr}nav a{margin:0 12px 0 0}.bar{padding:8px 0}.cta-inline,.offer-box,.mela-promo{padding:18px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}"""
+.cta-links-box{background:linear-gradient(135deg,#0b2447,#16365f);border:1px solid var(--l);border-left:5px solid var(--g);border-radius:10px;padding:20px 22px;margin:24px 0;box-shadow:0 8px 24px rgba(11,36,71,.14)}.cta-links-box .clb-t{color:#fff;font-size:18px;font-weight:800;margin:0 0 12px}.clb-grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.cta-links-box a.cta-lk{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:46px;padding:11px 14px;border-radius:6px;background:#0b2447;border:1.5px solid #d4a72c;color:#fff;font-size:15px;font-weight:700;line-height:1.3;text-decoration:none;transition:background .15s,color .15s,border-color .15s}.cta-links-box a.cta-lk:hover,.cta-links-box a.cta-lk:focus-visible{background:#d4a72c;border-color:#d4a72c;color:#0b2447}.cta-links-box a.cta-lk:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
+@media(max-width:760px){.pic{float:none;margin:0 0 14px;max-width:100%;width:100%}.hero .w,.quote-grid,.eligibility-grid,.offer-row,.mela-promo{grid-template-columns:1fr}nav a{margin:0 12px 0 0}.bar{padding:8px 0}.cta-inline,.offer-box,.mela-promo,.cta-links-box{padding:18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cta-links-box a.cta-lk{transition:none}}"""
 
 ROLL = f'<img src="{BASE}/assets/stretch-film-pallet-hero.webp" width="720" height="523" alt="Transparent stretch film rolls stacked on a pallet" fetchpriority="high" decoding="async">'
 
@@ -497,13 +501,13 @@ def page(path, title, desc, h1, lead, body, trail, faqs=None, hero_img=None, og_
 {GTM_HEAD}
 {ld}</head><body>
 {GTM_BODY}
-<header><div class="w bar"><a class="logo" href="{BASE}/"><img src="{BASE}/assets/logo.webp" width="40" height="40" decoding="async" alt="SAINI TRADERS logo"><span>SAINI <b>TRADERS</b></span></a><nav aria-label="Main"><a href="{BASE}{PARENT}">Stretch Film</a><a href="{BASE}{JERRY_HUB}">Jerry Cans</a><a href="{BASE}{url("kanpur")}">Kanpur</a><a href="{BASE}/blog/">Blog</a><a href="{BASE}/about/">About</a><a href="#contact">Contact</a></nav></div></header>
+<header><div class="w bar"><a class="logo" href="{BASE}/"><img src="{BASE}/assets/logo.webp" width="40" height="40" decoding="async" alt="SAINI TRADERS logo"><span>SAINI <b>TRADERS</b></span></a><nav aria-label="Main"><a href="{BASE}{PARENT}">Stretch Film</a><a href="{BASE}{JERRY_HUB}">Jerry Cans</a><a href="{BASE}{BUBBLE_HUB}">Bubble Wrap</a><a href="{BASE}{url("kanpur")}">Kanpur</a><a href="{BASE}/blog/">Blog</a><a href="{BASE}/about/">About</a><a href="#contact">Contact</a></nav></div></header>
 {crumb}
 <section class="hero"><div class="w"><div>{hero_top}<h1>{h1}</h1><p>{lead}</p>{hero_extra}{cta_html}</div><div>{img_tag}</div></div></section>
 <main class="w">{body}</main>
 <section class="cta" id="contact"><div class="w"><h2>Contact {NAME}</h2><p>{ADDR}<br>Open Monday to Sunday, 9:00 AM to 8:00 PM</p><p>Phone: <a href="tel:+919140948445">09140948445</a> / <a href="tel:+917786843061">07786843061</a></p><a class="btn" href="{wa_href}" rel="noopener">Chat on WhatsApp</a> <a class="btn o" href="{DIR}" rel="noopener">Get directions</a> <a class="btn o" href="{GBP}" rel="noopener">View on Google Maps</a></div></section>
 <div class="w" style="padding-top:24px"><iframe class="map" width="1040" height="320" title="SAINI TRADERS location map, Ispat Nagar, Kanpur" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="{EMBED}"></iframe></div>
-<footer><div class="w"><p><strong>{NAME}</strong> (packagingtraders.in), Industrial Stretch Film &amp; Plastic Jerry Can Supplier, Ispat Nagar, Kanpur.</p><p>{locs} <a href="{BASE}{JERRY_HUB}">Jerry Cans</a> <a href="{BASE}{JERRY_PATH}">Jerry Cans Kanpur</a> <a href="{BASE}{MELA_PATH}">1L Jerry Can Prayagraj</a> <a href="{BASE}/blog/">Blog</a> <a href="{BASE}/about/">About Us</a></p></div></footer>
+<footer><div class="w"><p><strong>{NAME}</strong> (packagingtraders.in), Industrial Stretch Film, Bubble Wrap &amp; Plastic Jerry Can Supplier, Ispat Nagar, Kanpur.</p><p>{locs} <a href="{BASE}{JERRY_HUB}">Jerry Cans</a> <a href="{BASE}{JERRY_PATH}">Jerry Cans Kanpur</a> <a href="{BASE}{MELA_PATH}">1L Jerry Can Prayagraj</a> <a href="{BASE}{BUBBLE_HUB}">Bubble Wrap</a> <a href="{BASE}{BUBBLE_KANPUR}">Bubble Wrap Kanpur</a> <a href="{BASE}{BUBBLE_UNNAO}">Bubble Wrap Unnao</a> <a href="{BASE}/blog/">Blog</a> <a href="{BASE}/about/">About Us</a></p></div></footer>
 <a class="btn fab" href="{wa_href}" rel="noopener" aria-label="Chat on WhatsApp">WhatsApp</a></body></html>'''
 
 
@@ -641,7 +645,7 @@ AREA_BODIES = {
 </ul>
 
 <h2>Citywide Coverage Across Kanpur Industrial &amp; Commercial Zones</h2>
-<p>Our active delivery network covers all major Kanpur belts directly from Ispat Nagar, including <a href="{BASE}{url("panki")}">Panki Industrial Area</a>, <a href="{BASE}{url("dada-nagar")}">Dada Nagar</a>, <a href="{BASE}{url("fazalganj")}">Fazalganj</a>, <a href="{BASE}{url("ratan-lal-nagar")}">Ratan Lal Nagar</a>, <a href="{BASE}{url("kidwai-nagar")}">Kidwai Nagar</a>, and <a href="{BASE}{url("shastri-nagar")}">Shastri Nagar</a>, alongside scheduled bulk orders for <a href="{BASE}{url("unnao")}">Unnao</a>. Review our full <a href="{BASE}{PARENT}">stretch film near me pickup &amp; delivery options</a>, explore our <a href="{BASE}{JERRY_PATH}">bulk square HDPE jerry cans in Kanpur</a>, or read our <a href="{BASE}/blog/best-stretch-film-for-pallet-wrapping/">pallet wrapping film &amp; pallet film wrapper guide</a> before requesting today's rate.</p>
+<p>Our active delivery network covers all major Kanpur belts directly from Ispat Nagar, including <a href="{BASE}{url("panki")}">Panki Industrial Area</a>, <a href="{BASE}{url("dada-nagar")}">Dada Nagar</a>, <a href="{BASE}{url("fazalganj")}">Fazalganj</a>, <a href="{BASE}{url("ratan-lal-nagar")}">Ratan Lal Nagar</a>, <a href="{BASE}{url("kidwai-nagar")}">Kidwai Nagar</a>, and <a href="{BASE}{url("shastri-nagar")}">Shastri Nagar</a>, alongside scheduled bulk orders for <a href="{BASE}{url("unnao")}">Unnao</a>. Review our full <a href="{BASE}{PARENT}">stretch film near me pickup &amp; delivery options</a>, pair outer wrap with <a href="{BASE}{BUBBLE_KANPUR}">protective bubble wrap rolls in Kanpur</a>, explore our <a href="{BASE}{JERRY_PATH}">bulk square HDPE jerry cans in Kanpur</a>, or read our <a href="{BASE}/blog/best-stretch-film-for-pallet-wrapping/">pallet wrapping film &amp; pallet film wrapper guide</a> before requesting today's rate.</p>
 
 <div class="cta-inline">
   <h3>Need Today's Wholesale Stretch Film Rate in Kanpur?</h3>
@@ -850,7 +854,7 @@ AREA_BODIES = {
 </ol>
 
 <h2>Connected Industrial Coverage</h2>
-<p>Explore our nearby Kanpur industrial hubs for <a href="{BASE}{url("kanpur")}">Kanpur wholesale</a>, <a href="{BASE}{url("panki")}">Panki Industrial Area</a>, and <a href="{BASE}{url("dada-nagar")}">Dada Nagar</a>, browse all <a href="{BASE}{PARENT}">stretch film variants</a>, or read our <a href="{BASE}/blog/best-stretch-film-for-pallet-wrapping/">complete pallet wrapping buyer's guide</a>.</p>
+<p>Explore our nearby Kanpur industrial hubs for <a href="{BASE}{url("kanpur")}">Kanpur wholesale</a>, <a href="{BASE}{url("panki")}">Panki Industrial Area</a>, and <a href="{BASE}{url("dada-nagar")}">Dada Nagar</a>, pair carton loads with <a href="{BASE}{BUBBLE_UNNAO}">bubble wrap rolls for Unnao dispatch</a>, browse all <a href="{BASE}{PARENT}">stretch film variants</a>, or read our <a href="{BASE}/blog/best-stretch-film-for-pallet-wrapping/">complete pallet wrapping buyer's guide</a>.</p>
 
 <h2>Frequently Asked Questions: Unnao Supply</h2>
 {faq(BY["unnao"]["faqs"])}''',
@@ -1528,6 +1532,9 @@ hbody = f'''<h2>Industrial Stretch Film Rolls Supplied Direct from Ispat Nagar, 
 <h2>HDPE Plastic Jerry Cans for Industrial &amp; Commercial Packaging</h2>
 <p>Alongside stretch film rolls, SAINI TRADERS also supplies durable, rectangular <strong>HDPE plastic jerry cans in Kanpur</strong> with integrated handles and secure screw-neck caps for chemicals, oils, industrial liquids, and commercial bulk storage. Need pallet-level load security? Read our <a href="{BASE}{BLOG_SLUG}">pallet wrapping film &amp; pallet film wrapper guide</a>.</p>
 <p><a class="btn" href="{BASE}{JERRY_HUB}" style="color:#0b2447">Explore All Plastic Jerry Cans &rarr;</a> <a class="btn" href="{BASE}{JERRY_PATH}" style="color:#0b2447;margin-left:8px">Bulk Square HDPE Jerry Cans</a></p>
+<h2>Air Bubble Wrap Rolls for Kanpur &amp; Unnao Dispatch</h2>
+<p>Need protective inner cushioning for courier parcels, electronics, glassware, leather goods, or machinery spares? Choose your delivery city below for stocked wholesale rolls and direct Ispat Nagar pickup or highway loading:</p>
+<p><a class="btn" href="{BASE}{BUBBLE_HUB}" style="color:#0b2447">Explore Bubble Wrap Rolls &rarr;</a> <a class="btn" href="{BASE}{BUBBLE_KANPUR}" style="color:#0b2447;margin-left:8px">Kanpur Bubble Wrap</a> <a class="btn" href="{BASE}{BUBBLE_UNNAO}" style="color:#0b2447;margin-left:8px">Unnao Bubble Wrap</a></p>
 <aside class="mela-promo" aria-label="Magh Mela 1 Litre Jerry Can Bulk Offer">
   <div>
     <span class="mp-kicker">Magh Mela Bulk Offer &bull; Starts 15th Jan</span>
@@ -2357,6 +2364,416 @@ write_redirect("/plastic-jerry-can-manufacturer-kanpur/", JERRY_PATH)
 write_redirect("/1-litre-jerry-can-in-lowest-cost/", MELA_PATH)
 
 # ============================================================
+# 6C. BUBBLE WRAP HUB & CITY SERVICE PAGES (ZERO CANNIBALIZATION)
+# ============================================================
+BW_IMG_URL = f"{DOMAIN}/assets/bubble-wrap-rolls-kanpur.webp"
+BW_PRELOAD = f'<link rel="preload" as="image" href="{BASE}/assets/bubble-wrap-rolls-kanpur.webp" imagesrcset="{BASE}/assets/bubble-wrap-rolls-kanpur-480.webp 480w, {BASE}/assets/bubble-wrap-rolls-kanpur.webp 960w" imagesizes="(max-width:760px) calc(100vw - 40px), 440px" fetchpriority="high">'
+BW_HERO_IMG = f'<img src="{BASE}/assets/bubble-wrap-rolls-kanpur.webp" srcset="{BASE}/assets/bubble-wrap-rolls-kanpur-480.webp 480w, {BASE}/assets/bubble-wrap-rolls-kanpur.webp 960w" sizes="(max-width:760px) calc(100vw - 40px), 440px" width="960" height="640" alt="Clear polyethylene air bubble wrap rolls stacked in an industrial packaging warehouse for wholesale supply" fetchpriority="high" decoding="async">'
+BW_WA_HUB = "https://wa.me/919140948445?text=Hello%20SAINI%20TRADERS%2C%20I%20need%20bubble%20wrap%20rolls%20wholesale.%20Please%20share%20live%20stocked%20GSM%2C%20sizes%20and%20today%27s%20rate."
+BW_WA_KANPUR = "https://wa.me/919140948445?text=Hello%20SAINI%20TRADERS%2C%20I%20need%20bubble%20wrap%20rolls%20in%20Kanpur.%20Please%20share%20stocked%20GSM%2C%20width%2Flength%20and%20rate."
+BW_WA_UNNAO = "https://wa.me/919140948445?text=Hello%20SAINI%20TRADERS%2C%20I%20need%20bulk%20bubble%20wrap%20rolls%20for%20Unnao.%20Please%20share%20available%20specs%20and%20dispatch%20timing."
+
+BUBBLE_FORM_JS = r'''<script>(f=>{if(!f)return;let s=f.bwS,M="Name,City,Spec,Qty,Area,Phone".split(","),n=e=>e.nextElementSibling,c=(k,i)=>{let e=f[k],v=e.value.trim();if(i==5)v=/^(?:91|0)?([6-9]\d{9})$/.exec(v.replace(/\D/g,""))?.[1]||"";e.setAttribute("aria-invalid",!v);return n(e).textContent=v?"":i==5?"10-digit mobile":"Required",v};M.map((k,i)=>f[k].oninput=()=>n(f[k]).textContent&&c(k,i));f.onsubmit=e=>{e.preventDefault();let v=M.map(c),b=v.indexOf("");s.className="offer-status is-"+(~b?"err":"ok");if(~b)return s.textContent="Fix errors",f[M[b]].focus();let u="https://wa.me/919140948445?text="+encodeURIComponent("Bubble Wrap\n"+M.map((k,i)=>k+": "+v[i]).join("\n")),w=open(u,"_blank");s.innerHTML=`<a href="${u}">Open WhatsApp</a>`;w?w.opener=null:location.href=u}})(document.forms["bubble-quote-form"])</script>'''
+
+def bw_cta_strip(hid, items):
+    links = "".join(f'<a class="cta-lk" href="{href}"><span>{label}</span><span aria-hidden="true">&rarr;</span></a>' for label, href in items)
+    return f'<nav class="cta-links-box" aria-labelledby="{hid}"><p class="clb-t" id="{hid}">Also Buy Packaging Supplies at Latest Wholesale Rates</p><div class="clb-grid">{links}</div></nav>'
+
+def bw_quote_form(default_city="Kanpur", area_placeholder="e.g. Panki, Dada Nagar, Transport Nagar"):
+    sel_k = " selected" if default_city == "Kanpur" else ""
+    sel_u = " selected" if default_city == "Unnao" else ""
+    return f'''<section id="bubble-quote" aria-labelledby="bq-h">
+  <h2 id="bq-h">Request a Wholesale Bubble Wrap Quote</h2>
+  <p>Share your preferred roll spec, quantity, and delivery zone for live {default_city} stock availability and wholesale pricing on WhatsApp.</p>
+  <div class="eligibility-grid">
+    <form class="offer-box" id="bubble-quote-form" novalidate aria-describedby="bwS">
+      <h3>Get Today&rsquo;s Bubble Wrap Rate</h3>
+      <p class="offer-sub">Direct local stock &bull; GST billing &bull; Pickup &amp; bulk dispatch</p>
+      <output id="bwS" class="offer-status" role="status" aria-live="polite"></output>
+      <div class="offer-row">
+        <div class="offer-field">
+          <label for="bwName">Name / Company <span class="req" aria-hidden="true">*</span></label>
+          <input id="bwName" name="Name" type="text" autocomplete="organization" placeholder="e.g. Sharma Packers" required aria-required="true" aria-describedby="err-bwName">
+          <span class="field-err" id="err-bwName" aria-live="polite"></span>
+        </div>
+        <div class="offer-field">
+          <label for="bwCity">City <span class="req" aria-hidden="true">*</span></label>
+          <select id="bwCity" name="City" autocomplete="address-level2" required aria-required="true" aria-describedby="err-bwCity">
+            <option value="Kanpur"{sel_k}>Kanpur</option>
+            <option value="Unnao"{sel_u}>Unnao</option>
+          </select>
+          <span class="field-err" id="err-bwCity" aria-live="polite"></span>
+        </div>
+      </div>
+      <div class="offer-row">
+        <div class="offer-field">
+          <label for="bwSpec">Preferred GSM / Bubble Size <span class="req" aria-hidden="true">*</span></label>
+          <select id="bwSpec" name="Spec" required aria-required="true" aria-describedby="err-bwSpec">
+            <option value="">Select bubble wrap spec</option>
+            <option value="40 / 60 GSM Light Cushion (Verify Stock)">40 / 60 GSM Light Cushion (Verify Stock)</option>
+            <option value="80 / 100 GSM Medium-Heavy (Verify Stock)">80 / 100 GSM Medium-Heavy (Verify Stock)</option>
+            <option value="120 GSM Heavy-Duty (Verify Stock)">120 GSM Heavy-Duty (Verify Stock)</option>
+            <option value="Small or Large Bubble Roll (Verify Stock)">Small or Large Bubble Roll (Verify Stock)</option>
+            <option value="Not sure - suggest best roll">Not sure, suggest best roll</option>
+          </select>
+          <span class="field-err" id="err-bwSpec" aria-live="polite"></span>
+        </div>
+        <div class="offer-field">
+          <label for="bwQty">Quantity (Rolls) <span class="req" aria-hidden="true">*</span></label>
+          <input id="bwQty" name="Qty" type="text" placeholder="e.g. 5 rolls or 20/month" required aria-required="true" aria-describedby="err-bwQty">
+          <span class="field-err" id="err-bwQty" aria-live="polite"></span>
+        </div>
+      </div>
+      <div class="offer-row">
+        <div class="offer-field">
+          <label for="bwArea">Delivery Area <span class="req" aria-hidden="true">*</span></label>
+          <input id="bwArea" name="Area" type="text" autocomplete="street-address" placeholder="{area_placeholder}" required aria-required="true" aria-describedby="err-bwArea">
+          <span class="field-err" id="err-bwArea" aria-live="polite"></span>
+        </div>
+        <div class="offer-field">
+          <label for="bwPhone">Mobile Number <span class="req" aria-hidden="true">*</span></label>
+          <input id="bwPhone" name="Phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="16" placeholder="10-digit mobile number" required aria-required="true" aria-describedby="err-bwPhone">
+          <span class="field-err" id="err-bwPhone" aria-live="polite"></span>
+        </div>
+      </div>
+      <button type="submit" class="btn offer-submit">Get Bubble Wrap Quote on WhatsApp</button>
+      <p class="offer-note">Opens WhatsApp with details pre-filled &bull; Response within minutes (9 AM to 8 PM).</p>
+    </form>
+    <aside class="qr-card" aria-label="Direct Call and WhatsApp Support">
+      <h3>Prefer Direct Call or Scan?</h3>
+      <p>Scan the QR code to chat with our desk for live roll stock and dispatch timing.</p>
+      <a href="{BW_WA_HUB}" rel="noopener" aria-label="WhatsApp Now QR Code">
+        <img src="{BASE}/assets/whatsapp-qr-saini-traders.webp" width="220" height="220" loading="lazy" decoding="async" alt="Scannable WhatsApp QR code for SAINI TRADERS 09140948445">
+      </a>
+      <a class="btn" href="tel:+919140948445">Call 09140948445</a>
+      <a class="btn o" href="{BW_WA_HUB}" rel="noopener">WhatsApp Now</a>
+    </aside>
+  </div>
+</section>''' + BUBBLE_FORM_JS
+
+# --- 6C-1. HUB PAGE: /bubble-wrap/ ---
+BUBBLE_HUB_TITLE = "Bubble Wrap Rolls Wholesale: Sizes & Bulk | SAINI TRADERS"
+BUBBLE_HUB_DESC = "Source bubble wrap rolls wholesale directly from SAINI TRADERS. Compare GSM, micron & bubble size specs, then pick Kanpur or Unnao bulk dispatch."
+BUBBLE_HUB_H1 = "Bubble Wrap Rolls Wholesale: Specs & Supply Options"
+BUBBLE_HUB_BODY = f'''<h2>Choose Your Bubble Wrap Delivery City</h2>
+<p>Need reliable cushioning film without guesswork on roll length or live stock? SAINI TRADERS supplies <strong>bubble wrap rolls wholesale</strong> from our D-95 Ispat Nagar, Kanpur counter to industrial buyers, packers, and dealers across Kanpur and Unnao. Pick your delivery route below to check local supply details and request today&rsquo;s live quote:</p>
+
+<div class="grid" style="margin:22px 0 28px">
+  <article class="blog-card" style="max-width:none">
+    <div class="bc-body" style="border-top:5px solid var(--g)">
+      <span class="blog-tag">Kanpur Local Supply</span>
+      <h3><a href="{BASE}{BUBBLE_KANPUR}">Bubble Wrap Roll Supply in Kanpur</a></h3>
+      <p>Fast replenishment and walk-in pickup (9 AM to 8 PM) for Panki Site 1 to 5, Dada Nagar, Fazalganj, Transport Nagar, Ratan Lal Nagar, Kidwai Nagar, and Shastri Nagar.</p>
+      <a class="btn" href="{BASE}{BUBBLE_KANPUR}" style="color:#0b2447">View Kanpur Bubble Wrap &rarr;</a>
+    </div>
+  </article>
+  <article class="blog-card" style="max-width:none">
+    <div class="bc-body" style="border-top:5px solid var(--g)">
+      <span class="blog-tag">Unnao Highway Dispatch</span>
+      <h3><a href="{BASE}{BUBBLE_UNNAO}">Bubble Wrap Roll Supply in Unnao</a></h3>
+      <p>Planned multi-roll highway dispatch from our Kanpur hub to Banthar Leather Park, UPSIDC Site 1 &amp; 2, Magarwara, and Shuklaganj industrial units.</p>
+      <a class="btn" href="{BASE}{BUBBLE_UNNAO}" style="color:#0b2447">View Unnao Bubble Wrap &rarr;</a>
+    </div>
+  </article>
+</div>
+
+<h2>Kanpur vs. Unnao Supply at a Glance</h2>
+<div class="tbl-wrap">
+  <table class="cmp">
+    <thead>
+      <tr><th>Detail</th><th>Kanpur Route</th><th>Unnao Route</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Primary Base</strong></td><td>Direct from D-95 Ispat Nagar</td><td>Dispatched from Kanpur hub</td></tr>
+      <tr><td><strong>Best Fit</strong></td><td>Daily refills, urgent packing runs</td><td>Planned bulk &amp; export cartons</td></tr>
+      <tr><td><strong>Typical Buyers</strong></td><td>Couriers, e-commerce, glass, retail</td><td>Footwear, leather, spares, plants</td></tr>
+      <tr><td><strong>Handover Option</strong></td><td>Counter pickup (9 AM to 8 PM) / tempo</td><td>Scheduled highway transport</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>How to Read Bubble Wrap Specs: GSM vs Micron vs Bubble Size</h2>
+<p>Three separate numbers describe protective air bubble cushioning. Never treat one measurement as equal to another when comparing quotations:</p>
+<div class="tbl-wrap">
+  <table class="cmp">
+    <thead>
+      <tr><th>Specification</th><th>What It Actually Measures</th><th>Buyer Verification Tip</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>GSM (g/m&sup2;)</strong></td><td>Material weight per square metre of film</td><td>Check live stocked grade (40 to 120 GSM reference range)</td></tr>
+      <tr><td><strong>Micron Thickness</strong></td><td>Physical plastic film wall thickness</td><td>Do not infer microns from GSM; ask for actual spec</td></tr>
+      <tr><td><strong>Bubble Size</strong></td><td>Air-cell diameter and cushioning profile</td><td>Match small or large bubbles to item size &amp; carton space</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Core Commercial &amp; Industrial Applications</h2>
+<div class="grid">
+  <div class="card"><h3>Electronics &amp; Appliances</h3><p>Inner cushioning layer inside boxes to soften routine transit knocks on gadgets and components.</p></div>
+  <div class="card"><h3>Glassware &amp; Ceramics</h3><p>Layered protection around frames, mirrors, kitchenware, and fragile retail goods prior to boxing.</p></div>
+  <div class="card"><h3>Engineering &amp; Auto Spares</h3><p>Separates painted surfaces, valves, shafts, and metal hardware inside shared industrial crates.</p></div>
+  <div class="card"><h3>Furniture &amp; Local Shifting</h3><p>Edge and corner wrapping for wooden panels, tabletops, and household goods during moving.</p></div>
+</div>
+
+<h2>Information Needed for a Same-Day Quote</h2>
+<p>Share six quick details on WhatsApp or phone (<code>09140948445</code> / <code>07786843061</code>) to receive accurate stock confirmation: roll width, roll length, preferred GSM or micron thickness if specified, bubble size, number of rolls, and delivery city (Kanpur or Unnao).</p>
+
+{bw_cta_strip("clb-hub", [
+    ("Buy Stretch Film Near You", f"{BASE}{PARENT}"),
+    ("Buy Bulk Stretch Film at Latest Wholesale Price", f"{BASE}{url('kanpur')}"),
+    ("Compare Pallet Wrapping Film & Wrapper Prices", f"{BASE}{BLOG_SLUG}"),
+    ("Check Wholesale HDPE Jerry Cans", f"{BASE}{JERRY_HUB}"),
+])}'''
+
+write(
+    BUBBLE_HUB,
+    page(
+        BUBBLE_HUB,
+        BUBBLE_HUB_TITLE,
+        BUBBLE_HUB_DESC,
+        BUBBLE_HUB_H1,
+        "Wholesale protective air bubble wrap rolls stocked at Ispat Nagar, Kanpur. Compare GSM, micron &amp; bubble size basics, then pick Kanpur or Unnao bulk dispatch.",
+        BUBBLE_HUB_BODY,
+        [("Home", "/"), ("Bubble Wrap", BUBBLE_HUB)],
+        hero_img=BW_HERO_IMG,
+        og_image=BW_IMG_URL,
+        wa_msg=BW_WA_HUB,
+        preload_hero=BW_PRELOAD,
+        collection_page={
+            "type": "CollectionPage",
+            "name": BUBBLE_HUB_H1,
+            "description": BUBBLE_HUB_DESC,
+            "url": f"{DOMAIN}{BUBBLE_HUB}",
+        },
+    ),
+)
+
+# --- 6C-2. KANPUR SERVICE PAGE: /bubble-wrap/bubble-wrap-roll-supplier-in-kanpur/ ---
+BUBBLE_KANPUR_TITLE = "Bubble Wrap Roll Supplier in Kanpur | SAINI TRADERS"
+BUBBLE_KANPUR_DESC = "Local bubble wrap roll supplier in Kanpur at Ispat Nagar. Request quotes by GSM, micron & bubble size for Panki, Dada Nagar & Fazalganj dispatch."
+BUBBLE_KANPUR_H1 = "Bubble Wrap Roll Supplier in Kanpur"
+BUBBLE_KANPUR_FAQS = [
+    ("What are your pickup timings in Ispat Nagar, Kanpur?", "Our trading counter at D-95 Ispat Nagar, Kanpur operates 9 AM to 8 PM daily. Call 09140948445 or 07786843061 before starting so we confirm live stock and keep your rolls staged."),
+    ("Do you produce bubble wrap in-house or operate as a wholesale stockist?", "We operate as a local packaging trader and wholesale stockist supplying commercial air bubble cushioning rolls directly from our Kanpur godown, giving buyers transparent live stock updates and straightforward pricing."),
+    ("Can I confirm GSM, micron thickness, and roll length before paying?", "Yes. Because stock batches vary, always confirm live stocked GSM, actual micron thickness, roll width and length, and bubble size on WhatsApp or call before finalizing payment."),
+    ("Does bubble wrap guarantee zero transit breakage?", "No single wrapping layer can guarantee zero damage on its own. Selecting a suitable grade, double-wrapping sharp edges, using a snug outer carton, and proper courier handling work together to reduce breakage risk."),
+    ("Can I buy stretch film and outer packing material in the same Kanpur order?", "Yes. Many local units club protective bubble rolls with outer pallet wrap in a single pickup or tempo run to save extra transport trips and streamline GST billing."),
+]
+bw_k_faq_html = "".join(f'<div class="faq-card"><h3>{q}</h3><p>{a}</p></div>' for q, a in BUBBLE_KANPUR_FAQS)
+
+BUBBLE_KANPUR_BODY = f'''<p>If you need a dependable <strong>bubble wrap roll supplier in kanpur</strong>, SAINI TRADERS keeps dispatch practical from our trading counter at <strong>D-95 Ispat Nagar, Kanpur</strong>. We supply stocked air bubble cushioning rolls to factories, couriers, e-commerce packers, and glass or furniture shops across the city.</p>
+<p>You deal directly with our local Kanpur desk for real-time availability, honest grade guidance, and straightforward pickup or tempo loading. Call or WhatsApp <strong>09140948445</strong> or <strong>07786843061</strong> before sending a vehicle so we confirm exact stock in hand.</p>
+
+<h2>Direct Ispat Nagar Pickup (9 AM to 8 PM)</h2>
+<p>Kanpur packing lines rarely have time to wait days for inner carton cushioning. Our D-95 Ispat Nagar counter stays open daily from 9 AM to 8 PM so purchase staff, tempo drivers, and shopkeepers can collect rolls quickly.</p>
+<ul class="clean">
+  <li><strong>Inspect before loading:</strong> Check roll width, feel, and bubble bounce on the spot before taking bulk bundles.</li>
+  <li><strong>Faster turnaround:</strong> Call ahead so your rolls stay staged for swift handover or vehicle loading.</li>
+  <li><strong>Honest stock updates:</strong> If a heavier grade is running low, we inform you upfront instead of substituting lighter material.</li>
+  <li><strong>One-stop packing run:</strong> Combine your cushioning roll order with outer pallet wrap in one trip.</li>
+</ul>
+
+<h2>Kanpur Industrial Belts &amp; Markets We Cover</h2>
+<p>Packing requirements change sharply across Kanpur. A showroom wrapping mirror frames uses a different roll format than a hardware unit in Panki. We serve commercial buyers across these local zones:</p>
+<div class="grid">
+  <div class="card"><h3>Panki Site 1 to Site 5</h3><p>Engineering units, electrical goods, sheet-metal parts, and hardware needing inner carton cushioning.</p></div>
+  <div class="card"><h3>Dada Nagar &amp; Fazalganj</h3><p>Auto components, machine spares, containers, and workshop dispatches requiring steady protective roll supply.</p></div>
+  <div class="card"><h3>Transport Nagar</h3><p>Fleet packers, booking offices, and cargo agents wrapping mixed goods, crates, and loose consignments.</p></div>
+  <div class="card"><h3>Ratan Lal, Kidwai &amp; Shastri Nagar</h3><p>Local retailers, appliance dealers, and e-commerce sellers shipping fragile SKUs via regional hubs.</p></div>
+  <div class="card"><h3>Courier &amp; Parcel Counters</h3><p>Fast-moving rolls for daily packing of electronics accessories, ceramics, and framed items.</p></div>
+  <div class="card"><h3>Furniture &amp; Glass Shops</h3><p>Wide-format protection for laminated panels, tabletops, mirrors, and finished wooden edges.</p></div>
+</div>
+
+<h2>Spec Comparison Before You Order: GSM, Micron &amp; Bubble Size</h2>
+<p>Use this table as a general industry reference for light, medium, and heavy packing jobs. Always <strong>confirm live stocked GSM, actual micron thickness, width/length, and bubble size on WhatsApp or call</strong> before placing an order, as stock batches rotate.</p>
+<div class="tbl-wrap">
+  <table class="cmp">
+    <thead>
+      <tr><th>Reference Grade</th><th>Typical Industry Packing Use</th><th>Buyer Verification Note</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>40 GSM</strong></td><td>Light dust shielding, inner pouching, small parcels</td><td>Confirm live width, roll length &amp; bubble size</td></tr>
+      <tr><td><strong>60 GSM</strong></td><td>Daily courier orders, light retail boxes</td><td>Popular for brisk packing tables; verify batch</td></tr>
+      <tr><td><strong>80 GSM</strong></td><td>Medium hardware, small electronics, ceramics</td><td>Check physical film thickness (microns) separately</td></tr>
+      <tr><td><strong>100 GSM</strong></td><td>Glassware, mirrors, furniture corners, spares</td><td>Verify bubble diameter &amp; availability upfront</td></tr>
+      <tr><td><strong>120 GSM</strong></td><td>Heavy industrial components, long-haul crates</td><td>Ask early on stock; often arranged in bulk lots</td></tr>
+    </tbody>
+  </table>
+</div>
+<div class="trust-bar"><strong>Technical Accuracy Note:</strong> GSM (grams per square metre) measures weight per unit area. It is <strong>not</strong> the same as micron film thickness or bubble diameter. Two rolls with the same GSM can behave differently based on resin blend, bubble height, and layer construction. Verify specs or inspect a sample at Ispat Nagar before bulk buying.</div>
+
+<h2>Kanpur Dispatch Use Cases by Sector</h2>
+<div class="tbl-wrap">
+  <table class="cmp">
+    <thead>
+      <tr><th>Kanpur Sector</th><th>Typical Load</th><th>Packing Approach</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Leather &amp; Footwear Units</strong></td><td>Export cartons, finished goods</td><td>Protective inner sheet layers between packed units</td></tr>
+      <tr><td><strong>Engineering Spares (Fazalganj)</strong></td><td>Machined parts, castings, tools</td><td>Double-wrap sharp edges before boxing tightly</td></tr>
+      <tr><td><strong>Appliances &amp; Trading (Kidwai Nagar)</strong></td><td>Retail electronics, mixers, fixtures</td><td>Cushioning wrap around corners plus snug outer box</td></tr>
+      <tr><td><strong>Workshops &amp; E-Commerce Sellers</strong></td><td>Mixed courier parcels, ceramics</td><td>Cut-to-width rolls matched to frequent carton sizes</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>How Kanpur Ordering &amp; Dispatch Works</h2>
+<ol class="clean">
+  <li><strong>Share your requirement:</strong> Tell us item type, preferred width, GSM or bubble size if specified, roll count, and Kanpur area.</li>
+  <li><strong>Confirm live stock &amp; rate:</strong> Our desk checks current rolls in hand and quotes transparent wholesale pricing (polymer rates shift with batches).</li>
+  <li><strong>Choose handover:</strong> Pick up directly from D-95 Ispat Nagar (9 AM to 8 PM) or coordinate local tempo loading.</li>
+  <li><strong>Bundle outer wrapping:</strong> Combine cushioning rolls with pallet film in one bill to reduce extra vehicle runs.</li>
+</ol>
+
+<h2>Why Source Bubble Wrap Together With Stretch Film</h2>
+<p>Cushioning protects surfaces inside the box; tight outer wrap stabilizes stacked cartons on pallets. Clubbing both consumables cuts transport trips and keeps supplier follow-up simple. Need supplies for neighbouring plants? Also explore <a href="{BASE}{BUBBLE_UNNAO}">bubble wrap supply in Unnao</a>.</p>
+
+{bw_cta_strip("clb-k", [
+    ("Buy Stretch Film Near You", f"{BASE}{PARENT}"),
+    ("Buy Bulk Stretch Film at Latest Wholesale Price", f"{BASE}{url('kanpur')}"),
+    ("Order Urgent Factory-Gate Stretch Film", f"{BASE}{url('dada-nagar')}"),
+    ("Compare Pallet Wrapping Film & Wrapper Prices", f"{BASE}{BLOG_SLUG}"),
+    ("Check Wholesale HDPE Jerry Cans", f"{BASE}{JERRY_HUB}"),
+])}
+
+<h2>Frequently Asked Questions: Kanpur Bubble Wrap Supply</h2>
+{bw_k_faq_html}
+
+{bw_quote_form("Kanpur", "e.g. Panki Site 2, Dada Nagar, Fazalganj")}'''
+
+write(
+    BUBBLE_KANPUR,
+    page(
+        BUBBLE_KANPUR,
+        BUBBLE_KANPUR_TITLE,
+        BUBBLE_KANPUR_DESC,
+        BUBBLE_KANPUR_H1,
+        "Local air bubble cushioning rolls from D-95 Ispat Nagar, Kanpur (9 AM to 8 PM). Verify live GSM, micron thickness, bubble size &amp; wholesale rates for fast local dispatch.",
+        BUBBLE_KANPUR_BODY,
+        [("Home", "/"), ("Bubble Wrap", BUBBLE_HUB), ("Kanpur", BUBBLE_KANPUR)],
+        faqs=BUBBLE_KANPUR_FAQS,
+        hero_img=BW_HERO_IMG,
+        og_image=BW_IMG_URL,
+        wa_msg=BW_WA_KANPUR,
+        preload_hero=BW_PRELOAD,
+        product_service={
+            "service_only": True,
+            "service_name": "Bubble Wrap Roll Supply in Kanpur",
+            "service_type": "Industrial Bubble Wrap Roll Supply",
+            "service_description": "Local wholesale supply and dispatch of protective air bubble wrap rolls across Kanpur industrial and commercial areas. Quote-based pricing by GSM, micron thickness, bubble size, roll dimensions, and order quantity.",
+            "service_areas": [
+                {"@type": "City", "name": "Kanpur"},
+                {"@type": "Place", "name": "Panki, Kanpur"},
+                {"@type": "Place", "name": "Dada Nagar, Kanpur"},
+                {"@type": "Place", "name": "Fazalganj, Kanpur"},
+                {"@type": "Place", "name": "Ratan Lal Nagar, Kanpur"},
+                {"@type": "Place", "name": "Kidwai Nagar, Kanpur"},
+                {"@type": "Place", "name": "Shastri Nagar, Kanpur"},
+            ],
+            "url": f"{DOMAIN}{BUBBLE_KANPUR}",
+        },
+    ),
+)
+
+# --- 6C-3. UNNAO SERVICE PAGE: /bubble-wrap/bubble-wrap-roll-supplier-in-unnao/ ---
+BUBBLE_UNNAO_TITLE = "Bubble Wrap Roll Supplier in Unnao | SAINI TRADERS"
+BUBBLE_UNNAO_DESC = "Dependable bubble wrap roll supplier in Unnao serving Banthar, UPSIDC & Magarwara. Share GSM, micron & bubble size specs for direct bulk quotes."
+BUBBLE_UNNAO_H1 = "Bubble Wrap Roll Supplier in Unnao"
+BUBBLE_UNNAO_FAQS = [
+    ("Do you operate a separate godown inside Unnao?", "No. All Unnao consignments dispatch directly from our central trading godown at D-95 Ispat Nagar, Kanpur, keeping planned highway loading direct and transparent."),
+    ("Can Shuklaganj buyers arrange same-day pickup instead of waiting for dispatch?", "Yes. Shuklaganj teams frequently send a loader straight to Ispat Nagar between 9 AM and 8 PM. Call ahead on 09140948445 so your rolls are verified and staged."),
+    ("What specifications should Unnao buyers confirm before booking?", "Share your preferred roll width, length, GSM reference grade, actual micron thickness if required by your buyer sheet, and bubble size so we confirm exact live stock before loading."),
+    ("What is the minimum order for Banthar or Magarwara highway dispatch?", "Minimum order quantity depends on current routing and roll format. Message your expected roll count on WhatsApp (09140948445 or 07786843061) for honest loading and freight options."),
+    ("Can footwear carton cushioning and pallet film share one GST invoice?", "Yes. Many Unnao plants club protective cushioning rolls with pallet wrapping consumables on a single order to reduce paperwork and save extra vehicle trips."),
+]
+bw_u_faq_html = "".join(f'<div class="faq-card"><h3>{q}</h3><p>{a}</p></div>' for q, a in BUBBLE_UNNAO_FAQS)
+
+BUBBLE_UNNAO_BODY = f'''<p>Industrial teams in Unnao cannot waste time chasing scattered vendors for carton cushioning. As a responsive <strong>bubble wrap roll supplier in unnao</strong>, SAINI TRADERS schedules bulk roll dispatches straight from our Kanpur hub (<strong>D-95 Ispat Nagar, Kanpur</strong>) along the Kanpur-Lucknow highway belt.</p>
+<p>We focus on planned, multi-roll orders for export packers, leather processors, footwear units, and engineering workshops across Unnao. One call or WhatsApp to <strong>09140948445</strong> or <strong>07786843061</strong> gives you live stock availability and clear dispatch timing.</p>
+
+<h2>Industrial Belt Coverage Across Unnao</h2>
+<p>Freight moving down the Kanpur-Lucknow corridor gets handled several times between shop floor, transporter, and final hub. Our highway dispatches focus on industrial pockets that rely on steady inner cushioning:</p>
+<div class="grid">
+  <div class="card"><h3>Banthar Leather Park</h3><p>Finished leather goods, belts, bags, and accessories packed for domestic transport or export cartons.</p></div>
+  <div class="card"><h3>UPSIDC Site 1 &amp; Site 2</h3><p>Production plants, metal fabricators, and assembly lines shipping boxed spares and equipment.</p></div>
+  <div class="card"><h3>Magarwara Industrial Belt</h3><p>Bulk warehouse dispatches, agro-machinery components, and workshop consignments loaded onto highway trucks.</p></div>
+  <div class="card"><h3>Shuklaganj &amp; Corridor Desks</h3><p>Regional traders across the bridge who schedule drops or send a loader straight to Ispat Nagar.</p></div>
+</div>
+
+<h2>Understanding Bubble Wrap Specs: GSM vs Micron vs Bubble Size</h2>
+<p>Export buyers and corporate QA desks often request exact material sheets. When comparing quotes for Unnao plants, keep these three measurements strictly separate: <strong>GSM</strong> indicates mass per square metre, <strong>micron</strong> indicates actual plastic film thickness, and <strong>bubble size</strong> indicates air-cell diameter and height. Higher GSM alone does not automatically guarantee better cushioning for every load, so verify stocked width, length, and physical samples before running full export batches.</p>
+
+<h2>Unnao Sector Requirements &amp; Dispatch Notes</h2>
+<div class="tbl-wrap">
+  <table class="cmp">
+    <thead>
+      <tr><th>Unnao Sector / Corridor</th><th>Typical Cargo</th><th>Packing Approach</th><th>Order Tip</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Footwear (Banthar / UPSIDC)</strong></td><td>Shoe boxes, export cartons, displays</td><td>Light-to-medium lining between master boxes</td><td>Match roll width to standard carton flaps</td></tr>
+      <tr><td><strong>Leather &amp; Export Goods</strong></td><td>Handbags, finished hides, strapped lots</td><td>Smooth interleaving layer against scuffing</td><td>Confirm live feel &amp; meterage before runs</td></tr>
+      <tr><td><strong>Machinery Spares (Magarwara / Site 1-2)</strong></td><td>Castings, valves, shafts, hardware</td><td>Heavier wrap doubled on edges &amp; threads</td><td>Ask early on thicker bulk bundles</td></tr>
+      <tr><td><strong>Shuklaganj Trade Desks</strong></td><td>Mixed retail &amp; parcel consignments</td><td>General-purpose rolls for varied box sizes</td><td>Collect from Kanpur hub or club on transit</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Kanpur-to-Unnao Bulk Dispatch Workflow</h2>
+<ol class="clean">
+  <li><strong>Send spec &amp; volume:</strong> Call or WhatsApp <code>09140948445</code> / <code>07786843061</code> with your zone (Banthar, Magarwara, UPSIDC Site 1 or 2, or Shuklaganj), roll count, and preferred width.</li>
+  <li><strong>Confirm live stock &amp; rate:</strong> We verify ready rolls at D-95 Ispat Nagar, Kanpur and share live wholesale rates with available GSM and micron specs.</li>
+  <li><strong>Lock transport terms:</strong> Choose your own highway loader pickup from Kanpur or coordinated transit along the Kanpur-Lucknow route with clear freight terms prior to loading.</li>
+  <li><strong>Bundle outer wrapping film:</strong> Simplify billing by combining cushioning rolls with pallet film in a single dispatch.</li>
+</ol>
+
+<h2>Pair Bubble Wrap With Pallet &amp; Carton Packaging</h2>
+<p>Protect inner surfaces with air bubble cushioning and stabilize outer stacks with stretch wrapping film before highway loading. Operating a sister unit inside Kanpur limits? Check our <a href="{BASE}{BUBBLE_KANPUR}">Kanpur local pickup &amp; supply page</a>.</p>
+
+{bw_cta_strip("clb-u", [
+    ("Buy Industrial Stretch Film in Unnao", f"{BASE}{url('unnao')}"),
+    ("Buy Stretch Film Near You", f"{BASE}{PARENT}"),
+    ("Compare Pallet Wrapping Film & Wrapper Prices", f"{BASE}{BLOG_SLUG}"),
+    ("Check Wholesale HDPE Jerry Cans", f"{BASE}{JERRY_HUB}"),
+])}
+
+<h2>Frequently Asked Questions: Unnao Bubble Wrap Supply</h2>
+{bw_u_faq_html}
+
+{bw_quote_form("Unnao", "e.g. Banthar Leather Park, UPSIDC Site 1, Magarwara")}'''
+
+write(
+    BUBBLE_UNNAO,
+    page(
+        BUBBLE_UNNAO,
+        BUBBLE_UNNAO_TITLE,
+        BUBBLE_UNNAO_DESC,
+        BUBBLE_UNNAO_H1,
+        "Bulk protective air bubble rolls dispatched from our Kanpur hub to Banthar Leather Park, UPSIDC Site 1 &amp; 2, Magarwara, and Shuklaganj units.",
+        BUBBLE_UNNAO_BODY,
+        [("Home", "/"), ("Bubble Wrap", BUBBLE_HUB), ("Unnao", BUBBLE_UNNAO)],
+        faqs=BUBBLE_UNNAO_FAQS,
+        hero_img=BW_HERO_IMG,
+        og_image=BW_IMG_URL,
+        wa_msg=BW_WA_UNNAO,
+        preload_hero=BW_PRELOAD,
+        product_service={
+            "service_only": True,
+            "service_name": "Bubble Wrap Roll Supply in Unnao",
+            "service_type": "Industrial Bubble Wrap Roll Supply",
+            "service_description": "Bulk supply and highway dispatch of protective air bubble wrap rolls from Ispat Nagar, Kanpur to industrial and commercial areas in Unnao. Quote-based pricing by GSM, micron thickness, bubble size, roll dimensions, and order quantity.",
+            "service_areas": [
+                {"@type": "City", "name": "Unnao"},
+                {"@type": "Place", "name": "Banthar Leather Park, Unnao"},
+                {"@type": "Place", "name": "UPSIDC Site 1 & 2, Unnao"},
+                {"@type": "Place", "name": "Magarwara, Unnao"},
+                {"@type": "Place", "name": "Shuklaganj, Unnao"},
+            ],
+            "url": f"{DOMAIN}{BUBBLE_UNNAO}",
+        },
+    ),
+)
+
+# ============================================================
 # 7. BRANDED 404 PAGE: /404.html
 # ============================================================
 body_404 = f'''<h2>Page Not Found (404)</h2>
@@ -2367,6 +2784,7 @@ body_404 = f'''<h2>Page Not Found (404)</h2>
   <div class="card"><h3><a href="{BASE}{JERRY_HUB}">Jerry Cans Hub</a></h3><p>Browse all HDPE plastic jerry can bulk options for Kanpur &amp; Prayagraj.</p></div>
   <div class="card"><h3><a href="{BASE}{JERRY_PATH}">Plastic Jerry Cans (Kanpur)</a></h3><p>HDPE rectangular plastic jerry cans &amp; bulk wholesale supply in Kanpur.</p></div>
   <div class="card"><h3><a href="{BASE}{MELA_PATH}">1L Jerry Can (Prayagraj)</a></h3><p>1 Litre / 1 Kg HDPE jerry cans in bulk for Prayagraj &amp; Magh Mela.</p></div>
+  <div class="card"><h3><a href="{BASE}{BUBBLE_HUB}">Bubble Wrap Rolls</a></h3><p>Protective air bubble cushioning rolls for Kanpur &amp; Unnao bulk dispatch.</p></div>
   <div class="card"><h3><a href="{BASE}{ABOUT_PATH}">About SAINI TRADERS</a></h3><p>Meet owner Sujeet Saini &amp; our quality, pricing, and easy-return standards.</p></div>
 </div>'''
 
@@ -2392,6 +2810,9 @@ sitemap_urls = [
     JERRY_HUB,
     JERRY_PATH,
     MELA_PATH,
+    BUBBLE_HUB,
+    BUBBLE_KANPUR,
+    BUBBLE_UNNAO,
 ] + [url(l["slug"]) for l in LOCS] + [
     BLOG_INDEX,
     BLOG_SLUG,
@@ -2399,18 +2820,22 @@ sitemap_urls = [
 ]
 
 LASTMOD_BY_URL = {
-    "/": "2026-12-20",
+    "/": "2026-12-24",
     ABOUT_PATH: "2026-11-26",
     PARENT: "2026-12-20",
     JERRY_HUB: "2026-12-17",
     JERRY_PATH: "2026-12-20",
     MELA_PATH: "2026-12-17",
+    BUBBLE_HUB: "2026-12-24",
+    BUBBLE_KANPUR: "2026-12-24",
+    BUBBLE_UNNAO: "2026-12-24",
     BLOG_INDEX: "2026-12-03",
     BLOG_SLUG: "2026-12-20",
     JERRY_BLOG_SLUG: "2026-12-20",
-    url("kanpur"): "2026-12-20",
+    url("kanpur"): "2026-12-24",
     url("dada-nagar"): "2026-12-20",
     url("panki"): "2026-12-20",
+    url("unnao"): "2026-12-24",
 }
 sitemap_xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
 for u in sitemap_urls:
