@@ -2561,7 +2561,7 @@ BUBBLE_KANPUR_FAQS = [
 ]
 bw_k_faq_html = "".join(f'<div class="faq-card"><h3>{q}</h3><p>{a}</p></div>' for q, a in BUBBLE_KANPUR_FAQS)
 
-BUBBLE_KANPUR_BODY = f'''<p>If you need a dependable <strong>bubble wrap roll supplier in kanpur</strong>, <a href="{BASE}{ABOUT_PATH}">SAINI TRADERS</a> keeps dispatch practical from our trading counter at <strong>D-95 Ispat Nagar, Kanpur</strong>. We supply stocked air bubble cushioning rolls to factories, couriers, e-commerce packers, and glass or furniture shops across the city. Also check our <a href="{BASE}{BUBBLE_UNNAO}">Unnao bubble wrap rolls supply</a> or <a href="{BASE}{BUBBLE_HUB}">main wholesale hub</a>.</p>
+BUBBLE_KANPUR_BODY = f'''<p>If you need a dependable <strong>bubble wrap roll supplier in kanpur</strong>, <a href="{BASE}{ABOUT_PATH}">SAINI TRADERS</a> keeps dispatch practical from our trading counter at <strong>D-95 Ispat Nagar, Kanpur</strong>. We supply stocked air bubble cushioning rolls to factories, couriers, e-commerce packers, and glass or furniture shops across the city. Also explore options to <a href="{BASE}{BUBBLE_UNNAO}">buy bubble wrap rolls in Unnao</a> or check <a href="{BASE}{BUBBLE_HUB}">bubble wrap wholesale price &amp; sizes</a>.</p>
 <p>You deal directly with our local Kanpur desk for real-time availability, honest grade guidance, and straightforward pickup or tempo loading. Call or WhatsApp <strong>09140948445</strong> or <strong>07786843061</strong> before sending a vehicle so we confirm exact stock in hand.</p>
 
 <h2>Direct Ispat Nagar Pickup (9 AM to 8 PM)</h2>
@@ -2688,7 +2688,7 @@ BUBBLE_UNNAO_FAQS = [
 ]
 bw_u_faq_html = "".join(f'<div class="faq-card"><h3>{q}</h3><p>{a}</p></div>' for q, a in BUBBLE_UNNAO_FAQS)
 
-BUBBLE_UNNAO_BODY = f'''<p>Industrial teams in Unnao cannot waste time chasing scattered vendors for carton cushioning. Supplying <strong>bubble wrap rolls</strong> in Unnao directly from our Kanpur hub (<strong>D-95 Ispat Nagar, Kanpur</strong>), <a href="{BASE}{ABOUT_PATH}">SAINI TRADERS</a> schedules bulk air bubble cushioning dispatches along the Kanpur-Lucknow highway belt. Compare all options on our <a href="{BASE}{BUBBLE_HUB}">bubble wrap wholesale hub</a> or <a href="{BASE}{BUBBLE_KANPUR}">Kanpur local pickup page</a>.</p>
+BUBBLE_UNNAO_BODY = f'''<p>Industrial teams in Unnao cannot waste time chasing scattered vendors for carton cushioning. Supplying <strong>bubble wrap rolls</strong> in Unnao directly from our Kanpur hub (<strong>D-95 Ispat Nagar, Kanpur</strong>), <a href="{BASE}{ABOUT_PATH}">SAINI TRADERS</a> schedules bulk air bubble cushioning dispatches along the Kanpur-Lucknow highway belt. Compare options with <a href="{BASE}{BUBBLE_HUB}">buy bubble wrap rolls at wholesale price</a> or order from our <a href="{BASE}{BUBBLE_KANPUR}">Kanpur local bubble wrap supplier</a>.</p>
 <p>We focus on planned, multi-roll orders for export packers, leather processors, footwear units, and engineering workshops across Unnao. One call or WhatsApp to <strong>09140948445</strong> or <strong>07786843061</strong> gives you live stock availability and clear dispatch timing.</p>
 
 <h2>Industrial Belt Coverage Across Unnao</h2>
@@ -2727,7 +2727,7 @@ BUBBLE_UNNAO_BODY = f'''<p>Industrial teams in Unnao cannot waste time chasing s
 </ol>
 
 <h2>Pair Bubble Wrap With Pallet &amp; Carton Packaging</h2>
-<p>Protect inner surfaces with air bubble cushioning and stabilize outer stacks with stretch wrapping film before highway loading. Operating a sister unit inside Kanpur limits? Check our <a href="{BASE}{BUBBLE_KANPUR}">Kanpur local pickup &amp; supply page</a>.</p>
+<p>Protect inner surfaces with air bubble cushioning and stabilize outer stacks with stretch wrapping film before highway loading. Operating a sister unit inside Kanpur limits? Order from our <a href="{BASE}{BUBBLE_KANPUR}">Kanpur local bubble wrap supplier</a>.</p>
 
 {bw_cta_strip("clb-u", [
     ("Buy Industrial Stretch Film in Unnao", f"{BASE}{url('unnao')}"),
