@@ -2815,10 +2815,6 @@ TAPE_FAQS = [
         "Standard self adhesive packing rolls up to 20 cm width use HSN code 3919 10 00 (jumbo or master rolls over 20 cm use 3919 90 90) and attract 18% GST in India. Every bulk order includes a clean GST tax invoice.",
     ),
     (
-        "Looking for a heavy duty self adhesive tape source or factory stock near me?",
-        "We operate as a local wholesale stockist and packaging trader at D-95 Ispat Nagar, Kanpur (not a factory plant). You can inspect roll grip, width, and length in person between 9 AM and 8 PM before loading standard or heavy-duty carton sealing rolls.",
-    ),
-    (
         "Do you dispatch self adhesive tape bulk rolls near Lucknow, across Uttar Pradesh, and India?",
         "Yes. We serve Kanpur factories locally and coordinate planned bulk highway dispatches toward Unnao, the Kanpur-Lucknow corridor, and nearby Uttar Pradesh industrial belts. Share your city and carton count for honest freight terms before ordering.",
     ),
@@ -2828,6 +2824,7 @@ tape_faq_html = "".join(f'<div class="faq-card"><h3>{q}</h3><p>{a}</p></div>' fo
 TAPE_FORM_JS = r'''<script>(f=>{if(!f)return;let s=f.tpS,M="Name,Spec,Qty,Area,Phone".split(","),n=e=>e.nextElementSibling,c=(k,i)=>{let e=f[k],v=e.value.trim();if(i==4)v=/^(?:91|0)?([6-9]\d{9})$/.exec(v.replace(/\D/g,""))?.[1]||"";e.setAttribute("aria-invalid",!v);return n(e).textContent=v?"":i==4?"10-digit mobile":"Required",v};M.map((k,i)=>f[k].oninput=()=>n(f[k]).textContent&&c(k,i));f.onsubmit=e=>{e.preventDefault();let v=M.map(c),b=v.indexOf("");s.className="offer-status is-"+(~b?"err":"ok");if(~b)return s.textContent="Fix errors",f[M[b]].focus();let u="https://wa.me/919140948445?text="+encodeURIComponent("BOPP Tape\n"+M.map((k,i)=>k+": "+v[i]).join("\n")),w=open(u,"_blank");s.innerHTML=`<a href="${u}">Open WhatsApp</a>`;w?w.opener=null:location.href=u}})(document.forms["tape-quote-form"])</script>'''
 
 TAPE_BODY = f'''<p>BOPP tape supplier in Kanpur? Get ready-stock brown and transparent carton sealing rolls from <a href="{BASE}{ABOUT_PATH}">SAINI TRADERS</a> at D-95 Ispat Nagar. Pick up urgently between 9 AM and 8 PM or book bulk boxes with GST billing.</p>
+<p>As a local wholesale stockist and packaging trader, we let you inspect roll grip, width, and length in person before loading standard or heavy-duty self adhesive tape rolls.</p>
 <div class="trust-bar">Direct Ispat Nagar Stock &nbsp;|&nbsp; Strong-Gum Winter &amp; Dust Grip &nbsp;|&nbsp; HSN 3919 10 00 GST Invoice &nbsp;|&nbsp; Easy Batch Replacement</div>
 
 <h2>Real Stock From Our Kanpur Godown</h2>
