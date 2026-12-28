@@ -17,7 +17,8 @@ MELA_PATH = "/jerrycan/1-litre-jerry-can-in-lowest-cost/"
 BUBBLE_HUB = "/bubble-wrap/"
 BUBBLE_KANPUR = "/bubble-wrap/bubble-wrap-roll-supplier-in-kanpur/"
 BUBBLE_UNNAO = "/bubble-wrap/bubble-wrap-roll-supplier-in-unnao/"
-LASTMOD = "2026-12-24"
+TAPE_PATH = "/services/bopp-tape-supplier-in-kanpur/"
+LASTMOD = "2026-12-29"
 
 CSS = """:root{--n:#0b2447;--n2:#16365f;--g:#d4a72c;--bg:#fff;--s:#f3f6fa;--t:#1b2433;--m:#55627a;--l:#dbe3ee;--link:#0b57d0;--link-h:#0842a0;--err:#b42318;--err-bg:#fef3f2;--err-bd:#f04438;--ok:#0f6b3a;--ok-bg:#ecfdf3}
 @media(prefers-color-scheme:dark){:root{--bg:#0a1424;--s:#102038;--t:#e8eef8;--m:#a9b7cc;--l:#223555;--n:#e8eef8;--n2:#cfdcf0;--link:#ffd166;--link-h:#ffe08a;--err:#ffb4ab;--err-bg:#2a1215;--err-bd:#f97066;--ok:#6ce9a6;--ok-bg:#0d291c}.hero,.cta,.mela-promo,.cta-links-box{--n:#0b2447;--n2:#16365f}}
@@ -511,13 +512,13 @@ def page(path, title, desc, h1, lead, body, trail, faqs=None, hero_img=None, og_
 {GTM_HEAD}
 {ld}</head><body>
 {GTM_BODY}
-<header><div class="w bar"><a class="logo" href="{BASE}/"><img src="{BASE}/assets/logo.webp" width="40" height="40" decoding="async" alt="SAINI TRADERS logo"><span>SAINI <b>TRADERS</b></span></a><nav aria-label="Main"><a href="{BASE}{PARENT}">Stretch Film</a><a href="{BASE}{JERRY_HUB}">Jerry Cans</a><a href="{BASE}{BUBBLE_HUB}">Bubble Wrap</a><a href="{BASE}{url("kanpur")}">Kanpur</a><a href="{BASE}/blog/">Blog</a><a href="{BASE}/about/">About</a><a href="#contact">Contact</a></nav></div></header>
+<header><div class="w bar"><a class="logo" href="{BASE}/"><img src="{BASE}/assets/logo.webp" width="40" height="40" decoding="async" alt="SAINI TRADERS logo"><span>SAINI <b>TRADERS</b></span></a><nav aria-label="Main"><a href="{BASE}{PARENT}">Stretch Film</a><a href="{BASE}{JERRY_HUB}">Jerry Cans</a><a href="{BASE}{BUBBLE_HUB}">Bubble Wrap</a><a href="{BASE}{TAPE_PATH}">BOPP Tape</a><a href="{BASE}{url("kanpur")}">Kanpur</a><a href="{BASE}/blog/">Blog</a><a href="{BASE}/about/">About</a><a href="#contact">Contact</a></nav></div></header>
 {crumb}
 <section class="hero"><div class="w"><div>{hero_top}<h1>{h1}</h1><p>{lead}</p>{hero_extra}{cta_html}</div><div>{img_tag}</div></div></section>
 <main class="w">{body}</main>
 <section class="cta" id="contact"><div class="w"><h2>Contact {NAME}</h2><p>{ADDR}<br>Open Monday to Sunday, 9:00 AM to 8:00 PM</p><p>Phone: <a href="tel:+919140948445">09140948445</a> / <a href="tel:+917786843061">07786843061</a></p><a class="btn" href="{wa_href}" rel="noopener">Chat on WhatsApp</a> <a class="btn o" href="{DIR}" rel="noopener">Get directions</a> <a class="btn o" href="{GBP}" rel="noopener">View on Google Maps</a></div></section>
 <div class="w" style="padding-top:24px"><iframe class="map" width="1040" height="320" title="SAINI TRADERS location map, Ispat Nagar, Kanpur" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="{EMBED}"></iframe></div>
-<footer><div class="w"><p><strong>{NAME}</strong> (packagingtraders.in), Industrial Stretch Film, Bubble Wrap &amp; Plastic Jerry Can Supplier, Ispat Nagar, Kanpur.</p><p>{locs} <a href="{BASE}{JERRY_HUB}">Jerry Cans</a> <a href="{BASE}{JERRY_PATH}">Jerry Cans Kanpur</a> <a href="{BASE}{MELA_PATH}">1L Jerry Can Prayagraj</a> <a href="{BASE}{BUBBLE_HUB}">Bubble Wrap</a> <a href="{BASE}{BUBBLE_KANPUR}">Bubble Wrap Kanpur</a> <a href="{BASE}{BUBBLE_UNNAO}">Bubble Wrap Unnao</a> <a href="{BASE}/blog/">Blog</a> <a href="{BASE}/about/">About Us</a></p></div></footer>
+<footer><div class="w"><p><strong>{NAME}</strong> (packagingtraders.in), Industrial Stretch Film, Bubble Wrap, BOPP Tape &amp; Plastic Jerry Can Supplier, Ispat Nagar, Kanpur.</p><p>{locs} <a href="{BASE}{JERRY_HUB}">Jerry Cans</a> <a href="{BASE}{JERRY_PATH}">Jerry Cans Kanpur</a> <a href="{BASE}{MELA_PATH}">1L Jerry Can Prayagraj</a> <a href="{BASE}{BUBBLE_HUB}">Bubble Wrap</a> <a href="{BASE}{BUBBLE_KANPUR}">Bubble Wrap Kanpur</a> <a href="{BASE}{BUBBLE_UNNAO}">Bubble Wrap Unnao</a> <a href="{BASE}{TAPE_PATH}">BOPP Tape Kanpur</a> <a href="{BASE}/blog/">Blog</a> <a href="{BASE}/about/">About Us</a></p></div></footer>
 <a class="btn fab" href="{wa_href}" rel="noopener" aria-label="Chat on WhatsApp">WhatsApp</a></body></html>'''
 
 
@@ -655,7 +656,7 @@ AREA_BODIES = {
 </ul>
 
 <h2>Citywide Coverage Across Kanpur Industrial &amp; Commercial Zones</h2>
-<p>Our active delivery network covers all major Kanpur belts directly from Ispat Nagar, including <a href="{BASE}{url("panki")}">Panki Industrial Area</a>, <a href="{BASE}{url("dada-nagar")}">Dada Nagar</a>, <a href="{BASE}{url("fazalganj")}">Fazalganj</a>, <a href="{BASE}{url("ratan-lal-nagar")}">Ratan Lal Nagar</a>, <a href="{BASE}{url("kidwai-nagar")}">Kidwai Nagar</a>, and <a href="{BASE}{url("shastri-nagar")}">Shastri Nagar</a>, alongside scheduled bulk orders for <a href="{BASE}{url("unnao")}">Unnao</a>. Review our full <a href="{BASE}{PARENT}">stretch film near me pickup &amp; delivery options</a>, pair outer wrap with <a href="{BASE}{BUBBLE_KANPUR}">protective bubble wrap rolls in Kanpur</a>, explore our <a href="{BASE}{JERRY_PATH}">bulk square HDPE jerry cans in Kanpur</a>, or read our <a href="{BASE}/blog/best-stretch-film-for-pallet-wrapping/">pallet wrapping film &amp; pallet film wrapper guide</a> before requesting today's rate.</p>
+<p>Our active delivery network covers all major Kanpur belts directly from Ispat Nagar, including <a href="{BASE}{url("panki")}">Panki Industrial Area</a>, <a href="{BASE}{url("dada-nagar")}">Dada Nagar</a>, <a href="{BASE}{url("fazalganj")}">Fazalganj</a>, <a href="{BASE}{url("ratan-lal-nagar")}">Ratan Lal Nagar</a>, <a href="{BASE}{url("kidwai-nagar")}">Kidwai Nagar</a>, and <a href="{BASE}{url("shastri-nagar")}">Shastri Nagar</a>, alongside scheduled bulk orders for <a href="{BASE}{url("unnao")}">Unnao</a>. Review our full <a href="{BASE}{PARENT}">stretch film near me pickup &amp; delivery options</a>, pair outer wrap with <a href="{BASE}{BUBBLE_KANPUR}">protective bubble wrap rolls in Kanpur</a>, add <a href="{BASE}{TAPE_PATH}">strong-gum self adhesive packing tape</a>, explore our <a href="{BASE}{JERRY_PATH}">bulk square HDPE jerry cans in Kanpur</a>, or read our <a href="{BASE}/blog/best-stretch-film-for-pallet-wrapping/">pallet wrapping film &amp; pallet film wrapper guide</a> before requesting today's rate.</p>
 
 <div class="cta-inline">
   <h3>Need Today's Wholesale Stretch Film Rate in Kanpur?</h3>
@@ -1545,6 +1546,9 @@ hbody = f'''<h2>Industrial Stretch Film Rolls Supplied Direct from Ispat Nagar, 
 <h2>Air Bubble Wrap Rolls for Kanpur &amp; Unnao Dispatch</h2>
 <p>Need protective inner cushioning for courier parcels, electronics, glassware, leather goods, or machinery spares? Choose your delivery city below for stocked wholesale rolls and direct Ispat Nagar pickup or highway loading:</p>
 <p><a class="btn" href="{BASE}{BUBBLE_HUB}" style="color:#0b2447">Explore Bubble Wrap Rolls &rarr;</a> <a class="btn" href="{BASE}{BUBBLE_KANPUR}" style="color:#0b2447;margin-left:8px">Kanpur Bubble Wrap</a> <a class="btn" href="{BASE}{BUBBLE_UNNAO}" style="color:#0b2447;margin-left:8px">Unnao Bubble Wrap</a></p>
+<h2>BOPP Self Adhesive Packing Tape in Kanpur</h2>
+<p>Seal corrugated cartons tightly in winter and dusty warehouse conditions with ready-stock brown and transparent 2-inch (48mm) and 3-inch (72mm) carton sealing rolls. GST billing and direct pickup at D-95 Ispat Nagar.</p>
+<p><a class="btn" href="{BASE}{TAPE_PATH}" style="color:#0b2447">Check BOPP Tape Bulk Rates &rarr;</a></p>
 <aside class="mela-promo" aria-label="Magh Mela 1 Litre Jerry Can Bulk Offer">
   <div>
     <span class="mp-kicker">Magh Mela Bulk Offer &bull; Starts 15th Jan</span>
@@ -2644,6 +2648,7 @@ BUBBLE_KANPUR_BODY = f'''<p>If you need a dependable <strong>bubble wrap roll su
     ("Order Urgent Factory-Gate Stretch Film", f"{BASE}{url('dada-nagar')}"),
     ("Compare Pallet Wrapping Film & Wrapper Prices", f"{BASE}{BLOG_SLUG}"),
     ("Check Wholesale HDPE Jerry Cans", f"{BASE}{JERRY_HUB}"),
+    ("Buy BOPP Self Adhesive Tape in Kanpur", f"{BASE}{TAPE_PATH}"),
 ])}
 
 <h2>Frequently Asked Questions: Kanpur Bubble Wrap Supply</h2>
@@ -2784,6 +2789,186 @@ write(
 )
 
 # ============================================================
+# 6D. BOPP TAPE BOFU PAGE: /services/bopp-tape-supplier-in-kanpur/
+#     (Conversion-SEO Master Bible: 4-slot KW, 400-500w BOFU,
+#      real stock photos, 2-2 combined relevant PASF FAQs)
+# ============================================================
+TAPE_IMG_URL = f"{DOMAIN}/assets/bopp-tape-supplier-kanpur.webp"
+TAPE_PRELOAD = f'<link rel="preload" as="image" href="{BASE}/assets/bopp-tape-supplier-kanpur.webp" imagesrcset="{BASE}/assets/bopp-tape-supplier-kanpur-480.webp 480w, {BASE}/assets/bopp-tape-supplier-kanpur.webp 960w" imagesizes="(max-width:760px) calc(100vw - 40px), 440px" fetchpriority="high">'
+TAPE_HERO_IMG = f'<img src="{BASE}/assets/bopp-tape-supplier-kanpur.webp" srcset="{BASE}/assets/bopp-tape-supplier-kanpur-480.webp 480w, {BASE}/assets/bopp-tape-supplier-kanpur.webp 960w" sizes="(max-width:760px) calc(100vw - 40px), 440px" width="960" height="640" alt="Transparent clear and brown BOPP self adhesive carton sealing packing tape rolls stacked in a warehouse" fetchpriority="high" decoding="async">'
+TAPE_WA = "https://wa.me/919140948445?text=Hello%20SAINI%20TRADERS%2C%20I%20need%20self%20adhesive%20BOPP%20packing%20tape%20rolls%20in%20Kanpur.%20Please%20share%20live%20micron%2C%20box%20packing%20and%20today%27s%20rate."
+TAPE_TITLE = "BOPP Tape Supplier in Kanpur | Bulk Rolls | SAINI TRADERS"
+TAPE_DESC = "BOPP tape supplier in Kanpur with ready brown & clear self adhesive packing rolls. GST billing, pickup (9 AM-8 PM) & bulk rates. Call 09140948445."
+TAPE_H1 = "BOPP Tape Supplier in Kanpur: Strong-Gum Bulk Rolls"
+
+TAPE_FAQS = [
+    (
+        "What is the BOPP tape price for a 2 inch (48mm) self adhesive tape roll?",
+        "Rates shift with daily polymer cost, total micron thickness (38 to 50 micron), roll length (65m or 100m), adhesive type, and carton quantity. Message your required box count on WhatsApp (09140948445) for today's live wholesale quote on 2 inch self adhesive tape rolls.",
+    ),
+    (
+        "What is the BOPP tape full form and its main carton sealing uses?",
+        "BOPP stands for Biaxially Oriented Polypropylene, a strong stretched plastic film coated with pressure-sensitive gum. It is used daily for corrugated box sealing, e-commerce courier dispatch, export master cartons, warehouse storage, and bundled parcels.",
+    ),
+    (
+        "What is the BOPP tape HSN code and GST rate for bulk invoices?",
+        "Standard self adhesive packing rolls up to 20 cm width use HSN code 3919 10 00 (jumbo or master rolls over 20 cm use 3919 90 90) and attract 18% GST in India. Every bulk order includes a clean GST tax invoice.",
+    ),
+    (
+        "Looking for a heavy duty self adhesive tape source or factory stock near me?",
+        "We operate as a local wholesale stockist and packaging trader at D-95 Ispat Nagar, Kanpur (not a factory plant). You can inspect roll grip, width, and length in person between 9 AM and 8 PM before loading standard or heavy-duty carton sealing rolls.",
+    ),
+    (
+        "Do you dispatch self adhesive tape bulk rolls near Lucknow, across Uttar Pradesh, and India?",
+        "Yes. We serve Kanpur factories locally and coordinate planned bulk highway dispatches toward Unnao, the Kanpur-Lucknow corridor, and nearby Uttar Pradesh industrial belts. Share your city and carton count for honest freight terms before ordering.",
+    ),
+]
+tape_faq_html = "".join(f'<div class="faq-card"><h3>{q}</h3><p>{a}</p></div>' for q, a in TAPE_FAQS)
+
+TAPE_FORM_JS = r'''<script>(f=>{if(!f)return;let s=f.tpS,M="Name,Spec,Qty,Area,Phone".split(","),n=e=>e.nextElementSibling,c=(k,i)=>{let e=f[k],v=e.value.trim();if(i==4)v=/^(?:91|0)?([6-9]\d{9})$/.exec(v.replace(/\D/g,""))?.[1]||"";e.setAttribute("aria-invalid",!v);return n(e).textContent=v?"":i==4?"10-digit mobile":"Required",v};M.map((k,i)=>f[k].oninput=()=>n(f[k]).textContent&&c(k,i));f.onsubmit=e=>{e.preventDefault();let v=M.map(c),b=v.indexOf("");s.className="offer-status is-"+(~b?"err":"ok");if(~b)return s.textContent="Fix errors",f[M[b]].focus();let u="https://wa.me/919140948445?text="+encodeURIComponent("BOPP Tape\n"+M.map((k,i)=>k+": "+v[i]).join("\n")),w=open(u,"_blank");s.innerHTML=`<a href="${u}">Open WhatsApp</a>`;w?w.opener=null:location.href=u}})(document.forms["tape-quote-form"])</script>'''
+
+TAPE_BODY = f'''<p>BOPP tape supplier in Kanpur? Get ready-stock brown and transparent carton sealing rolls from <a href="{BASE}{ABOUT_PATH}">SAINI TRADERS</a> at D-95 Ispat Nagar. Pick up urgently between 9 AM and 8 PM or book bulk boxes with GST billing.</p>
+<div class="trust-bar">Direct Ispat Nagar Stock &nbsp;|&nbsp; Strong-Gum Winter &amp; Dust Grip &nbsp;|&nbsp; HSN 3919 10 00 GST Invoice &nbsp;|&nbsp; Easy Batch Replacement</div>
+
+<h2>Real Stock From Our Kanpur Godown</h2>
+<p>Check the clear finish, tight winding, and ready box packs before loading your vehicle:</p>
+<div class="grid" style="margin:14px 0 22px">
+  <figure class="feat-img" style="margin:0">
+    <img src="{BASE}/assets/bopp-tape-stock-carton.webp" width="600" height="1067" loading="lazy" decoding="async" style="aspect-ratio:4/3;object-fit:cover" alt="Ready stock carton of clear self adhesive BOPP packing tape rolls at SAINI TRADERS Kanpur">
+    <figcaption>Fresh master-carton stock of 2-inch transparent self adhesive packing tape rolls ready for pickup.</figcaption>
+  </figure>
+  <figure class="feat-img" style="margin:0">
+    <img src="{BASE}/assets/bopp-tape-rolls-ready-stock.webp" width="600" height="1068" loading="lazy" decoding="async" style="aspect-ratio:4/3;object-fit:cover" alt="Stacked transparent BOPP carton sealing tape rolls in sleeve pack at Ispat Nagar Kanpur">
+    <figcaption>Clear sleeve-packed carton sealing rolls checked for uniform width and clean unwinding.</figcaption>
+  </figure>
+</div>
+
+<h2>Who Orders Carton Sealing Rolls Here</h2>
+<ul class="clean">
+  <li><strong>Panki, Dada Nagar &amp; Fazalganj factories:</strong> Heavy 3-ply and 5-ply master boxes that need steady winter and dust grip.</li>
+  <li><strong>E-commerce &amp; courier counters:</strong> Fast-dispensing 48mm (2 inch) clear and brown rolls for daily parcel tables.</li>
+  <li><strong>Transport Nagar &amp; Unnao highway units:</strong> Wider 72mm (3 inch) rolls and clubbed loads along the Kanpur-Lucknow belt.</li>
+  <li><strong>Shops in Ratan Lal, Kidwai &amp; Shastri Nagar:</strong> Single sleeves or full master boxes collected directly without waiting days.</li>
+</ul>
+
+<h2>Quick Spec Reference (Verify Live Batch on Call)</h2>
+<div class="tbl-wrap">
+  <table class="cmp">
+    <thead>
+      <tr><th>Spec Parameter</th><th>Common Stocked Options</th><th>Buyer Check Before Ordering</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Colors &amp; Finish</strong></td><td>Transparent (Clear) &amp; Brown</td><td>Confirm colored or custom options on call</td></tr>
+      <tr><td><strong>Width</strong></td><td>48mm (2 inch) standard, 72mm (3 inch) wide</td><td>Match flap width to carton size</td></tr>
+      <tr><td><strong>Total Micron</strong></td><td>38-50 micron reference (film + gum)</td><td>Confirm live batch breakdown before loading</td></tr>
+      <tr><td><strong>Roll Length</strong></td><td>65m &amp; 100m commercial rolls</td><td>Verify exact meterage per box</td></tr>
+      <tr><td><strong>Adhesive &amp; Grip</strong></td><td>Water-based acrylic &amp; hot-melt options</td><td>Acrylic suits hot godowns; hot-melt grabs dusty boxes fast</td></tr>
+    </tbody>
+  </table>
+</div>
+
+{bw_cta_strip("clb-tape", [
+    ("Buy Stretch Film Near You", f"{BASE}{PARENT}"),
+    ("Buy Bulk Stretch Film at Latest Wholesale Price", f"{BASE}{url('kanpur')}"),
+    ("Buy Bubble Wrap Rolls in Kanpur", f"{BASE}{BUBBLE_KANPUR}"),
+    ("Check Wholesale HDPE Jerry Cans", f"{BASE}{JERRY_HUB}"),
+])}
+
+<h2>Frequently Asked Questions</h2>
+{tape_faq_html}
+
+<section id="tape-quote" aria-labelledby="tq-h">
+  <h2 id="tq-h">Get Today&rsquo;s Bulk Rate on WhatsApp</h2>
+  <p>Share your roll size, box count, and area for instant live stock confirmation. If a supplied box fails to match agreed specs, we arrange straightforward replacement.</p>
+  <div class="eligibility-grid">
+    <form class="offer-box" id="tape-quote-form" novalidate aria-describedby="tpS">
+      <h3>Request Self Adhesive Tape Quote</h3>
+      <p class="offer-sub">Direct Kanpur stock &bull; GST bill (HSN 3919 10 00) &bull; 9 AM to 8 PM</p>
+      <output id="tpS" class="offer-status" role="status" aria-live="polite"></output>
+      <div class="offer-row">
+        <div class="offer-field">
+          <label for="tpName">Name / Company <span class="req" aria-hidden="true">*</span></label>
+          <input id="tpName" name="Name" type="text" autocomplete="organization" placeholder="e.g. Verma Traders" required aria-required="true" aria-describedby="err-tpName">
+          <span class="field-err" id="err-tpName" aria-live="polite"></span>
+        </div>
+        <div class="offer-field">
+          <label for="tpSpec">Color / Width / Length <span class="req" aria-hidden="true">*</span></label>
+          <select id="tpSpec" name="Spec" required aria-required="true" aria-describedby="err-tpSpec">
+            <option value="">Select tape spec</option>
+            <option value="Transparent 2 inch (48mm)">Transparent 2 inch (48mm)</option>
+            <option value="Brown 2 inch (48mm)">Brown 2 inch (48mm)</option>
+            <option value="Transparent / Brown 3 inch (72mm)">Transparent / Brown 3 inch (72mm)</option>
+            <option value="Mixed / Heavy-Duty Batch">Mixed / Heavy-Duty Batch</option>
+          </select>
+          <span class="field-err" id="err-tpSpec" aria-live="polite"></span>
+        </div>
+      </div>
+      <div class="offer-row">
+        <div class="offer-field">
+          <label for="tpQty">Quantity (Rolls / Boxes) <span class="req" aria-hidden="true">*</span></label>
+          <input id="tpQty" name="Qty" type="text" placeholder="e.g. 2 boxes or 100 rolls" required aria-required="true" aria-describedby="err-tpQty">
+          <span class="field-err" id="err-tpQty" aria-live="polite"></span>
+        </div>
+        <div class="offer-field">
+          <label for="tpArea">Delivery City / Area <span class="req" aria-hidden="true">*</span></label>
+          <input id="tpArea" name="Area" type="text" autocomplete="address-level2" placeholder="e.g. Dada Nagar, Unnao, Lucknow road" required aria-required="true" aria-describedby="err-tpArea">
+          <span class="field-err" id="err-tpArea" aria-live="polite"></span>
+        </div>
+      </div>
+      <div class="offer-field">
+        <label for="tpPhone">Mobile Number <span class="req" aria-hidden="true">*</span></label>
+        <input id="tpPhone" name="Phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="16" placeholder="10-digit mobile number" required aria-required="true" aria-describedby="err-tpPhone">
+        <span class="field-err" id="err-tpPhone" aria-live="polite"></span>
+      </div>
+      <button type="submit" class="btn offer-submit">Get Live Tape Rate on WhatsApp</button>
+      <p class="offer-note">Call direct: <a href="tel:+919140948445">09140948445</a> / <a href="tel:+917786843061">07786843061</a></p>
+    </form>
+    <aside class="qr-card" aria-label="Direct Call and WhatsApp Support">
+      <h3>Quick Order Desk</h3>
+      <p>Scan QR to check live micron stock and pickup timing at Ispat Nagar.</p>
+      <a href="{TAPE_WA}" rel="noopener" aria-label="WhatsApp Now QR Code">
+        <img src="{BASE}/assets/whatsapp-qr-saini-traders.webp" width="220" height="220" loading="lazy" decoding="async" alt="Scannable WhatsApp QR code for SAINI TRADERS 09140948445">
+      </a>
+      <a class="btn" href="tel:+919140948445">Call 09140948445</a>
+      <a class="btn o" href="{TAPE_WA}" rel="noopener">WhatsApp Now</a>
+    </aside>
+  </div>
+</section>''' + TAPE_FORM_JS
+
+write(
+    TAPE_PATH,
+    page(
+        TAPE_PATH,
+        TAPE_TITLE,
+        TAPE_DESC,
+        TAPE_H1,
+        "Ready-stock brown and transparent carton sealing rolls at D-95 Ispat Nagar, Kanpur. GST billing (HSN 3919 10 00), walk-in pickup (9 AM-8 PM) &amp; bulk dispatch.",
+        TAPE_BODY,
+        [("Home", "/"), ("BOPP Tape", TAPE_PATH)],
+        faqs=TAPE_FAQS,
+        hero_img=TAPE_HERO_IMG,
+        og_image=TAPE_IMG_URL,
+        wa_msg=TAPE_WA,
+        preload_hero=TAPE_PRELOAD,
+        product_service={
+            "service_only": True,
+            "service_name": "BOPP Self Adhesive Packing Tape Supply in Kanpur",
+            "service_type": "Industrial Packing Tape Wholesale Supply",
+            "service_description": "Local wholesale supply of brown and transparent self adhesive BOPP carton sealing tape rolls in 48mm (2 inch) and 72mm (3 inch) widths from D-95 Ispat Nagar, Kanpur with HSN 3919 10 00 GST billing and regional dispatch toward Unnao and Lucknow.",
+            "service_areas": [
+                {"@type": "City", "name": "Kanpur"},
+                {"@type": "Place", "name": "Panki, Kanpur"},
+                {"@type": "Place", "name": "Dada Nagar, Kanpur"},
+                {"@type": "Place", "name": "Fazalganj, Kanpur"},
+                {"@type": "City", "name": "Unnao"},
+                {"@type": "City", "name": "Lucknow"},
+            ],
+            "url": f"{DOMAIN}{TAPE_PATH}",
+        },
+    ),
+)
+
+# ============================================================
 # 7. BRANDED 404 PAGE: /404.html
 # ============================================================
 body_404 = f'''<h2>Page Not Found (404)</h2>
@@ -2795,6 +2980,7 @@ body_404 = f'''<h2>Page Not Found (404)</h2>
   <div class="card"><h3><a href="{BASE}{JERRY_PATH}">Plastic Jerry Cans (Kanpur)</a></h3><p>HDPE rectangular plastic jerry cans &amp; bulk wholesale supply in Kanpur.</p></div>
   <div class="card"><h3><a href="{BASE}{MELA_PATH}">1L Jerry Can (Prayagraj)</a></h3><p>1 Litre / 1 Kg HDPE jerry cans in bulk for Prayagraj &amp; Magh Mela.</p></div>
   <div class="card"><h3><a href="{BASE}{BUBBLE_HUB}">Bubble Wrap Rolls</a></h3><p>Protective air bubble cushioning rolls for Kanpur &amp; Unnao bulk dispatch.</p></div>
+  <div class="card"><h3><a href="{BASE}{TAPE_PATH}">BOPP Tape Kanpur</a></h3><p>Strong-gum brown &amp; transparent self adhesive carton sealing rolls.</p></div>
   <div class="card"><h3><a href="{BASE}{ABOUT_PATH}">About SAINI TRADERS</a></h3><p>Meet owner Sujeet Saini &amp; our quality, pricing, and easy-return standards.</p></div>
 </div>'''
 
@@ -2823,6 +3009,7 @@ sitemap_urls = [
     BUBBLE_HUB,
     BUBBLE_KANPUR,
     BUBBLE_UNNAO,
+    TAPE_PATH,
 ] + [url(l["slug"]) for l in LOCS] + [
     BLOG_INDEX,
     BLOG_SLUG,
@@ -2839,6 +3026,7 @@ LASTMOD_BY_URL = {
     BUBBLE_HUB: "2026-12-24",
     BUBBLE_KANPUR: "2026-12-24",
     BUBBLE_UNNAO: "2026-12-24",
+    TAPE_PATH: "2026-12-29",
     BLOG_INDEX: "2026-12-03",
     BLOG_SLUG: "2026-12-20",
     JERRY_BLOG_SLUG: "2026-12-20",
