@@ -18,7 +18,8 @@ BUBBLE_HUB = "/bubble-wrap/"
 BUBBLE_KANPUR = "/bubble-wrap/bubble-wrap-roll-supplier-in-kanpur/"
 BUBBLE_UNNAO = "/bubble-wrap/bubble-wrap-roll-supplier-in-unnao/"
 TAPE_PATH = "/services/bopp-tape-supplier-in-kanpur/"
-LASTMOD = "2026-12-29"
+PALLET_PATH = "/services/pallet-wrapping-film-kanpur/"
+LASTMOD = "2026-12-31"
 
 CSS = """:root{--n:#0b2447;--n2:#16365f;--g:#d4a72c;--bg:#fff;--s:#f3f6fa;--t:#1b2433;--m:#55627a;--l:#dbe3ee;--link:#0b57d0;--link-h:#0842a0;--err:#b42318;--err-bg:#fef3f2;--err-bd:#f04438;--ok:#0f6b3a;--ok-bg:#ecfdf3}
 @media(prefers-color-scheme:dark){:root{--bg:#0a1424;--s:#102038;--t:#e8eef8;--m:#a9b7cc;--l:#223555;--n:#e8eef8;--n2:#cfdcf0;--link:#ffd166;--link-h:#ffe08a;--err:#ffb4ab;--err-bg:#2a1215;--err-bd:#f97066;--ok:#6ce9a6;--ok-bg:#0d291c}.hero,.cta,.mela-promo,.cta-links-box{--n:#0b2447;--n2:#16365f}}
@@ -495,6 +496,8 @@ CLARITY_HEAD = """<!-- Clarity tracking code for https://packagingtraders.in/ --
     })(window, document, "clarity", "script", "1012783473b");
 </script>"""
 
+LEAD_TRACK_JS = '<script>(function(){window.dataLayer=window.dataLayer||[];document.addEventListener("click",function(e){var a=e.target&&e.target.closest?e.target.closest("a"):null;if(!a)return;var h=a.getAttribute("href")||"";if(/^tel:/i.test(h)){window.dataLayer.push({event:"call_click",phone:h.replace(/^tel:/i,""),page_path:location.pathname})}else if(/wa\\.me\\//i.test(h)){window.dataLayer.push({event:"wa_link_click",link_url:h,page_path:location.pathname})}},true)})();</script>'
+
 
 def page(path, title, desc, h1, lead, body, trail, faqs=None, hero_img=None, og_image=None, og_type="website", article=None, robots=None, about_page=None, product_service=None, wa_msg=None, include_founder=True, hero_top="", hero_extra="", hero_ctas=None, preload_hero="", collection_page=None):
     bc = " &rsaquo; ".join(f'<a href="{BASE}{u}">{n}</a>' if i < len(trail) - 1 else n for i, (n, u) in enumerate(trail))
@@ -529,14 +532,14 @@ def page(path, title, desc, h1, lead, body, trail, faqs=None, hero_img=None, og_
 {CLARITY_HEAD}
 {ld}</head><body>
 {GTM_BODY}
-<header><div class="w bar"><a class="logo" href="{BASE}/"><img src="{BASE}/assets/logo.webp" width="40" height="40" decoding="async" alt="SAINI TRADERS logo"><span>SAINI <b>TRADERS</b></span></a><nav aria-label="Main"><a href="{BASE}{PARENT}">Stretch Film</a><a href="{BASE}{JERRY_HUB}">Jerry Cans</a><a href="{BASE}{BUBBLE_HUB}">Bubble Wrap</a><a href="{BASE}{TAPE_PATH}">BOPP Tape</a><a href="{BASE}{url("kanpur")}">Kanpur</a><a href="{BASE}/blog/">Blog</a><a href="{BASE}/about/">About</a><a href="#contact">Contact</a></nav></div></header>
+<header><div class="w bar"><a class="logo" href="{BASE}/"><img src="{BASE}/assets/logo.webp" width="40" height="40" decoding="async" alt="SAINI TRADERS logo"><span>SAINI <b>TRADERS</b></span></a><nav aria-label="Main"><a href="{BASE}{PARENT}">Stretch Film</a><a href="{BASE}{PALLET_PATH}">Pallet Wrap</a><a href="{BASE}{BUBBLE_HUB}">Bubble Wrap</a><a href="{BASE}{TAPE_PATH}">BOPP Tape</a><a href="{BASE}{JERRY_HUB}">Jerry Cans</a><a href="{BASE}/blog/">Blog</a><a href="{BASE}/about/">About</a><a href="#contact">Contact</a></nav></div></header>
 {crumb}
 <section class="hero"><div class="w"><div>{hero_top}<h1>{h1}</h1><p>{lead}</p>{hero_extra}{cta_html}</div><div>{img_tag}</div></div></section>
 <main class="w">{body}</main>
 <section class="cta" id="contact"><div class="w"><h2>Contact {NAME}</h2><p>{ADDR}<br>Open Monday to Sunday, 9:00 AM to 8:00 PM</p><p>Phone: <a href="tel:+919140948445">09140948445</a> / <a href="tel:+917786843061">07786843061</a></p><a class="btn" href="{wa_href}" rel="noopener">Chat on WhatsApp</a> <a class="btn o" href="{DIR}" rel="noopener">Get directions</a> <a class="btn o" href="{GBP}" rel="noopener">View on Google Maps</a></div></section>
 <div class="w" style="padding-top:24px"><iframe class="map" width="1040" height="320" title="SAINI TRADERS location map, Ispat Nagar, Kanpur" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="{EMBED}"></iframe></div>
-<footer><div class="w"><p><strong>{NAME}</strong> (packagingtraders.in), Industrial Stretch Film, Bubble Wrap, BOPP Tape &amp; Plastic Jerry Can Supplier, Ispat Nagar, Kanpur.</p><p>{locs} <a href="{BASE}{JERRY_HUB}">Jerry Cans</a> <a href="{BASE}{JERRY_PATH}">Jerry Cans Kanpur</a> <a href="{BASE}{MELA_PATH}">1L Jerry Can Prayagraj</a> <a href="{BASE}{BUBBLE_HUB}">Bubble Wrap</a> <a href="{BASE}{BUBBLE_KANPUR}">Bubble Wrap Kanpur</a> <a href="{BASE}{BUBBLE_UNNAO}">Bubble Wrap Unnao</a> <a href="{BASE}{TAPE_PATH}">BOPP Tape Kanpur</a> <a href="{BASE}/blog/">Blog</a> <a href="{BASE}/about/">About Us</a></p></div></footer>
-<a class="btn fab" href="{wa_href}" rel="noopener" aria-label="Chat on WhatsApp">WhatsApp</a></body></html>'''
+<footer><div class="w"><p><strong>{NAME}</strong> (packagingtraders.in), Industrial Stretch Film, Pallet Wrapping, Bubble Wrap, BOPP Tape &amp; Plastic Jerry Can Supplier, Ispat Nagar, Kanpur.</p><p>{locs} <a href="{BASE}{PALLET_PATH}">Pallet Wrapping Film</a> <a href="{BASE}{BUBBLE_HUB}">Bubble Wrap</a> <a href="{BASE}{BUBBLE_KANPUR}">Bubble Wrap Kanpur</a> <a href="{BASE}{BUBBLE_UNNAO}">Bubble Wrap Unnao</a> <a href="{BASE}{TAPE_PATH}">BOPP Tape Kanpur</a> <a href="{BASE}{JERRY_HUB}">Jerry Cans</a> <a href="{BASE}{JERRY_PATH}">Jerry Cans Kanpur</a> <a href="{BASE}{MELA_PATH}">1L Jerry Can Prayagraj</a> <a href="{BASE}/blog/">Blog</a> <a href="{BASE}/about/">About Us</a></p></div></footer>
+<a class="btn fab" href="{wa_href}" rel="noopener" aria-label="Chat on WhatsApp">WhatsApp</a>{LEAD_TRACK_JS}</body></html>'''
 
 
 def faq(items):
@@ -1035,8 +1038,8 @@ BLOG_BODY = f'''<div class="blog-meta">
   <span><strong>Updated:</strong> November 25, 2026</span>
 </div>
 
-<p>Selecting the right <strong>pallet wrapping film</strong> (whether you run a manual dispenser or an automatic <strong>pallet film wrapper</strong>) is the simplest way to stop loose cartons, shifting loads, and torn wrap during transit. Choosing the wrong roll width or micron also wastes film and raises packing cost per pallet.</p>
-<p>This practical buyer's guide explains how to pick the best <strong>pallet wrapping film</strong> and machine-ready stretch wrap for factories, warehouses, and logistics teams in <a href="{BASE}{url("kanpur")}">Kanpur</a>, <a href="{BASE}{url("dada-nagar")}">Dada Nagar</a>, and <a href="{BASE}{url("panki")}">Panki</a>. Whether you wrap 5 cartons by hand or 50 pallets on a turntable wrapper, compare material grade, micron thickness, net roll weight, and real cost per kg below.</p>
+<p>Selecting the right <strong>hand vs machine stretch film</strong> for your pallets (manual dispenser or turntable wrapper) is the simplest way to stop loose cartons, shifting loads, and torn wrap during transit. Need ready rolls today? Order directly from our <a href="{BASE}{PALLET_PATH}">pallet wrapping film supplier page in Kanpur</a>.</p>
+<p>This comparison guide explains how factories, warehouses, and logistics teams in <a href="{BASE}{url("kanpur")}">Kanpur</a>, <a href="{BASE}{url("dada-nagar")}">Dada Nagar</a>, and <a href="{BASE}{url("panki")}">Panki</a> compare micron thickness, net roll weight, and real cost per kg before buying.</p>
 
 <h2>Common Problems Businesses Face During Pallet Wrapping</h2>
 <p>Pallet wrapping may look simple, but using the wrong film or wrapping method can create several packaging problems. Understanding these issues helps businesses choose a more suitable packaging solution.</p>
@@ -1244,28 +1247,28 @@ BLOG_BODY = f'''<div class="blog-meta">
 <div class="cta-inline">
   <h3>Need Stretch Film for Pallet Wrapping or Bulk Packaging?</h3>
   <p>Contact <strong>SAINI TRADERS</strong> today to discuss your requirements, explore available hand-grade &amp; machine-grade stretch film options, and request a direct wholesale quotation for your next order.</p>
-  <a class="btn" href="{WA_MSG}" rel="noopener">Request Bulk Quotation on WhatsApp</a>
+  <a class="btn" href="{BASE}{PALLET_PATH}">Order Pallet Wrapping Film Rolls</a>
+  <a class="btn o" href="{WA_MSG}" rel="noopener">Request Quote on WhatsApp</a>
   <a class="btn o" href="tel:+919140948445">Call 09140948445</a>
-  <a class="btn o" href="{BASE}{PARENT}">View Complete Stretch Film Range</a>
 </div>'''
 
 write(
     BLOG_SLUG,
     page(
         BLOG_SLUG,
-        "Pallet Wrapping Film & Wrapper Guide: Hand vs Machine",
-        "Compare pallet wrapping film & pallet film wrapper rolls: micron thickness, hand vs machine grade, net weight & price per kg. Complete guide by SAINI TRADERS.",
-        "Pallet Wrapping Film & Pallet Film Wrapper: Complete Buyer's Guide",
-        "Pick the right pallet wrapping film and pallet film wrapper rolls, compare microns and price per kg, and stop transit damage with SAINI TRADERS.",
+        "Hand vs Machine Stretch Film Guide: Microns & Cost",
+        "Compare hand vs machine stretch film for pallets: micron thickness, core weight, wrapping cost per kg & load tips. Buying guide by SAINI TRADERS, Kanpur.",
+        "Hand vs Machine Stretch Film: Complete Pallet Guide",
+        "Compare hand and machine stretch film grades, micron thickness, and real cost per kg to reduce wrap waste on every pallet.",
         BLOG_BODY,
-        [("Home", "/"), ("Blog", BLOG_INDEX), ("Pallet Wrapping Film Guide", BLOG_SLUG)],
+        [("Home", "/"), ("Blog", BLOG_INDEX), ("Hand vs Machine Stretch Film Guide", BLOG_SLUG)],
         faqs=BLOG_FAQS,
         hero_img=BLOG_HERO_TAG,
         og_image=BLOG_IMG,
         og_type="article",
         article={
-            "headline": "Pallet Wrapping Film & Pallet Film Wrapper: Complete Buyer's Guide",
-            "description": "Compare pallet wrapping film & pallet film wrapper rolls: micron thickness, hand vs machine grade, net weight & price per kg. Complete guide by SAINI TRADERS.",
+            "headline": "Hand vs Machine Stretch Film: Complete Pallet Guide",
+            "description": "Compare hand vs machine stretch film for pallets: micron thickness, core weight, wrapping cost per kg & load tips. Buying guide by SAINI TRADERS, Kanpur.",
             "image": BLOG_IMG,
             "url": f"{DOMAIN}{BLOG_SLUG}",
             "datePublished": "2026-11-21",
@@ -1558,8 +1561,8 @@ hbody = f'''<h2>Industrial Stretch Film Rolls Supplied Direct from Ispat Nagar, 
 </div>
 
 <h2>HDPE Plastic Jerry Cans for Industrial &amp; Commercial Packaging</h2>
-<p>Alongside stretch film rolls, SAINI TRADERS also supplies durable, rectangular <strong>HDPE plastic jerry cans in Kanpur</strong> with integrated handles and secure screw-neck caps for chemicals, oils, industrial liquids, and commercial bulk storage. Need pallet-level load security? Read our <a href="{BASE}{BLOG_SLUG}">pallet wrapping film &amp; pallet film wrapper guide</a>.</p>
-<p><a class="btn" href="{BASE}{JERRY_HUB}" style="color:#0b2447">Explore All Plastic Jerry Cans &rarr;</a> <a class="btn" href="{BASE}{JERRY_PATH}" style="color:#0b2447;margin-left:8px">Bulk Square HDPE Jerry Cans</a></p>
+<p>Alongside stretch film rolls, SAINI TRADERS also supplies durable, rectangular <strong>HDPE plastic jerry cans in Kanpur</strong> with integrated handles and secure screw-neck caps for chemicals, oils, industrial liquids, and commercial bulk storage. Need dedicated hand or machine pallet rolls? Order direct from our <a href="{BASE}{PALLET_PATH}">pallet wrapping film rolls in Kanpur</a> page or compare specs in our <a href="{BASE}{BLOG_SLUG}">hand vs machine stretch film guide</a>.</p>
+<p><a class="btn" href="{BASE}{PALLET_PATH}" style="color:#0b2447">Pallet Wrapping Film Rolls &rarr;</a> <a class="btn" href="{BASE}{JERRY_HUB}" style="color:#0b2447;margin-left:8px">Explore Plastic Jerry Cans</a></p>
 <h2>Air Bubble Wrap Rolls for Kanpur &amp; Unnao Dispatch</h2>
 <p>Need protective inner cushioning for courier parcels, electronics, glassware, leather goods, or machinery spares? Choose your delivery city below for stocked wholesale rolls and direct Ispat Nagar pickup or highway loading:</p>
 <p><a class="btn" href="{BASE}{BUBBLE_HUB}" style="color:#0b2447">Explore Bubble Wrap Rolls &rarr;</a> <a class="btn" href="{BASE}{BUBBLE_KANPUR}" style="color:#0b2447;margin-left:8px">Kanpur Bubble Wrap</a> <a class="btn" href="{BASE}{BUBBLE_UNNAO}" style="color:#0b2447;margin-left:8px">Unnao Bubble Wrap</a></p>
@@ -1619,8 +1622,8 @@ write(
     "/",
     page(
         "/",
-        "Stretch Film Roll Supplier in Kanpur: Direct Rate & Stock",
-        "Trusted stretch film roll supplier in Kanpur (Ispat Nagar). Hand & machine pallet wrap, declared net weight, GST bills & fast dispatch. WhatsApp for rate.",
+        "Stretch Film Roll Supplier in Kanpur | Net Weight & Rate",
+        "Stretch film roll supplier in Kanpur (Ispat Nagar). Hand & machine pallet wrap, declared net weight, GST bills & same-day dispatch. Call 09140948445.",
         "Stretch Film Roll Supplier in Kanpur",
         "Direct wholesale stretch film rolls (hand-grade, machine-grade, transparent & black) with declared net weight and fast dispatch across Kanpur & Unnao.",
         hbody,
@@ -2052,6 +2055,7 @@ document.getElementById("jerryQuoteForm").addEventListener("submit", function(e)
     + "Required Quantity: " + encodeURIComponent(qty) + "%0A"
     + "Delivery Location: " + encodeURIComponent(loc);
   if (note) msg += "%0ADetails: " + encodeURIComponent(note);
+  (window.dataLayer=window.dataLayer||[]).push({{event:"quote_form_submit",product:"jerry_can_kanpur",page_path:location.pathname}});
   window.open("https://wa.me/919140948445?text=" + msg, "_blank", "noopener");
 }});
 </script>'''
@@ -2142,7 +2146,7 @@ mela_faq_html = "".join(
 )
 
 MELA_FORM_JS = r'''<script>
-(function(){var f=document.getElementById("melaOfferForm");if(!f)return;var s=document.getElementById("offerFormStatus"),fs=[["moCompany","Enter Company, Shop, or Sanstha name."],["moBuyer","Enter buyer name."],["moArea","Select delivery area."],["moQty","Select required quantity."],["moPurpose","Select filling purpose."],["moPhone","Enter a valid 10-digit Indian mobile number."]];function err(el,m){var e=document.getElementById("err-"+el.id);if(m){el.setAttribute("aria-invalid","true");if(e)e.textContent=m}else{el.removeAttribute("aria-invalid");if(e)e.textContent=""}}function chk(x){var el=document.getElementById(x[0]),v=el.value.trim();if(!v){err(el,x[1]);return null}if(x[0]==="moPhone"){var d=v.replace(/\D/g,"").replace(/^(?:91|0)(?=\d{10}$)/,"");if(!/^[6-9]\d{9}$/.test(d)){err(el,x[1]);return null}err(el,"");return d}err(el,"");return v}fs.forEach(function(x){var el=document.getElementById(x[0]);el.addEventListener(el.tagName==="SELECT"?"change":"input",function(){if(el.getAttribute("aria-invalid")==="true")chk(x)})});f.addEventListener("submit",function(e){e.preventDefault();var vals={},bad=null;fs.forEach(function(x){var r=chk(x);if(r===null&&!bad)bad=document.getElementById(x[0]);vals[x[0]]=r});if(bad){s.className="offer-status is-err";s.textContent="Please fix the highlighted fields to unlock your WhatsApp bulk offer.";bad.focus();return}var u="https://wa.me/919140948445?text="+encodeURIComponent(["Hello SAINI TRADERS, I want to check Magh Mela bulk offer & stock eligibility for 1 Litre HDPE Jerry Cans:","Company / Shop / Sanstha: "+vals.moCompany,"Buyer Name: "+vals.moBuyer,"Delivery Area: "+vals.moArea,"Required Quantity: "+vals.moQty,"Purpose: "+vals.moPurpose,"Mobile Number: +91 "+vals.moPhone].join("\n"));s.className="offer-status is-ok";s.textContent="Verified! Opening WhatsApp with your pre-filled bulk quote request...";var w=window.open(u,"_blank","noopener,noreferrer");if(!w||w.closed||typeof w.closed==="undefined")location.href=u})})();
+(function(){var f=document.getElementById("melaOfferForm");if(!f)return;var s=document.getElementById("offerFormStatus"),fs=[["moCompany","Enter Company, Shop, or Sanstha name."],["moBuyer","Enter buyer name."],["moArea","Select delivery area."],["moQty","Select required quantity."],["moPurpose","Select filling purpose."],["moPhone","Enter a valid 10-digit Indian mobile number."]];function err(el,m){var e=document.getElementById("err-"+el.id);if(m){el.setAttribute("aria-invalid","true");if(e)e.textContent=m}else{el.removeAttribute("aria-invalid");if(e)e.textContent=""}}function chk(x){var el=document.getElementById(x[0]),v=el.value.trim();if(!v){err(el,x[1]);return null}if(x[0]==="moPhone"){var d=v.replace(/\D/g,"").replace(/^(?:91|0)(?=\d{10}$)/,"");if(!/^[6-9]\d{9}$/.test(d)){err(el,x[1]);return null}err(el,"");return d}err(el,"");return v}fs.forEach(function(x){var el=document.getElementById(x[0]);el.addEventListener(el.tagName==="SELECT"?"change":"input",function(){if(el.getAttribute("aria-invalid")==="true")chk(x)})});f.addEventListener("submit",function(e){e.preventDefault();var vals={},bad=null;fs.forEach(function(x){var r=chk(x);if(r===null&&!bad)bad=document.getElementById(x[0]);vals[x[0]]=r});if(bad){s.className="offer-status is-err";s.textContent="Please fix the highlighted fields to unlock your WhatsApp bulk offer.";bad.focus();return}var u="https://wa.me/919140948445?text="+encodeURIComponent(["Hello SAINI TRADERS, I want to check Magh Mela bulk offer & stock eligibility for 1 Litre HDPE Jerry Cans:","Company / Shop / Sanstha: "+vals.moCompany,"Buyer Name: "+vals.moBuyer,"Delivery Area: "+vals.moArea,"Required Quantity: "+vals.moQty,"Purpose: "+vals.moPurpose,"Mobile Number: +91 "+vals.moPhone].join("\n"));s.className="offer-status is-ok";s.textContent="Verified! Opening WhatsApp with your pre-filled bulk quote request...";(window.dataLayer=window.dataLayer||[]).push({event:"quote_form_submit",product:"jerry_can_1l_prayagraj",page_path:location.pathname});var w=window.open(u,"_blank","noopener,noreferrer");if(!w||w.closed||typeof w.closed==="undefined")location.href=u})})();
 </script>'''
 
 MELA_BODY = f'''<section id="bulk-offer-form" aria-labelledby="bulk-offer-heading">
@@ -2404,7 +2408,7 @@ BW_WA_HUB = "https://wa.me/919140948445?text=Hello%20SAINI%20TRADERS%2C%20I%20ne
 BW_WA_KANPUR = "https://wa.me/919140948445?text=Hello%20SAINI%20TRADERS%2C%20I%20need%20bubble%20wrap%20rolls%20in%20Kanpur.%20Please%20share%20stocked%20GSM%2C%20width%2Flength%20and%20rate."
 BW_WA_UNNAO = "https://wa.me/919140948445?text=Hello%20SAINI%20TRADERS%2C%20I%20need%20bulk%20bubble%20wrap%20rolls%20for%20Unnao.%20Please%20share%20available%20specs%20and%20dispatch%20timing."
 
-BUBBLE_FORM_JS = r'''<script>(f=>{if(!f)return;let s=f.bwS,M="Name,City,Spec,Qty,Area,Phone".split(","),n=e=>e.nextElementSibling,c=(k,i)=>{let e=f[k],v=e.value.trim();if(i==5)v=/^(?:91|0)?([6-9]\d{9})$/.exec(v.replace(/\D/g,""))?.[1]||"";e.setAttribute("aria-invalid",!v);return n(e).textContent=v?"":i==5?"10-digit mobile":"Required",v};M.map((k,i)=>f[k].oninput=()=>n(f[k]).textContent&&c(k,i));f.onsubmit=e=>{e.preventDefault();let v=M.map(c),b=v.indexOf("");s.className="offer-status is-"+(~b?"err":"ok");if(~b)return s.textContent="Fix errors",f[M[b]].focus();let u="https://wa.me/919140948445?text="+encodeURIComponent("Bubble Wrap\n"+M.map((k,i)=>k+": "+v[i]).join("\n")),w=open(u,"_blank");s.innerHTML=`<a href="${u}">Open WhatsApp</a>`;w?w.opener=null:location.href=u}})(document.forms["bubble-quote-form"])</script>'''
+BUBBLE_FORM_JS = r'''<script>(f=>{if(!f)return;let s=f.bwS,M="Name,City,Spec,Qty,Area,Phone".split(","),n=e=>e.nextElementSibling,c=(k,i)=>{let e=f[k],v=e.value.trim();if(i==5)v=/^(?:91|0)?([6-9]\d{9})$/.exec(v.replace(/\D/g,""))?.[1]||"";e.setAttribute("aria-invalid",!v);return n(e).textContent=v?"":i==5?"10-digit mobile":"Required",v};M.map((k,i)=>f[k].oninput=()=>n(f[k]).textContent&&c(k,i));f.onsubmit=e=>{e.preventDefault();let v=M.map(c),b=v.indexOf("");s.className="offer-status is-"+(~b?"err":"ok");if(~b)return s.textContent="Fix errors",f[M[b]].focus();(window.dataLayer=window.dataLayer||[]).push({event:"quote_form_submit",product:"bubble_wrap",page_path:location.pathname});let u="https://wa.me/919140948445?text="+encodeURIComponent("Bubble Wrap\n"+M.map((k,i)=>k+": "+v[i]).join("\n")),w=open(u,"_blank");s.innerHTML=`<a href="${u}">Open WhatsApp</a>`;w?w.opener=null:location.href=u}})(document.forms["bubble-quote-form"])</script>'''
 
 def bw_cta_strip(hid, items):
     links = "".join(f'<a class="cta-lk" href="{href}"><span>{label}</span><span aria-hidden="true">&rarr;</span></a>' for label, href in items)
@@ -2552,8 +2556,8 @@ BUBBLE_HUB_BODY = f'''<h2>Choose Your Bubble Wrap Delivery City</h2>
 {bw_cta_strip("clb-hub", [
     ("Buy Stretch Film Near You", f"{BASE}{PARENT}"),
     ("Buy Bulk Stretch Film at Latest Wholesale Price", f"{BASE}{url('kanpur')}"),
-    ("Compare Pallet Wrapping Film & Wrapper Prices", f"{BASE}{BLOG_SLUG}"),
-    ("Check Wholesale HDPE Jerry Cans", f"{BASE}{JERRY_HUB}"),
+    ("Order Pallet Wrapping Film Rolls in Kanpur", f"{BASE}{PALLET_PATH}"),
+    ("Buy Strong-Gum BOPP Packing Tape", f"{BASE}{TAPE_PATH}"),
 ])}'''
 
 write(
@@ -2838,7 +2842,7 @@ TAPE_FAQS = [
 ]
 tape_faq_html = "".join(f'<div class="faq-card"><h3>{q}</h3><p>{a}</p></div>' for q, a in TAPE_FAQS)
 
-TAPE_FORM_JS = r'''<script>(f=>{if(!f)return;let s=f.tpS,M="Name,Spec,Qty,Area,Phone".split(","),n=e=>e.nextElementSibling,c=(k,i)=>{let e=f[k],v=e.value.trim();if(i==4)v=/^(?:91|0)?([6-9]\d{9})$/.exec(v.replace(/\D/g,""))?.[1]||"";e.setAttribute("aria-invalid",!v);return n(e).textContent=v?"":i==4?"10-digit mobile":"Required",v};M.map((k,i)=>f[k].oninput=()=>n(f[k]).textContent&&c(k,i));f.onsubmit=e=>{e.preventDefault();let v=M.map(c),b=v.indexOf("");s.className="offer-status is-"+(~b?"err":"ok");if(~b)return s.textContent="Fix errors",f[M[b]].focus();let u="https://wa.me/919140948445?text="+encodeURIComponent("BOPP Tape\n"+M.map((k,i)=>k+": "+v[i]).join("\n")),w=open(u,"_blank");s.innerHTML=`<a href="${u}">Open WhatsApp</a>`;w?w.opener=null:location.href=u}})(document.forms["tape-quote-form"])</script>'''
+TAPE_FORM_JS = r'''<script>(f=>{if(!f)return;let s=f.tpS,M="Name,Spec,Qty,Area,Phone".split(","),n=e=>e.nextElementSibling,c=(k,i)=>{let e=f[k],v=e.value.trim();if(i==4)v=/^(?:91|0)?([6-9]\d{9})$/.exec(v.replace(/\D/g,""))?.[1]||"";e.setAttribute("aria-invalid",!v);return n(e).textContent=v?"":i==4?"10-digit mobile":"Required",v};M.map((k,i)=>f[k].oninput=()=>n(f[k]).textContent&&c(k,i));f.onsubmit=e=>{e.preventDefault();let v=M.map(c),b=v.indexOf("");s.className="offer-status is-"+(~b?"err":"ok");if(~b)return s.textContent="Fix errors",f[M[b]].focus();(window.dataLayer=window.dataLayer||[]).push({event:"quote_form_submit",product:"bopp_tape",page_path:location.pathname});let u="https://wa.me/919140948445?text="+encodeURIComponent("BOPP Tape\n"+M.map((k,i)=>k+": "+v[i]).join("\n")),w=open(u,"_blank");s.innerHTML=`<a href="${u}">Open WhatsApp</a>`;w?w.opener=null:location.href=u}})(document.forms["tape-quote-form"])</script>'''
 
 TAPE_BODY = f'''<p>BOPP tape supplier in Kanpur? Get ready-stock brown and transparent carton sealing rolls from <a href="{BASE}{ABOUT_PATH}">SAINI TRADERS</a> at D-95 Ispat Nagar. Pick up urgently between 9 AM and 8 PM or book bulk boxes with GST billing.</p>
 <p>As a local wholesale stockist and packaging trader, we let you inspect roll grip, width, and length in person before loading standard or heavy-duty self adhesive tape rolls.</p>
@@ -2983,6 +2987,132 @@ write(
 )
 
 # ============================================================
+# 6D. PALLET WRAPPING FILM COMMERCIAL PAGE (BOFU - Conversion-SEO Master Bible)
+# ============================================================
+PALLET_TITLE = "Pallet Wrapping Film | Hand & Machine Rolls | SAINI TRADERS"
+PALLET_DESC = "Pallet wrapping film in Kanpur at Ispat Nagar. Hand & machine stretch rolls with declared net weight, GST billing & same-day dispatch. Call 09140948445."
+PALLET_H1 = "Pallet Wrapping Film for Factories & Warehouses in Kanpur"
+PALLET_IMG_URL = f"{DOMAIN}/assets/stretch-film-pallet-hero.webp"
+PALLET_HERO_IMG = f'<img src="{BASE}/assets/stretch-film-pallet-hero.webp" width="720" height="523" alt="Clear LLDPE pallet wrapping film rolls tightly securing stacked factory cartons in Kanpur warehouse" fetchpriority="high" decoding="async">'
+PALLET_WA = "https://wa.me/919140948445?text=Hello%20SAINI%20TRADERS%2C%20I%20need%20pallet%20wrapping%20film%20rolls%20in%20Kanpur.%20Please%20share%20hand%2Fmachine%20grade%20stock%2C%20net%20weight%20and%20today%27s%20rate."
+PALLET_FORM_JS = r'''<script>(f=>{if(!f)return;let s=f.pwS,M="Name,Grade,Qty,Area,Phone".split(","),n=e=>e.nextElementSibling,c=(k,i)=>{let e=f[k],v=e.value.trim();if(i==4)v=/^(?:91|0)?([6-9]\d{9})$/.exec(v.replace(/\D/g,""))?.[1]||"";e.setAttribute("aria-invalid",!v);return n(e).textContent=v?"":i==4?"10-digit mobile":"Required",v};M.map((k,i)=>f[k].oninput=()=>n(f[k]).textContent&&c(k,i));f.onsubmit=e=>{e.preventDefault();let v=M.map(c),b=v.indexOf("");s.className="offer-status is-"+(~b?"err":"ok");if(~b)return s.textContent="Fix errors",f[M[b]].focus();(window.dataLayer=window.dataLayer||[]).push({event:"quote_form_submit",product:"pallet_wrapping_film",page_path:location.pathname});let u="https://wa.me/919140948445?text="+encodeURIComponent("Pallet Wrap\n"+M.map((k,i)=>k+": "+v[i]).join("\n")),w=open(u,"_blank");s.innerHTML=`<a href="${u}">Open WhatsApp</a>`;w?w.opener=null:location.href=u}})(document.forms["pallet-quote-form"])</script>'''
+
+PALLET_FAQS = [
+    ("Do you supply both hand rolls and machine-grade wrapper rolls?", "Yes. We stock manual hand-grade rolls for low-to-medium dispatch lines and machine-grade rolls for turntable wrappers handling heavy daily pallet loads."),
+    ("How do I check I am getting genuine net weight per roll?", "We print paper core weight and net LLDPE weight separately before dispatch. You or your storekeeper can weigh every roll on your own scale at delivery."),
+    ("Can I pick up a single roll or order bulk cartons with GST?", "Both work. Walk into D-95 Ispat Nagar between 9 AM and 8 PM for single sample rolls, or book bulk carton dispatch with proper GST billing."),
+    ("How fast do you deliver across Kanpur and Unnao industrial areas?", "Orders confirmed before 5 PM dispatch the same day across Panki, Dada Nagar, Fazalganj, and nearby godowns, with scheduled bulk loading to Unnao."),
+]
+
+PALLET_BODY = f'''<p><strong>Pallet wrapping film</strong> from <a href="{BASE}{ABOUT_PATH}">SAINI TRADERS</a> locks stacked cartons tightly for truck dispatch across Kanpur and Unnao. Every roll comes from ready warehouse stock at D-95 Ispat Nagar with declared paper core weight, verified net LLDPE weight, and full GST billing. Need an exact quote before loading? Call <a href="tel:+919140948445">09140948445</a> or submit the quick form below.</p>
+<div class="trust-bar">Declared net &amp; core weight &nbsp;|&nbsp; Ready Ispat Nagar stock &nbsp;|&nbsp; Same-day local dispatch &nbsp;|&nbsp; GST billing</div>
+
+<h2>Hand &amp; Machine Wrapper Rolls in Ready Stock</h2>
+<ul class="clean">
+  <li><strong>Hand-grade stretch rolls:</strong> Easy manual application with a dispenser for parcels, furniture, and small-to-medium pallet stacks.</li>
+  <li><strong>Machine wrapper rolls:</strong> Built for turntable and automated pallet film wrapper machines to hold uniform tension across high daily volume.</li>
+  <li><strong>Transparent barcode wrap:</strong> Keeps carton labels, batch codes, and shipping stickers scannable without cutting the wrap.</li>
+  <li><strong>Opaque black wrap:</strong> Conceals high-value crates and shields sensitive stock from dust and light during highway transit.</li>
+</ul>
+
+<h2>Why Dispatch Teams Switch to Verified Net Weight</h2>
+<div class="grid">
+  <div class="card"><h3>Zero Core-Weight Surprise</h3><p>Compare quotes on net film weight alone. Inspect core and film weight on your own scale at your factory gate before accepting delivery.</p></div>
+  <div class="card"><h3>Tight Corner Grip</h3><p>Uniform virgin LLDPE film holds sharp corrugated corners cleanly so wraps stop snapping mid-shift on heavy export or FMCG pallets.</p></div>
+  <div class="card"><h3>Same-Day Industrial Dispatch</h3><p>Stocked locally near Panki, Dada Nagar, and Fazalganj to cut 3-5 day outstation delays and extra freight charges.</p></div>
+</div>
+<p>Not sure which micron or roll grade fits your load? Compare specs inside our <a href="{BASE}{BLOG_SLUG}">hand vs machine stretch film guide</a> before ordering.</p>
+
+<section id="pallet-quote" aria-labelledby="pwq-h">
+  <h2 id="pwq-h">Request Live Pallet Wrap Rates</h2>
+  <p>Share roll grade, quantity, and delivery area to get live stock and wholesale pricing directly on WhatsApp.</p>
+  <div class="eligibility-grid">
+    <form class="offer-box" id="pallet-quote-form" novalidate aria-describedby="pwS">
+      <h3>Check Stock &amp; Today&rsquo;s Rate</h3>
+      <p class="offer-sub">Direct stock &bull; Declared core weight &bull; GST bill</p>
+      <output id="pwS" class="offer-status" role="status" aria-live="polite"></output>
+      <div class="offer-row">
+        <div class="offer-field">
+          <label for="pwName">Name / Company <span class="req" aria-hidden="true">*</span></label>
+          <input id="pwName" name="Name" type="text" autocomplete="organization" placeholder="e.g. Gupta Industries" required aria-required="true" aria-describedby="err-pwName">
+          <span class="field-err" id="err-pwName" aria-live="polite"></span>
+        </div>
+        <div class="offer-field">
+          <label for="pwGrade">Roll Type <span class="req" aria-hidden="true">*</span></label>
+          <select id="pwGrade" name="Grade" required aria-required="true" aria-describedby="err-pwGrade">
+            <option value="">Select roll type</option>
+            <option value="Hand Grade Clear">Hand Grade Clear</option>
+            <option value="Machine Grade (Turntable)">Machine Grade (Turntable)</option>
+            <option value="Black Opaque Wrap">Black Opaque Wrap</option>
+            <option value="Need recommendation">Not sure, suggest best grade</option>
+          </select>
+          <span class="field-err" id="err-pwGrade" aria-live="polite"></span>
+        </div>
+      </div>
+      <div class="offer-row">
+        <div class="offer-field">
+          <label for="pwQty">Required Quantity <span class="req" aria-hidden="true">*</span></label>
+          <input id="pwQty" name="Qty" type="text" placeholder="e.g. 20 rolls / 5 cartons" required aria-required="true" aria-describedby="err-pwQty">
+          <span class="field-err" id="err-pwQty" aria-live="polite"></span>
+        </div>
+        <div class="offer-field">
+          <label for="pwArea">Delivery Area <span class="req" aria-hidden="true">*</span></label>
+          <input id="pwArea" name="Area" type="text" placeholder="e.g. Panki, Dada Nagar, Unnao" required aria-required="true" aria-describedby="err-pwArea">
+          <span class="field-err" id="err-pwArea" aria-live="polite"></span>
+        </div>
+      </div>
+      <div class="offer-field">
+        <label for="pwPhone">Mobile Number <span class="req" aria-hidden="true">*</span></label>
+        <input id="pwPhone" name="Phone" type="tel" inputmode="numeric" placeholder="10-digit mobile number" required aria-required="true" aria-describedby="err-pwPhone">
+        <span class="field-err" id="err-pwPhone" aria-live="polite"></span>
+      </div>
+      <button type="submit" class="btn">Get Rate on WhatsApp</button>
+    </form>
+  </div>
+</section>
+
+{bw_cta_strip("clb-pallet", [
+    ("Kanpur Local Bubble Wrap Supplier", f"{BASE}{BUBBLE_KANPUR}"),
+    ("Buy Strong-Gum BOPP Packing Tape", f"{BASE}{TAPE_PATH}"),
+    ("Bulk Stretch Film Wholesale in Kanpur", f"{BASE}{url('kanpur')}"),
+    ("Buy Stretch Film Near You", f"{BASE}{PARENT}"),
+])}
+
+<h2>Frequently Asked Questions</h2>
+{faq(PALLET_FAQS)}''' + PALLET_FORM_JS
+
+write(
+    PALLET_PATH,
+    page(
+        PALLET_PATH,
+        PALLET_TITLE,
+        PALLET_DESC,
+        PALLET_H1,
+        "Hand and machine-grade stretch wrap stocked at Ispat Nagar, Kanpur with declared core weight, GST billing &amp; same-day industrial dispatch.",
+        PALLET_BODY,
+        [("Home", "/"), ("Stretch Film", PARENT), ("Pallet Wrapping Film", PALLET_PATH)],
+        faqs=PALLET_FAQS,
+        hero_img=PALLET_HERO_IMG,
+        og_image=PALLET_IMG_URL,
+        wa_msg=PALLET_WA,
+        product_service={
+            "service_only": True,
+            "service_name": "Pallet Wrapping Film Supply in Kanpur",
+            "service_type": "Industrial Pallet Wrap Wholesale Supply",
+            "service_description": "Commercial supply of hand-grade, machine-grade, transparent, and black LLDPE pallet wrap rolls with declared net and core weight from D-95 Ispat Nagar, Kanpur with GST billing and dispatch to Panki, Dada Nagar, Fazalganj, and Unnao.",
+            "service_areas": [
+                {"@type": "City", "name": "Kanpur"},
+                {"@type": "Place", "name": "Panki, Kanpur"},
+                {"@type": "Place", "name": "Dada Nagar, Kanpur"},
+                {"@type": "Place", "name": "Fazalganj, Kanpur"},
+                {"@type": "City", "name": "Unnao"},
+            ],
+            "url": f"{DOMAIN}{PALLET_PATH}",
+        },
+    ),
+)
+
+# ============================================================
 # 7. BRANDED 404 PAGE: /404.html
 # ============================================================
 body_404 = f'''<h2>Page Not Found (404)</h2>
@@ -2995,6 +3125,7 @@ body_404 = f'''<h2>Page Not Found (404)</h2>
   <div class="card"><h3><a href="{BASE}{MELA_PATH}">1L Jerry Can (Prayagraj)</a></h3><p>1 Litre / 1 Kg HDPE jerry cans in bulk for Prayagraj &amp; Magh Mela.</p></div>
   <div class="card"><h3><a href="{BASE}{BUBBLE_HUB}">Bubble Wrap Rolls</a></h3><p>Protective air bubble cushioning rolls for Kanpur &amp; Unnao bulk dispatch.</p></div>
   <div class="card"><h3><a href="{BASE}{TAPE_PATH}">BOPP Tape Kanpur</a></h3><p>Strong-gum brown &amp; transparent self adhesive carton sealing rolls.</p></div>
+  <div class="card"><h3><a href="{BASE}{PALLET_PATH}">Pallet Wrapping Film</a></h3><p>Hand &amp; machine stretch wrap rolls with declared net weight in Kanpur.</p></div>
   <div class="card"><h3><a href="{BASE}{ABOUT_PATH}">About SAINI TRADERS</a></h3><p>Meet owner Sujeet Saini &amp; our quality, pricing, and easy-return standards.</p></div>
 </div>'''
 
@@ -3024,6 +3155,7 @@ sitemap_urls = [
     BUBBLE_KANPUR,
     BUBBLE_UNNAO,
     TAPE_PATH,
+    PALLET_PATH,
 ] + [url(l["slug"]) for l in LOCS] + [
     BLOG_INDEX,
     BLOG_SLUG,
@@ -3031,18 +3163,19 @@ sitemap_urls = [
 ]
 
 LASTMOD_BY_URL = {
-    "/": "2026-12-24",
+    "/": "2026-12-31",
     ABOUT_PATH: "2026-11-26",
     PARENT: "2026-12-20",
     JERRY_HUB: "2026-12-17",
     JERRY_PATH: "2026-12-20",
     MELA_PATH: "2026-12-17",
-    BUBBLE_HUB: "2026-12-24",
+    BUBBLE_HUB: "2026-12-31",
     BUBBLE_KANPUR: "2026-12-24",
     BUBBLE_UNNAO: "2026-12-24",
     TAPE_PATH: "2026-12-29",
+    PALLET_PATH: "2026-12-31",
     BLOG_INDEX: "2026-12-03",
-    BLOG_SLUG: "2026-12-20",
+    BLOG_SLUG: "2026-12-31",
     JERRY_BLOG_SLUG: "2026-12-20",
     url("kanpur"): "2026-12-24",
     url("dada-nagar"): "2026-12-20",
